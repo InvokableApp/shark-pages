@@ -1,0 +1,82 @@
+<!--
+  nueva/n-kickstart/n-kickstart-confirmation-reel
+  The 7-Day Body Kickstart thank-you, as a REEL. MOCKUP (2026-11-28), not on any step yet. Same two modes as the opt-in
+  (../ks-dates.js): JOIN = "you're in", the three things to do before day 1 (order by the date, join where we check in,
+  save the date); LIST = "you're on the list".
+  ⚠️ THE INVITE LINK IS OPTIONAL (Jeff, 2026-11-28): nueva_kickstart_invite is wherever the rep invites people (a
+  Messenger chat, a Facebook group, anything). Its button hides itself when empty ([data-needs]) and the step reads
+  right without it.
+-->
+<div class="rl rl-ks ks-thanks" data-pf-native data-pf-arrive="#F3FBFB" data-ks-thanks
+  data-ks-start="{{custom_values.nueva_kickstart_date}}" data-ks-official="{{custom_values.nueva_kickstart_official}}">
+  <div class="rl-frame">
+    <div class="rl-track">
+
+      <!-- JOIN 1. you're in: the three things to do -->
+      <section class="rl-p rl-paper" data-mode="join">
+        <div class="ks-glow" aria-hidden="true"></div>
+        <div class="rl-in">
+          <span class="rl-eyebrow" data-in>Starts <b data-ks="start"></b></span>
+          <h1 data-in style="--d:.05s">You're in<span data-if-name>, {{contact.first_name}}</span>! Here's what to do before we start.</h1>
+          <ol class="ks-todo" data-in style="--d:.15s">
+            <li>
+              <b>1</b><div><strong>Get your products by <span data-ks="orderby"></span></strong>
+              <span>Already have Nueva products? Use those. If not, order a Kickstart Set.</span>
+              <a class="rl-btn" data-needs="{{custom_values.nueva_buy_link}}" href="https://{{custom_values.nueva_buy_link}}" target="_blank" rel="noopener">🛒 Shop the Kickstart Sets</a></div>
+            </li>
+            <li data-needs="{{custom_values.nueva_kickstart_invite}}">
+              <b>2</b><div><strong>Join my Kickstart group</strong>
+              <a class="rl-btn rl-btn-2" href="https://{{custom_values.nueva_kickstart_invite}}" target="_blank" rel="noopener">👋 Join the group</a></div>
+            </li>
+            <li>
+              <b data-ks-n>3</b><div><strong>Save the date</strong>
+              <span data-lives>We start on <span data-ks="start"></span>. The grand finale is <span data-ks="finale"></span> at 8 PM Eastern.</span>
+              <span data-nolives>We start on <span data-ks="start"></span> and finish on <span data-ks="end"></span>.</span>
+              <a class="rl-btn rl-btn-2" data-ks-cal href="#" target="_blank" rel="noopener">📅 Add it to my calendar</a></div>
+            </li>
+          </ol>
+          <p class="ks-swipe" data-in style="--d:.3s">Swipe up for your guide</p>
+        </div>
+      </section>
+
+      <!-- JOIN 2. the guide, and the one thing to do on day 1 -->
+      <section class="rl-p rl-tint" data-mode="join">
+        <div class="rl-in">
+          <span class="rl-eyebrow" data-in>Your guide</span>
+          <h2 data-in style="--d:.05s">Nueva's guide and meal plan</h2>
+          <div class="ks-guide" data-in style="--d:.15s">
+            <a href="https://nuevabodykickstart.com" target="_blank" rel="noopener"><span class="ks-gi">📘</span><b>The Kickstart Guide</b><span>When to take your products, the 4-4-12 meal timing and the daily check-ins</span></a>
+            <a href="https://mealplan.nuevabodykickstart.com" target="_blank" rel="noopener"><span class="ks-gi">🥗</span><b>The 7-day meal plan</b><span>Breakfast, lunch and dinner for all 7 days, with vegan and gluten-free swaps, if you want it</span></a>
+          </div>
+          <div class="ks-tip" data-in style="--d:.3s" data-lives><b>Before day 1</b>Take a before photo, weigh in and take your measurements. If you win a prize, Nueva asks for them.</div>
+          <div class="ks-tip" data-in style="--d:.3s" data-nolives><b>Before day 1</b>Take a before photo, weigh in and take your measurements, so you can compare at the end of the week.</div>
+        </div>
+      </section>
+
+      <!-- LIST: you're on the list -->
+      <section class="rl-p rl-paper" data-mode="list">
+        <div class="ks-glow" aria-hidden="true"></div>
+        <div class="rl-in">
+          <span class="rl-eyebrow" data-in>The next Kickstart</span>
+          <h1 data-in style="--d:.05s">You're on the list<span data-if-name>, {{contact.first_name}}</span>! I'll message you when the next date is set.</h1>
+          <p data-in style="--d:.15s">You'll have time to get your products before it starts.</p>
+          <div class="rl-btns" data-in style="--d:.25s" data-needs="{{custom_values.nueva_kickstart_invite}}">
+            <a class="rl-btn" href="https://{{custom_values.nueva_kickstart_invite}}" target="_blank" rel="noopener">👋 Join my group</a>
+          </div>
+          <div class="rl-btns" data-in style="--d:.3s">
+            <a class="rl-btn rl-btn-2" href="https://nuevabodykickstart.com" target="_blank" rel="noopener">📘 See how the Kickstart works</a>
+          </div>
+        </div>
+      </section>
+
+    </div>
+    <nav class="rl-dots" aria-label="Screens"></nav>
+  </div>
+</div>
+<script>
+/* Number the to-do list right when the invite step hides itself (no invite link: steps 1 and 2, not 1 and 3). */
+(function () { var li = document.querySelector('.ks-todo li[data-needs]'); var n = document.querySelector('[data-ks-n]');
+  if (li && n && !li.getAttribute('data-needs').replace(/\{\{[^}]*\}\}/g, '').trim()) { li.remove(); n.textContent = '2'; } })();
+</script>
+<script src="/_p/nueva/n-kickstart/ks-dates.js?v=2"></script>
+<script src="/_p/_shared/reel/v1/reel.js?v=4" defer></script>

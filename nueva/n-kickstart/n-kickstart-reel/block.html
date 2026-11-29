@@ -1,0 +1,124 @@
+<!--
+  nueva/n-kickstart/n-kickstart-reel
+  Nueva's 7-Day Body Kickstart, the opt-in, as a REEL. MOCKUP (2026-11-28), not on any step yet. Brief:
+  NUEVASHARK/campaigns/kickstart-challenge/README.md. Nueva's own Kickstart only (not a team's version); every fact is
+  from Nueva's guide or its FAQ flyer (the flyer wins where they disagree: any Nueva product counts, the meal plan is
+  optional). No results or weight numbers: only what Nueva's assets say.
+  ⚠️ ONE LINK, TWO MODES, BY THE REP'S DATE. The rep sets the day their Kickstart starts (custom value
+  nueva_kickstart_date, YYYY-MM-DD, kind 'rep'). The first script works out the rest: order by = start - 6 days (Nueva's
+  June example: start the 15th, order by the 9th), the week = 7 days, the finale = the Tuesday after. Up to the order-by
+  day the page is JOIN (save my spot, order in time). After it, while the week runs, before the finale, or with no date
+  set, it's LIST (put me on the list for the next one). ?start=2026-12-07 and ?mode=join|list override for a check.
+  The reel is _shared/reel/v1 (references/REEL-PAGE-SOP.md); this block is the look and its own screens.
+-->
+<div class="rl rl-ks" data-pf-native data-pf-dock="✅ Save my spot" data-pf-handoff="#F3FBFB"
+  data-ks-start="{{custom_values.nueva_kickstart_date}}" data-ks-official="{{custom_values.nueva_kickstart_official}}">
+  <div class="rl-frame">
+    <div class="rl-track">
+
+      <!-- 1. the cover -->
+      <section class="rl-p rl-paper ks-cover" aria-label="The 7-Day Body Kickstart">
+        <div class="ks-glow" aria-hidden="true"></div>
+        <div class="rl-in">
+          <p class="ks-by" data-in data-needs="{{custom_values.nueva_rep_full_name}}">With <b>{{custom_values.nueva_rep_full_name}}</b></p>
+          <div class="ks-logo" data-in><span class="ks-n">nueva</span><span class="ks-k">7 day body kickstart</span></div>
+          <h1 data-in style="--d:.1s" data-mode="join">Do the 7-Day Body Kickstart with me</h1>
+          <h1 data-in style="--d:.1s" data-mode="list" data-ks-on="hide">Get on the list for the next 7-Day Body Kickstart</h1>
+          <h1 data-in style="--d:.1s" data-mode="list" data-ks-on="show">This month's Kickstart has started. Get on the list for the next one.</h1>
+          <div class="ks-ring rl-art" data-in style="--d:.2s" aria-hidden="true">
+            <svg viewBox="0 0 200 200">
+              <defs><linearGradient id="ksRing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7FF2EE"/><stop offset=".5" stop-color="#0ABAB5"/><stop offset="1" stop-color="#05807C"/></linearGradient></defs>
+              <circle cx="100" cy="100" r="84" fill="none" stroke="#D4EFEE" stroke-width="10"/>
+              <circle class="arc" cx="100" cy="100" r="84" fill="none" stroke="url(#ksRing)" stroke-width="10" stroke-linecap="round" pathLength="7" transform="rotate(-90 100 100)"/>
+            </svg>
+            <div class="ks-ring-in"><span class="ks-day">DAY</span><span class="ks-num"></span><span class="ks-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+          </div>
+          <p data-in style="--d:.3s" data-mode="join" data-lives>It's a simple 7-day reset. You take your Nueva products, check in every day in my Facebook group, and Nueva gives away prizes live all week.</p>
+          <p data-in style="--d:.3s" data-mode="join" data-nolives>It's a simple 7-day reset. You take your Nueva products and check in every day in my Facebook group.</p>
+          <p data-in style="--d:.3s" data-mode="list">Nueva runs the Kickstart about once a month. Leave your name and I'll message you when the next date is set, with time to get your products.</p>
+          <div class="ks-date" data-in style="--d:.4s" data-mode="join">
+            <span class="ks-date-l">Starts</span><b data-ks="start"></b>
+            <span class="ks-date-cut">Order by <b data-ks="orderby"></b> <em data-ks="left"></em></span>
+          </div>
+          <div class="rl-hint" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg><svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg></div>
+        </div>
+      </section>
+
+      <!-- 2. how to take part: the flyer's two steps -->
+      <section class="rl-p rl-tint">
+        <div class="rl-in">
+          <span class="rl-eyebrow" data-in>How it works</span>
+          <h2 data-in style="--d:.05s">Take your products and check in every day</h2>
+          <ol class="ks-steps" data-in style="--d:.15s">
+            <li><b>1</b><span><strong>Take your Nueva products.</strong> Use what you already have, or order one of the Kickstart Sets.</span></li>
+            <li><b>2</b><span><strong>Check in by 2 PM Eastern.</strong> Comment on the day's check-in post in my Facebook group. A photo of your food, your products or a selfie is fine. It doesn't have to be perfect.</span></li>
+          </ol>
+          <div class="ks-plus rl-art" data-in style="--d:.3s">
+            <span class="ks-plus-h">Also in the Kickstart</span>
+            <ul>
+              <li>Nueva's Kickstart Guide</li>
+              <li>A 7-day meal plan with recipes, if you want one</li>
+              <li>4-4-12 meal timing: 4 hours between meals, 12 hours overnight</li>
+              <li>3 easy changes you pick, like 7,500 steps a day or no sugary drinks</li>
+              <li>A group doing it with you</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. prizes all week: the week strip, built from the rep's date -->
+      <section class="rl-p rl-night ks-night" data-lives>
+        <div class="rl-in">
+          <span class="rl-eyebrow" data-in>Live on Facebook</span>
+          <h2 data-in style="--d:.05s">Giveaways all week</h2>
+          <div class="ks-week rl-art" data-in style="--d:.15s" data-ks-week></div>
+          <p data-in style="--d:.3s">Each day you check in enters you in the live prize drawings. Your last check-in enters you for the grand prize at the finale. Watch on Nueva's <strong>7-Day Body Kickstart</strong> page on Facebook.</p>
+        </div>
+      </section>
+
+      <!-- 4. the Kickstart Sets -->
+      <section class="rl-p rl-paper">
+        <div class="rl-in">
+          <span class="rl-eyebrow" data-in>Need products?</span>
+          <h2 data-in style="--d:.05s">Pick a Kickstart Set</h2>
+          <div class="rl-cards ks-sets" data-in style="--d:.15s">
+            <figure><img src="/_p/nueva/n-kickstart/_img/body-kickstart.jpg" alt="Nueva Body Kickstart: 7 Nitro packets and 7 Body tablets"><figcaption><b>Body Kickstart</b>7 days of Nitro and Body.</figcaption></figure>
+            <figure><img src="/_p/nueva/n-kickstart/_img/slim-body-kickstart.jpg" alt="Nueva Slim Body Kickstart: the Body Kickstart plus a bottle of Snow Slim"><figcaption><b>Slim Body Kickstart</b>7 days of Nitro and Body, plus a bottle of Snow Slim.</figcaption></figure>
+            <figure><img src="/_p/nueva/n-kickstart/_img/slim-body-system.jpg" alt="Nueva Slim Body System: a 30-day supply of Nitro, Body and Snow Slim"><figcaption><b>Slim Body System</b>30 days of Nitro, Body and Snow Slim.</figcaption></figure>
+          </div>
+          <p class="rl-cards-cue" data-in style="--d:.2s">Swipe for all 3</p>
+          <p data-in style="--d:.25s" data-mode="join"><strong>Already have Nueva products?</strong> Use those. If you need a set, order by <b data-ks="orderby"></b> so it gets to you in time. I'll send you the link.</p>
+          <p data-in style="--d:.25s" data-mode="list"><strong>Already have Nueva products?</strong> Use those. When the next date is set, I'll send you the link with time to order.</p>
+        </div>
+      </section>
+
+      <!-- 5. the close -->
+      <section class="rl-p rl-tint ks-close">
+        <div class="ks-glow" aria-hidden="true"></div>
+        <div class="rl-in">
+          <span class="rl-eyebrow" data-in data-mode="join">Starts <b data-ks="start"></b></span>
+          <span class="rl-eyebrow" data-in data-mode="list">The next Kickstart</span>
+          <h2 data-in style="--d:.05s" data-mode="join">Want to do it with me?</h2>
+          <h2 data-in style="--d:.05s" data-mode="list">Want a message when the next one is set?</h2>
+          <ul class="ks-next" data-in style="--d:.15s" data-mode="join">
+            <li>Leave your name and number.</li>
+            <li>I'll message you how to order, the guide, and where we check in.</li>
+            <li><span>We start together on <b data-ks="start"></b>.</span></li>
+          </ul>
+          <ul class="ks-next" data-in style="--d:.15s" data-mode="list">
+            <li>Leave your name and number.</li>
+            <li>I'll message you as soon as the next date is set.</li>
+          </ul>
+          <div class="rl-btns" data-in style="--d:.25s"><button type="button" class="rl-btn ks-btn" data-sk-open>✅ Save my spot</button></div>
+        </div>
+      </section>
+
+    </div>
+
+    <nav class="rl-dots" aria-label="Screens"></nav>
+    <button type="button" class="rl-cta" data-sk-open>✅ Save my spot</button>
+    <div class="rl-arrows"><button type="button" data-go="-1" aria-label="Previous screen"><svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg></button><button type="button" data-go="1" aria-label="Next screen"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button></div>
+  </div>
+</div>
+<script src="/_p/nueva/n-kickstart/ks-dates.js?v=2"></script>
+<script src="/_p/_shared/reel/v1/reel.js?v=4" defer></script>

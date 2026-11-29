@@ -1,0 +1,147 @@
+/* nueva/n-kickstart/n-kickstart-reel: the 7-Day Body Kickstart opt-in as a reel (MOCKUP 2026-11-28; see block.html).
+ * The look keeps Nueva's own Kickstart materials (white into pale aqua, #0ABAB5, the lowercase serif "7 day body
+ * kickstart", serif capitals for headings) and levels it up: a soft aqua glow, frosted cards, a glossy teal ring
+ * that fills a day at a time, one deep teal night screen for the prizes. The thank-you reel imports this sheet. */
+@import url("../../../_shared/reel/v1/reel.css");
+@import url("https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Montserrat:wght@400;500;600;700;800&display=swap");
+
+.rl.rl-ks{
+  --paper:#FBFEFE; --tint:#EAF8F7; --night:#06292B; --ink:#10302F; --body:#3E5658; --grey:#6E8486; --on-dark:#F2FFFE;
+  --head:"DM Serif Display",Georgia,serif; --head-w:400; --sans:Montserrat,system-ui,sans-serif;
+  --eyebrow:#079A96; --eyebrow-dark:#7FF2EE; --cta:#0ABAB5; --cta-ink:#fff; --mark:#7FF2EE; --shade:6,41,43;
+  --teal:#0ABAB5; --teal-d:#05807C; --aqua:#7FF2EE; --mist:#D4EFEE;
+  --sk-accent:#0ABAB5; --pfn-accent:#0ABAB5; --pfn-ink:#fff;
+  background:#F3FBFB;
+}
+.rl-ks .rl-paper{ background:linear-gradient(180deg,#FFFFFF 0%,#F1FBFB 55%,#DDF4F3 100%); }
+.rl-ks .rl-tint{ background:linear-gradient(180deg,#E6F7F6 0%,#F6FDFD 100%); }
+.rl-ks .ks-night{ background:radial-gradient(120% 80% at 50% 0%,#0B5354 0%,#073638 45%,#04201F 100%); }
+.rl-ks .ks-night .rl-in::before{ background:linear-gradient(90deg,var(--aqua),var(--teal)); }
+.rl-ks h1,.rl-ks h2{ color:var(--ink); letter-spacing:-.005em; }
+.rl-ks h1{ font-size:clamp(36px,10.4vw,50px); line-height:1.02; margin:0 0 14px; }
+.rl-ks h2{ font-size:clamp(32px,9vw,42px); line-height:1.05; margin:0 0 18px; }
+.rl-ks .ks-night h2{ color:#fff; }
+/* Headlines are one colour, upright, like Nueva's own flyer. No italic, gradient-filled second half (Jeff,
+   2026-11-28: "make it look less vibe coded with the italic font"). .t stays in the markup as a plain span. */
+.rl-ks .t{ font-style:normal; color:inherit; }
+.rl-ks p{ color:var(--body); font-size:16.5px; line-height:1.55; }
+.rl-ks .ks-night p{ color:#C8E9E8; }
+.rl-ks p strong{ color:var(--ink); }
+.rl-ks .ks-night p strong{ color:#fff; }
+/* the label over a heading is a pill tag, not small spaced capitals (REEL-LOOKS §Avoid the machine-made look) */
+.rl-ks .rl-eyebrow{ display:inline-block; font-weight:700; font-size:12.5px; letter-spacing:.02em; text-transform:none;
+  color:var(--teal-d); background:#DDF4F3; border-radius:99px; padding:6px 12px; }
+.rl-ks .ks-night .rl-eyebrow{ color:#04201F; background:var(--aqua); }
+.rl-ks .ks-night .rl-in::before{ display:none; }
+.rl-ks .rl-btn,.rl-ks .rl-cta{ background:linear-gradient(180deg,#14C9C3,#08A6A1); color:#fff; border:0; box-shadow:0 10px 24px -10px rgba(10,186,181,.75), inset 0 1px 0 rgba(255,255,255,.35); }
+.rl-ks .rl-btn-2{ background:#fff; color:var(--teal-d); box-shadow:inset 0 0 0 1.5px #9ADFDC; }
+
+/* the soft aqua glow behind the cover and the close */
+.ks-glow{ position:absolute; inset:0; pointer-events:none; overflow:hidden; }
+.ks-glow::before,.ks-glow::after{ content:""; position:absolute; border-radius:50%; filter:blur(50px); opacity:.55; }
+.ks-glow::before{ width:70vmax; height:70vmax; left:-30vmax; top:-34vmax; background:radial-gradient(closest-side,#9BF0EC,transparent); }
+.ks-glow::after{ width:60vmax; height:60vmax; right:-28vmax; bottom:-30vmax; background:radial-gradient(closest-side,#BDF5F2,transparent); animation:ksDrift 14s ease-in-out infinite alternate; }
+@keyframes ksDrift{ to{ transform:translate(-6vmax,-4vmax) } }
+
+/* 1. the cover: who it's with, the Kickstart's own lowercase mark, the ring, the date card */
+.ks-by{ font-size:13px !important; letter-spacing:.04em; color:var(--grey) !important; margin:0 0 14px; }
+.ks-by b{ color:var(--ink); font-weight:700; }
+.ks-logo{ display:flex; flex-direction:column; margin:0 0 18px; line-height:1; }
+.ks-n{ font-family:"DM Serif Display",Georgia,serif; font-size:30px; color:var(--teal); letter-spacing:.01em; }
+.ks-k{ font-family:"DM Serif Display",Georgia,serif; font-size:19px; color:var(--ink); margin-top:2px; }
+.ks-ring{ position:relative; width:min(168px,44%); aspect-ratio:1; margin:4px 0 18px; filter:drop-shadow(0 14px 22px rgba(10,186,181,.28)); }
+.ks-ring svg{ position:absolute; inset:0; width:100%; height:100%; }
+.ks-ring .arc{ stroke-dasharray:0 7; }
+.rl-p.is-on .ks-ring .arc{ animation:ksFill 7s steps(7,end) .4s infinite; }
+@keyframes ksFill{ 0%{ stroke-dasharray:1 7 } 14.28%{ stroke-dasharray:1 7 } 100%{ stroke-dasharray:7 0 } }
+.ks-ring-in{ position:absolute; inset:16%; border-radius:50%; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  background:radial-gradient(circle at 35% 28%,#FFFFFF 0%,#F2FCFC 55%,#DDF4F3 100%); box-shadow:inset 0 2px 6px rgba(255,255,255,.9), inset 0 -6px 14px rgba(10,186,181,.16); }
+.ks-day{ font:800 12px/1 Montserrat,sans-serif; letter-spacing:.32em; color:var(--teal-d); margin-left:.32em; }
+.ks-num{ font:800 46px/1 Montserrat,sans-serif; letter-spacing:-.02em; margin:4px 0 6px;
+  background:linear-gradient(180deg,#3FD6D1,#05807C); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.ks-num::before{ content:"01"; }
+.rl-p.is-on .ks-num::before{ animation:ksNum 7s steps(1,end) .4s infinite; }
+@keyframes ksNum{ 0%{content:"01"} 14.28%{content:"02"} 28.57%{content:"03"} 42.85%{content:"04"} 57.14%{content:"05"} 71.42%{content:"06"} 85.71%{content:"07"} }
+.ks-dots{ display:flex; gap:3px; }
+/* the dots fill one a day, in step with the number and the ring (same 7s loop, same .4s start), all empty again on
+   the loop back to Day 01. Dot N fills at (N-1)/7 of the loop and stays filled to the end. */
+.ks-dots i{ width:6px; height:6px; border-radius:50%; border:1.2px solid var(--teal); transition:background .2s; }
+.ks-dots i:first-child{ background:var(--teal); }
+.rl-p.is-on .ks-dots i{ animation:7s steps(1,end) .4s infinite both; }
+.rl-p.is-on .ks-dots i:nth-child(2){ animation-name:ksD2 } .rl-p.is-on .ks-dots i:nth-child(3){ animation-name:ksD3 }
+.rl-p.is-on .ks-dots i:nth-child(4){ animation-name:ksD4 } .rl-p.is-on .ks-dots i:nth-child(5){ animation-name:ksD5 }
+.rl-p.is-on .ks-dots i:nth-child(6){ animation-name:ksD6 } .rl-p.is-on .ks-dots i:nth-child(7){ animation-name:ksD7 }
+@keyframes ksD2{ 0%{background:transparent} 14.28%,100%{background:var(--teal)} }
+@keyframes ksD3{ 0%{background:transparent} 28.57%,100%{background:var(--teal)} }
+@keyframes ksD4{ 0%{background:transparent} 42.85%,100%{background:var(--teal)} }
+@keyframes ksD5{ 0%{background:transparent} 57.14%,100%{background:var(--teal)} }
+@keyframes ksD6{ 0%{background:transparent} 71.42%,100%{background:var(--teal)} }
+@keyframes ksD7{ 0%{background:transparent} 85.71%,100%{background:var(--teal)} }
+.ks-date{ display:inline-grid; width:max-content; max-width:100%; grid-template-columns:auto 1fr; align-items:baseline; gap:2px 12px; padding:14px 18px; margin-top:4px;
+  border-radius:18px; background:rgba(255,255,255,.72); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+  box-shadow:0 10px 30px -14px rgba(5,128,124,.45), inset 0 0 0 1px #C8ECEA; }
+.ks-date-l{ font:600 14px/1 Montserrat,sans-serif; color:var(--eyebrow); }
+.ks-date > b{ font:400 24px/1.1 "DM Serif Display",Georgia,serif; color:var(--ink); }
+.ks-date-cut{ grid-column:1 / -1; font-size:13.5px; color:var(--body); margin-top:6px; }
+.ks-date-cut b{ color:var(--ink); }
+.ks-date-cut em{ font-style:normal; font-weight:700; color:#fff; background:var(--teal); border-radius:99px; padding:3px 9px; margin-left:6px; font-size:12px; white-space:nowrap; }
+
+/* 2. the two steps + what else they get */
+.ks-steps{ list-style:none; padding:0; margin:0 0 16px; display:grid; gap:12px; }
+.ks-steps li{ display:flex; gap:14px; align-items:flex-start; padding:16px; border-radius:18px; background:#fff;
+  box-shadow:0 10px 26px -16px rgba(5,128,124,.5), inset 0 0 0 1px #D2EFEE; font-size:15.5px; line-height:1.45; color:var(--body); }
+.ks-steps li strong{ display:block; color:var(--ink); font-size:17px; margin-bottom:2px; }
+.ks-steps b{ flex:none; display:grid; place-items:center; width:34px; height:34px; border-radius:50%;
+  background:linear-gradient(180deg,#3FD6D1,#05807C); color:#fff; font:800 16px/1 Montserrat,sans-serif; box-shadow:0 4px 10px -3px rgba(10,186,181,.6); }
+.ks-plus{ padding:14px 16px; border-radius:18px; border:1.5px dashed #9ADFDC; background:rgba(255,255,255,.5); }
+.ks-plus-h{ display:block; font:700 14px/1.2 Montserrat,sans-serif; color:var(--eyebrow); margin-bottom:8px; }
+.ks-plus ul{ list-style:none; margin:0; padding:0; display:grid; gap:5px; }
+.ks-plus li{ font-size:14.5px; color:var(--ink); padding-left:22px; position:relative; }
+.ks-plus li::before{ content:"✓"; position:absolute; left:0; top:0; color:var(--teal); font-weight:800; }
+.ks-plus li em{ color:var(--grey); font-style:normal; }
+
+/* 3. the week strip */
+/* Mon to Thu on the first row (4 across), Fri to Sun on the second (3 across), the finale under them */
+.ks-week{ display:grid; grid-template-columns:repeat(12,1fr); gap:8px; margin:2px 0 18px; }
+.ks-week .ks-day-c{ grid-column:span 3; }
+.ks-week .ks-day-c:nth-child(n+5){ grid-column:span 4; }
+.ks-week .ks-day-c.is-fin{ grid-column:1 / -1; }
+.ks-day-c{ display:flex; flex-direction:column; align-items:center; text-align:center; gap:4px; padding:10px 4px 9px; border-radius:14px;
+  background:rgba(255,255,255,.06); border:1px solid rgba(127,242,238,.18); color:#DFF7F6; opacity:0; transform:translateY(8px); }
+.rl-p.is-on .ks-day-c{ animation:ksIn .45s ease-out calc(.35s + var(--i) * .09s) both; }
+@keyframes ksIn{ to{ opacity:1; transform:none } }
+.ks-wd{ font:700 10.5px/1 Montserrat,sans-serif; letter-spacing:.08em; text-transform:uppercase; color:#8FD9D6; }
+.ks-ic{ font-size:20px; line-height:1.1; }
+.ks-lb{ font:600 11.5px/1.2 Montserrat,sans-serif; }
+.ks-lb i{ display:block; font-style:normal; font-weight:500; font-size:10.5px; color:#9CCFCD; margin-top:2px; }
+.ks-day-c.is-gift{ background:linear-gradient(180deg,rgba(63,214,209,.22),rgba(10,186,181,.08)); border-color:rgba(127,242,238,.45); }
+.ks-day-c.is-move{ background:rgba(255,255,255,.1); }
+.ks-day-c.is-fin{ flex-direction:row; justify-content:center; gap:10px; padding:12px;
+  background:linear-gradient(100deg,#0ABAB5,#3FD6D1); border:0; color:#04201F; box-shadow:0 12px 30px -12px rgba(127,242,238,.6); }
+.ks-day-c.is-fin .ks-wd{ color:#04201F; font-size:11.5px; }
+.ks-day-c.is-fin .ks-lb{ text-align:left; font-size:14px; font-weight:800; }
+.ks-day-c.is-fin .ks-lb i{ color:#064A48; font-size:11.5px; }
+.ks-day-c.is-fin .ks-ic{ font-size:24px; }
+
+/* 4. the sets */
+.ks-sets figure{ margin:0; flex:0 0 72%; scroll-snap-align:start; border-radius:20px; background:#fff; overflow:hidden;
+  box-shadow:0 14px 30px -18px rgba(5,128,124,.55), inset 0 0 0 1px #D2EFEE; }
+.ks-sets img{ display:block; width:100%; aspect-ratio:1.25; object-fit:contain; background:#fff; padding:6px 10px 0; }
+.ks-sets figcaption{ padding:10px 16px 16px; font-size:14px; line-height:1.4; color:var(--body); }
+.ks-sets figcaption b{ display:block; font:400 21px/1.15 "DM Serif Display",Georgia,serif; color:var(--ink); margin-bottom:3px; }
+
+/* 5. the close */
+.ks-next{ list-style:none; margin:0 0 6px; padding:0; counter-reset:n; display:grid; gap:10px; }
+.ks-next li{ counter-increment:n; display:flex; gap:12px; align-items:baseline; font-size:16.5px; line-height:1.45; color:var(--ink); }
+.ks-next li::before{ content:counter(n); flex:none; width:26px; height:26px; display:grid; place-items:center; border-radius:50%;
+  background:#fff; color:var(--teal-d); font:800 13px/1 Montserrat,sans-serif; box-shadow:inset 0 0 0 1.5px #9ADFDC; }
+.ks-close .rl-eyebrow b{ font-weight:800; }
+
+/* a computer: the picture side */
+@media (min-width:900px){
+  .ks-ring{ width:300px; margin:0; }
+  .ks-num{ font-size:80px; } .ks-day{ font-size:16px; } .ks-dots i{ width:9px; height:9px; }
+  .ks-week{ width:440px; } .ks-plus{ width:340px; }
+}
+@media (max-height:720px){ .ks-ring{ width:min(128px,36%); margin-bottom:12px; } .rl-ks h1{ font-size:clamp(32px,9vw,42px); } .ks-logo{ margin-bottom:12px; } }
+@media (prefers-reduced-motion:reduce){ .rl-ks *{ animation:none !important; } .ks-day-c{ opacity:1; transform:none; } .ks-ring .arc{ stroke-dasharray:7 0; } }

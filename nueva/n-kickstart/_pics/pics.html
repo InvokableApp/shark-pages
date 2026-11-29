@@ -1,0 +1,158 @@
+<!doctype html>
+<!--
+  nueva/n-kickstart/_pics/pics.html: the Kickstart's dated pictures, one per ?pic=, drawn at its real size and filled from
+  the rep's date by ../ks-dates.js (the same script as the pages). DRAFT for Jeff (2026-11-28), plain: no rep name.
+    ?pic=invite-post   1080x1350  feed post: the invite (start + order by)
+    ?pic=invite-story  1080x1920  story: the invite
+    ?pic=countdown     1080x1920  story: N days left to order (&left=N)
+    ?pic=giveaway      1080x1920  story: tonight's live giveaway (&day=1..7, the Kickstart day it falls on)
+    ?pic=week          1080x1920  story: the week's lives, day by day, and the finale
+    ?pic=day           600x600    transparent sticker for a story photo (&day=1..7)
+  &start=YYYY-MM-DD is the rep's date. Rendered to PNG by NUEVASHARK/campaigns/kickstart-challenge/_build/render-pics.mjs
+  for now; the platform renders the approved ones itself later (README §The rep's Kickstart backend).
+-->
+<html lang="en"><head><meta charset="utf-8"><title>Kickstart pictures</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Montserrat:wght@500;600;700;800&display=block" rel="stylesheet">
+<style>
+:root{ --teal:#0ABAB5; --teal-d:#05807C; --aqua:#7FF2EE; --ink:#10302F; --body:#3E5A5B; --night:#06292B; }
+*{ box-sizing:border-box; } html,body{ margin:0; background:transparent; }
+body{ font-family:Montserrat,sans-serif; color:var(--ink); }
+.pic{ display:none; position:relative; overflow:hidden; }
+.pic.on{ display:flex; flex-direction:column; }
+h1,h2{ font-family:"DM Serif Display",Georgia,serif; font-weight:400; margin:0; letter-spacing:-.01em; }
+.logo{ display:flex; flex-direction:column; line-height:1; }
+.logo b{ font:800 64px/1 Montserrat,sans-serif; color:var(--teal); letter-spacing:-.02em; }
+.logo span{ font:700 34px/1.1 Montserrat,sans-serif; color:var(--ink); margin-top:6px; }
+.paper{ background:radial-gradient(120% 70% at 85% 0%,#C9F3F1 0%,rgba(201,243,241,0) 60%),linear-gradient(180deg,#F3FBFB,#E3F6F5); }
+.night{ background:radial-gradient(90% 60% at 80% 0%,#0F5C5C 0%,rgba(15,92,92,0) 65%),linear-gradient(180deg,#0A3A3B,#06292B); color:#E9FFFE; }
+.night .logo span{ color:#E9FFFE; } .night .logo b{ color:var(--aqua); }
+.tag{ align-self:flex-start; font:700 34px/1 Montserrat,sans-serif; padding:16px 28px; border-radius:99px; background:#DDF4F3; color:var(--teal-d); }
+.night .tag{ background:var(--aqua); color:#04201F; }
+.card{ background:#fff; border-radius:36px; padding:36px 44px; box-shadow:0 30px 60px -34px rgba(5,128,124,.55), inset 0 0 0 2px #D2EFEE; }
+.card p{ margin:0; font:600 38px/1.35 Montserrat,sans-serif; color:var(--body); }
+.card p + p{ margin-top:14px; }
+.card b{ color:var(--ink); font-weight:800; }
+.ask{ align-self:flex-start; font:800 40px/1 Montserrat,sans-serif; color:#fff; background:linear-gradient(180deg,#14C9C3,#08A6A1);
+  padding:30px 44px; border-radius:28px; box-shadow:0 20px 40px -18px rgba(10,186,181,.9); }
+/* the ring: 7 dots, N filled; the arc to match */
+.ring{ position:relative; aspect-ratio:1; filter:drop-shadow(0 24px 34px rgba(10,186,181,.3)); }
+.ring svg{ position:absolute; inset:0; width:100%; height:100%; }
+.ring-in{ position:absolute; inset:16%; border-radius:50%; background:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  box-shadow:inset 0 0 0 2px #D2EFEE; }
+.ring-in small{ font:800 .11em/1 Montserrat,sans-serif; letter-spacing:.06em; color:var(--teal-d); }
+.ring-in strong{ font:800 .36em/1 Montserrat,sans-serif; letter-spacing:-.03em; margin:.05em 0 .06em;
+  background:linear-gradient(180deg,#14C9C3,#05807C); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.dots{ display:flex; gap:.025em; } .dots i{ width:.05em; height:.05em; border-radius:50%; border:.01em solid var(--teal); }
+.dots i.f{ background:var(--teal); }
+
+/* invite post 1080x1350 */
+#invite-post{ width:1080px; height:1350px; padding:84px 88px; gap:44px; }
+#invite-post h1{ font-size:104px; line-height:1.02; }
+#invite-post .row{ display:flex; align-items:center; gap:52px; }
+#invite-post .ring{ width:330px; font-size:330px; flex:none; }
+/* stories 1080x1920: keep clear of the top 220px and bottom 300px (the app's bars) */
+.story{ width:1080px; height:1920px; padding:240px 92px 320px; gap:52px; justify-content:center; }
+.story h1{ font-size:124px; line-height:1.02; }
+.story .ring{ width:460px; font-size:460px; align-self:flex-start; }
+#giveaway h1{ font-size:132px; }
+#giveaway .when{ font:800 96px/1 Montserrat,sans-serif; color:var(--aqua); }
+#giveaway .card,#week .card{ background:rgba(255,255,255,.08); box-shadow:inset 0 0 0 2px rgba(127,242,238,.35); }
+#giveaway .card p,#week .card p{ color:#CFEDEC; } #giveaway .card b,#week .card b{ color:#fff; }
+/* the week 1080x1920: the page's strip, at story size */
+#week h1{ font-size:132px; }
+.ks-week{ display:grid; grid-template-columns:repeat(12,1fr); gap:22px; }
+.ks-day-c{ grid-column:span 3; display:flex; flex-direction:column; align-items:center; text-align:center; gap:12px; padding:28px 8px 26px;
+  border-radius:34px; background:rgba(255,255,255,.05); border:2px solid rgba(127,242,238,.18); color:#E9FFFE; }
+.ks-day-c:nth-child(n+5){ grid-column:span 4; }
+.ks-wd{ font:700 28px/1 Montserrat,sans-serif; letter-spacing:.06em; text-transform:uppercase; color:#8FD9D6; }
+.ks-ic{ font-size:58px; line-height:1.1; }
+.ks-lb{ font:600 30px/1.2 Montserrat,sans-serif; }
+.ks-lb i{ display:block; font-style:normal; font-weight:500; font-size:27px; color:#9CCFCD; margin-top:6px; }
+.ks-day-c.is-gift{ background:linear-gradient(180deg,rgba(63,214,209,.22),rgba(10,186,181,.08)); border-color:rgba(127,242,238,.45); }
+.ks-day-c.is-move{ background:rgba(255,255,255,.1); }
+.ks-day-c.is-fin{ grid-column:1 / -1; flex-direction:row; justify-content:center; gap:26px; padding:30px;
+  background:linear-gradient(100deg,#7FF2EE,#3FD6D1); border:0; color:#04201F; }
+.ks-day-c.is-fin .ks-wd{ color:#04201F; font-size:30px; }
+.ks-day-c.is-fin .ks-lb{ text-align:left; font-size:38px; font-weight:800; }
+.ks-day-c.is-fin .ks-lb i{ color:#064A48; font-size:29px; }
+.ks-day-c.is-fin .ks-ic{ font-size:64px; }
+/* the sticker 600x600, transparent */
+#day{ width:600px; height:600px; align-items:center; justify-content:center; }
+#day .ring{ width:540px; font-size:540px; filter:drop-shadow(0 10px 18px rgba(0,0,0,.25)); }
+</style></head>
+<body>
+<div class="rl-ks" data-ks-start="">
+
+  <section class="pic paper" id="invite-post">
+    <div class="logo"><b>nueva</b><span>7 day body kickstart</span></div>
+    <h1>Do the 7-Day Body Kickstart with me</h1>
+    <div class="row">
+      <div class="ring" data-ring="7"></div>
+      <div class="card"><p>Starts <b data-ks="start"></b></p><p>Order your products by <b data-ks="orderby"></b></p></div>
+    </div>
+    <div class="card"><p>Take your Nueva products and check in every day. Live giveaways all week on Facebook.</p></div>
+    <div class="ask">Message me to join</div>
+  </section>
+
+  <section class="pic paper story" id="invite-story">
+    <div class="logo"><b>nueva</b><span>7 day body kickstart</span></div>
+    <h1>Do the 7-Day Body Kickstart with me</h1>
+    <div class="ring" data-ring="7"></div>
+    <div class="card"><p>Starts <b data-ks="start"></b></p><p>Order your products by <b data-ks="orderby"></b></p></div>
+    <div class="ask">Message me to join</div>
+  </section>
+
+  <section class="pic paper story" id="countdown">
+    <span class="tag">7-Day Body Kickstart</span>
+    <h1 data-left-h></h1>
+    <div class="card"><p>Order your products by <b data-ks="orderby"></b>. We start <b data-ks="start"></b>.</p></div>
+    <div class="ask">Message me to join</div>
+  </section>
+
+  <section class="pic night story" id="giveaway">
+    <span class="tag" data-day-tag></span>
+    <h1>Live giveaway tonight</h1>
+    <div class="when">7:30 PM Eastern</div>
+    <div class="card"><p>On Nueva's <b>7-Day Body Kickstart</b> page on Facebook. Check in by 2 PM to be in the drawing.</p></div>
+  </section>
+
+  <section class="pic night story" id="week">
+    <span class="tag">7-Day Body Kickstart</span>
+    <h1>Giveaways this week</h1>
+    <div class="ks-week" data-ks-week></div>
+    <div class="card"><p>Live on Nueva's <b>7-Day Body Kickstart</b> page on Facebook. Check in by 2 PM each day to be in the drawing.</p></div>
+  </section>
+
+  <section class="pic" id="day"><div class="ring" data-ring></div></section>
+
+</div>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search), pic = q.get("pic") || "invite-post";
+  var root = document.querySelector(".rl-ks"); root.setAttribute("data-ks-start", q.get("start") || "");
+  var day = Math.min(7, Math.max(1, +q.get("day") || 1)), left = Math.max(0, +q.get("left") || 0);
+  var el = document.getElementById(pic); if (el) el.classList.add("on");
+  var uid = 0;
+  var ring = function (n, label, num) {
+    var id = "g" + (++uid); // one gradient name per ring: a hidden picture's gradient can't paint a shown one
+    var dots = ""; for (var i = 1; i <= 7; i++) dots += '<i' + (i <= n ? ' class="f"' : "") + "></i>";
+    return '<svg viewBox="0 0 200 200"><defs><linearGradient id="' + id + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7FF2EE"/>' +
+      '<stop offset=".5" stop-color="#0ABAB5"/><stop offset="1" stop-color="#05807C"/></linearGradient></defs>' +
+      '<circle cx="100" cy="100" r="96" fill="#fff"/><circle cx="100" cy="100" r="84" fill="none" stroke="#D4EFEE" stroke-width="10"/>' +
+      '<circle cx="100" cy="100" r="84" fill="none" stroke="url(#' + id + ')" stroke-width="10" stroke-linecap="round" pathLength="7" ' +
+      'stroke-dasharray="' + n + ' 7" transform="rotate(-90 100 100)"/></svg>' +
+      '<div class="ring-in"><small>' + label + '</small><strong>' + num + '</strong><span class="dots">' + dots + "</span></div>";
+  };
+  [].forEach.call(document.querySelectorAll("[data-ring]"), function (r) {
+    var n = +r.getAttribute("data-ring") || day;
+    r.innerHTML = r.getAttribute("data-ring") ? ring(7, "DAYS", "7") : ring(n, "DAY", ("0" + n).slice(-2));
+  });
+  var h = document.querySelector("[data-left-h]");
+  if (h) h.textContent = left === 0 ? "Last day to order for the Kickstart" : left === 1 ? "1 day left to order for the Kickstart" : left + " days left to order for the Kickstart";
+  var t = document.querySelector("[data-day-tag]");
+  if (t) t.textContent = "Kickstart day " + day;
+})();
+</script>
+<script src="/_p/nueva/n-kickstart/ks-dates.js?v=2"></script>
+</body></html>

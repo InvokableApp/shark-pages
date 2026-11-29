@@ -1,0 +1,29 @@
+/* nueva/n-kickstart/n-kickstart-confirmation-reel: the Kickstart thank-you (MOCKUP 2026-11-28). The look is the
+ * opt-in's sheet; this adds the to-do list, the guide links and the tip. */
+@import url("../n-kickstart-reel/block.css");
+
+.ks-thanks h1{ font-size:clamp(32px,9.2vw,44px); }
+.ks-todo{ list-style:none; padding:0; margin:4px 0 10px; display:grid; gap:10px; }
+.ks-todo li{ display:flex; gap:12px; align-items:flex-start; padding:14px; border-radius:18px; background:#fff;
+  box-shadow:0 10px 26px -16px rgba(5,128,124,.5), inset 0 0 0 1px #D2EFEE; }
+.ks-todo li > b{ flex:none; display:grid; place-items:center; width:30px; height:30px; border-radius:50%;
+  background:linear-gradient(180deg,#3FD6D1,#05807C); color:#fff; font:800 14px/1 Montserrat,sans-serif; }
+.ks-todo li > div{ flex:1; min-width:0; }
+.ks-todo strong{ display:block; font-size:16px; color:var(--ink); margin:4px 0 2px; }
+.ks-todo span{ display:block; font-size:14px; line-height:1.4; color:var(--body); }
+.ks-todo strong span,.ks-todo [data-ks]{ display:inline; font-size:inherit; color:inherit; }
+.ks-todo strong [data-ks]{ white-space:nowrap; }
+.ks-todo .rl-btn{ margin-top:10px; padding:11px 14px; font-size:15px; border-radius:12px; }
+.ks-swipe{ font-size:13px !important; font-weight:700; letter-spacing:.06em; color:var(--eyebrow) !important; text-align:center; margin:6px 0 0; }
+.ks-swipe::after{ content:" ↑"; }
+
+.ks-guide{ display:grid; gap:12px; margin:0 0 16px; }
+.ks-guide a{ display:grid; grid-template-columns:auto 1fr; gap:2px 14px; align-items:center; padding:16px; border-radius:18px; text-decoration:none;
+  background:#fff; box-shadow:0 10px 26px -16px rgba(5,128,124,.5), inset 0 0 0 1px #D2EFEE; }
+.ks-gi{ grid-row:span 2; font-size:28px; }
+.ks-guide b{ font:400 21px/1.15 "DM Serif Display",Georgia,serif; color:var(--ink); }
+.ks-guide a > span:last-child{ font-size:13.5px; line-height:1.4; color:var(--body); }
+.ks-guide a::after{ content:"→"; grid-column:2; justify-self:end; margin-top:-6px; color:var(--teal); font-weight:800; }
+.ks-tip{ padding:14px 16px; border-radius:16px; background:linear-gradient(100deg,#0ABAB5,#3FD6D1); color:#04201F; font-size:14.5px; line-height:1.45; }
+.ks-tip b{ display:block; font:800 15px/1.2 Montserrat,sans-serif; margin-bottom:6px; }
+@media (min-width:900px){ .ks-todo,.ks-guide{ max-width:460px; } }
