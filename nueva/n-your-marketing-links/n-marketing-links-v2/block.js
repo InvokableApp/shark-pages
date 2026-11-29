@@ -26,10 +26,7 @@ var SYS = {
      rep's links page is the page they are already standing on. */
   groups: [
     { label:"Product funnels", items:[
-      { slug:"n-bf-vip", icon:"cart", platformOnly:true,
-        name:"Black Friday VIP List",
-        tease:"A first look list for Nueva's Black Friday specials",
-        desc:"Your own Black Friday first look list. People join before November 12, tap what they're shopping for, and you get a text with your reply ready. On the 12th your app lists every VIP with a text to send, so you message them first and post publicly second. The page turns into the specials on the 12th and closes after the 20th. No prices or codes on it before the 12th, as Nueva asked." },
+      // Black Friday VIP List card taken off My funnels 2026-11-29 (Jeff: "hide the vip funnel in the nueva system ... just hide the funnel in the app"); its pages stay live at /n-black-friday-vip-funnel.
       { slug:"n-no-crash-plan", howtoSlug:"n-no-crash-plan-how-to", icon:"chart",
         name:"The No Crash Plan",
         tease:"A free 14 day energy plan that sells Beyond",
