@@ -193,3 +193,13 @@
 .sk-wb.tt em{font-style:normal}
 .sk-wb .tt-pill{white-space:nowrap}
 @media (max-width:420px){.sk-wb .tt-pill{font-size:9px;letter-spacing:.06em;padding:6px 10px}.sk-wb .tt-top img{height:24px}}
+
+/* A call's button colour (page.say.button: "gold" or "coral"; Jeff 2026-11-29, Wave Makers: "can we make the button on that
+   page yellow or something? its kinda a lot of blue"). One --cta value per name; no name keeps the teal. Dark text on both. */
+.sk-wb .tt-spot[data-button="gold"]~* .tt-cta,.sk-wb .tt-spot[data-button="gold"]~.tt-dock button{--cta:#FFC83D}
+.sk-wb .tt-spot[data-button="coral"]~* .tt-cta,.sk-wb .tt-spot[data-button="coral"]~.tt-dock button{--cta:#FF7A59}
+.sk-wb .tt-spot[data-button]~* .tt-cta,.sk-wb .tt-spot[data-button]~.tt-dock button{color:#061113 !important;background:linear-gradient(180deg,color-mix(in srgb,var(--cta,var(--brand)) 62%,#fff),var(--cta,var(--brand)) 55%,color-mix(in srgb,var(--cta,var(--brand)) 88%,#000));box-shadow:0 14px 40px color-mix(in srgb,var(--cta,var(--brand)) 32%,transparent),inset 0 1px 0 rgba(255,255,255,.5)}
+.sk-wb .tt-spot[data-button]~.tt-dock button{box-shadow:none}
+/* The sticky bar on a phone: a long title is cut short with "..." so Register always shows (2026-11-29). */
+.sk-wb .tt-dock>span{min-width:0}
+.sk-wb .tt-dock b{overflow:hidden;text-overflow:ellipsis}
