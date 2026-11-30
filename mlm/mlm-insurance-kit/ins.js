@@ -16,11 +16,18 @@
   var on = 0;
 
   qs.forEach(function (s, i) { var e = s.querySelector("[data-qz-count]"); if (e) e.textContent = "Question " + (i + 1) + " of " + qs.length; });
-  // mlm_ins_code: the answers as one short word (option numbers, or the typed amount as "n..."), so an email's link can
-  // carry them to the result page on any device (?c=, result.js). Same list as the page's #ins-opts.
+  // mlm_<funnel>_code: the answers as one short word (option numbers), so an email's link can carry them to the result page
+  // on any device (?c=, result.js). One field per funnel, so a second check never overwrites the first one's link. A check
+  // with typed amounts (mortgage) has no code: no amount ever goes in a link (Jeff, 2026-11-30). Its answers stay in this
+  // browser (localStorage, 30 days), so the email opens the result on the same device, and on another one the check.
   var OPTS = []; try { OPTS = JSON.parse(document.getElementById("ins-opts").textContent); } catch (x) {}
-  function code() { return OPTS.map(function (o) { var v = answers[o[0]], i = o[1].indexOf(v); return v == null ? "x" : i >= 0 ? String(i) : "n" + String(v).replace(/[^0-9]/g, ""); }).join("-"); }
-  function keep() { if (OPTS.length) answers.mlm_ins_code = code(); try { sessionStorage.setItem(key, JSON.stringify(answers)); } catch (x) {} }
+  var TYPED = !!root.querySelector(".qz-money");
+  function code() { return OPTS.map(function (o) { var i = o[1].indexOf(answers[o[0]]); return i >= 0 ? String(i) : "x"; }).join("-"); }
+  function keep() {
+    if (OPTS.length && !TYPED) answers["mlm_" + root.getAttribute("data-ins") + "_code"] = code();
+    try { sessionStorage.setItem(key, JSON.stringify(answers)); } catch (x) {}
+    if (TYPED) try { localStorage.setItem(key, JSON.stringify({ at: Date.now(), a: answers })); } catch (x) {}
+  }
   function to(s) { if (s) track.scrollTo({ top: s.offsetTop, behavior: "smooth" }); }
   function missing() { for (var i = 0; i < qs.length; i++) if (!answers[qs[i].getAttribute("data-qz")]) return qs[i]; return null; }
 

@@ -1,5 +1,5 @@
 /* mlm/mlm-insurance-kit/result.js (Marketing Shark | MLM): the one result page of each insurance check works its answer out
- * from the answers ins.js kept ("mlmins:<funnel>" in sessionStorage), or from ?c=<code> (an email's link: mlm_ins_code). With neither, the visitor goes to the check.
+ * from the answers ins.js kept ("mlmins:<funnel>" in sessionStorage), from this browser for 30 days (the mortgage check), or from ?c=<code> (an email's link: mlm_<funnel>_code; never a typed amount). With none, the visitor goes to the check.
  * Fills [data-o="name"] with text, shows [data-r="key"] for the result key and hides the rest, [data-show="name"] only
  * when that output is set. THE RESULT RULES for iul and career are the form's endings in the migration; change both.
  * Numbers: NFDA 2023 national medians (copy.json sources). An estimate only, and the page says so. */
@@ -8,9 +8,10 @@
   if (!root) return;
   var f = root.getAttribute("data-ins"), a = {};
   try { a = JSON.parse(sessionStorage.getItem("mlmins:" + f) || "{}"); } catch (x) {}
+  if (!Object.keys(a).length) try { var k0 = JSON.parse(localStorage.getItem("mlmins:" + f) || "null"); if (k0 && Date.now() - k0.at < 2592e6) a = k0.a || {}; } catch (x) {}
   try {
-    var q = new URLSearchParams(location.search).get("c"), opts = JSON.parse(document.getElementById("ins-opts").textContent);
-    if (q && /^[0-9xn-]+$/.test(q)) { a = {}; q.split("-").forEach(function (v, i) { var o = opts[i]; if (!o || v === "x") return; a[o[0]] = v.charAt(0) === "n" ? v.slice(1) : o[1][+v]; }); }
+    var q = new URLSearchParams(location.search).get("c"), opts = f === "mp" ? null : JSON.parse(document.getElementById("ins-opts").textContent);
+    if (q && opts && /^[0-9x-]+$/.test(q)) { a = {}; q.split("-").forEach(function (v, i) { var o = opts[i]; if (!o || v === "x") return; if (o[1][+v] != null) a[o[0]] = o[1][+v]; }); }
   } catch (x) {}
   // No answers on this device and none in the link: the check itself, never someone else's result.
   if (!Object.keys(a).length && root.getAttribute("data-start")) { location.replace(root.getAttribute("data-start") + location.search); return; }
