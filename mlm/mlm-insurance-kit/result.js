@@ -44,7 +44,7 @@
     if (a.mlm_mp_work === "Yes") out.worknote = "1";
     if (a.mlm_mp_home === "Just me") out.justme = "1";
     var pct = bal ? Math.min(Math.round(own / bal * 100), 100) : 0;
-    root.style.setProperty("--covered", pct + "%");
+    root.style.setProperty("--covered", pct + "%"); root.style.setProperty("--cov", pct / 100);
   }
 
   if (f === "iul") {

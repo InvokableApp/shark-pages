@@ -28,6 +28,8 @@
     try { sessionStorage.setItem(key, JSON.stringify(answers)); } catch (x) {}
     if (TYPED) try { localStorage.setItem(key, JSON.stringify({ at: Date.now(), a: answers })); } catch (x) {}
   }
+  // the progress across the top (motion.css .mo-prog): one filled per answered question, in question order
+  function prog() { var ps = root.querySelectorAll(".mo-prog i"); qs.forEach(function (q, i) { if (ps[i]) ps[i].classList.toggle("on", !!answers[q.getAttribute("data-qz")]); }); }
   function to(s) { if (s) track.scrollTo({ top: s.offsetTop, behavior: "smooth" }); }
   function missing() { for (var i = 0; i < qs.length; i++) if (!answers[qs[i].getAttribute("data-qz")]) return qs[i]; return null; }
 
@@ -49,7 +51,7 @@
   // A question asked about "them" reads "you" once they've said it's for themselves (data-q-me holds that wording).
   function forMe() { var me = answers.mlm_fe_for === "Me"; [].forEach.call(root.querySelectorAll("[data-q-me]"), function (h) {
     if (!h.hasAttribute("data-q-them")) h.setAttribute("data-q-them", h.textContent); h.textContent = me ? h.getAttribute("data-q-me") : h.getAttribute("data-q-them"); }); }
-  function answer(sec, v) { answers[sec.getAttribute("data-qz")] = v; keep(); route(); forMe(); var i = screens.indexOf(sec) + 1; setTimeout(function () { to(screens[i]); }, 260); }
+  function answer(sec, v) { answers[sec.getAttribute("data-qz")] = v; keep(); route(); forMe(); prog(); var i = screens.indexOf(sec) + 1; setTimeout(function () { to(screens[i]); }, 420); }
 
   root.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest(".qz-opts button");
