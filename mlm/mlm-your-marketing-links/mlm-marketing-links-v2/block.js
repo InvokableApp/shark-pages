@@ -86,7 +86,29 @@ var SYS = {
         name:"One Swap Per Room",
         tease:"A home swap quiz that sells your home products",
         guides:[ { label:"The room by room checklist", path:"mlm-swap-checklist" } ],
-        desc:"Six questions about their kitchen, laundry and water give them their three top swaps, most of them free. They can ask you for the 29 swap room by room checklist, and you get an alert with your text written." } ]}
+        desc:"Six questions about their kitchen, laundry and water give them their three top swaps, most of them free. They can ask you for the 29 swap room by room checklist, and you get an alert with your text written." } ]},
+    /* Only reps who gave a license number at setup (needs: platform 1122, rep-hub.mjs): the cards and the pages. */
+    { label:"Life insurance", needs:"mlm_license_number", items:[
+      { slug:"mlm-funeral-cost", icon:"quiz", platformOnly:true,
+        name:"Funeral Cost Check",
+        tease:"A one minute funeral cost quiz that sells final expense",
+        guides:[ { label:"The Family Info Keeper, the bonus you send when they ask", path:"mlm-funeral-cost-bonus" } ],
+        desc:"Five questions show a typical funeral cost, what's set aside and what's left for the family. When they ask for the free Family Info Keeper you get an alert with your message written, and they can pick a time to talk." },
+      { slug:"mlm-keep-the-house", icon:"quiz", platformOnly:true,
+        name:"Keep the House Check",
+        tease:"A one minute mortgage quiz that sells mortgage protection",
+        guides:[ { label:"The Home & Family Info Keeper, the bonus you send when they ask", path:"mlm-keep-the-house-bonus" } ],
+        desc:"Six questions show how much cover would pay off their house and what they already have. When they ask for the free Home & Family Info Keeper you get an alert with your message written, and they can pick a time to talk." },
+      { slug:"mlm-iul-check", icon:"quiz", platformOnly:true,
+        name:"The IUL Check",
+        tease:"A plain two minute check that leads to term or IUL",
+        guides:[ { label:"The Term vs. IUL comparison, the bonus you send when they ask", path:"mlm-iul-check-bonus" } ],
+        desc:"IUL explained in plain words, then six questions that say whether it's worth a closer look or term fits better. When they ask for the free comparison you get an alert with your message written, and they can pick a time to talk." },
+      { slug:"mlm-next-step", icon:"quiz", platformOnly:true,
+        name:"The Next Step Check",
+        tease:"A career quiz that leads to your insurance team",
+        guides:[ { label:"The License Checklist, the bonus you send when they ask", path:"mlm-next-step-bonus" } ],
+        desc:"Eight questions for people who've done network marketing: is a licensed insurance career a fit? Some are told it isn't. When they ask for the free License Checklist you get an alert with your message written." } ]}
   ]
 };
 })();
