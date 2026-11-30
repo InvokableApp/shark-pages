@@ -16,7 +16,11 @@
   var on = 0;
 
   qs.forEach(function (s, i) { var e = s.querySelector("[data-qz-count]"); if (e) e.textContent = "Question " + (i + 1) + " of " + qs.length; });
-  function keep() { try { sessionStorage.setItem(key, JSON.stringify(answers)); } catch (x) {} }
+  // mlm_ins_code: the answers as one short word (option numbers, or the typed amount as "n..."), so an email's link can
+  // carry them to the result page on any device (?c=, result.js). Same list as the page's #ins-opts.
+  var OPTS = []; try { OPTS = JSON.parse(document.getElementById("ins-opts").textContent); } catch (x) {}
+  function code() { return OPTS.map(function (o) { var v = answers[o[0]], i = o[1].indexOf(v); return v == null ? "x" : i >= 0 ? String(i) : "n" + String(v).replace(/[^0-9]/g, ""); }).join("-"); }
+  function keep() { if (OPTS.length) answers.mlm_ins_code = code(); try { sessionStorage.setItem(key, JSON.stringify(answers)); } catch (x) {} }
   function to(s) { if (s) track.scrollTo({ top: s.offsetTop, behavior: "smooth" }); }
   function missing() { for (var i = 0; i < qs.length; i++) if (!answers[qs[i].getAttribute("data-qz")]) return qs[i]; return null; }
 

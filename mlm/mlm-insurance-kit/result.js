@@ -1,5 +1,5 @@
 /* mlm/mlm-insurance-kit/result.js (Marketing Shark | MLM): the one result page of each insurance check works its answer out
- * from the answers ins.js kept ("mlmins:<funnel>" in sessionStorage), or from ?a=<base64 json> (an email's link).
+ * from the answers ins.js kept ("mlmins:<funnel>" in sessionStorage), or from ?c=<code> (an email's link: mlm_ins_code). With neither, the visitor goes to the check.
  * Fills [data-o="name"] with text, shows [data-r="key"] for the result key and hides the rest, [data-show="name"] only
  * when that output is set. THE RESULT RULES for iul and career are the form's endings in the migration; change both.
  * Numbers: NFDA 2023 national medians (copy.json sources). An estimate only, and the page says so. */
@@ -8,7 +8,12 @@
   if (!root) return;
   var f = root.getAttribute("data-ins"), a = {};
   try { a = JSON.parse(sessionStorage.getItem("mlmins:" + f) || "{}"); } catch (x) {}
-  try { var q = new URLSearchParams(location.search).get("a"); if (q) a = JSON.parse(atob(q)); } catch (x) {}
+  try {
+    var q = new URLSearchParams(location.search).get("c"), opts = JSON.parse(document.getElementById("ins-opts").textContent);
+    if (q && /^[0-9xn-]+$/.test(q)) { a = {}; q.split("-").forEach(function (v, i) { var o = opts[i]; if (!o || v === "x") return; a[o[0]] = v.charAt(0) === "n" ? v.slice(1) : o[1][+v]; }); }
+  } catch (x) {}
+  // No answers on this device and none in the link: the check itself, never someone else's result.
+  if (!Object.keys(a).length && root.getAttribute("data-start")) { location.replace(root.getAttribute("data-start") + location.search); return; }
   var out = {}, key = null;
   function $(n) { return "$" + Math.round(n).toLocaleString("en-US"); }
 

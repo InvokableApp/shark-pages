@@ -1,0 +1,29 @@
+<!--
+  mlm/mlm-next-step/mlm-next-step-bonus-text-me
+  Marketing Shark | MLM (company-neutral): "The Next Step Check". Written by MLMSHARK/campaigns/insurance/build-pages.mjs from
+  insurance-career/copy.json: change the words there and rebuild, never here. No company, carrier or product name; no income; no
+  IUL return figures; an amount, never a price (brain/mlm.md §Company rules). Platform only: migration 0920.
+-->
+<div class="rl rl-look-ticket ins" data-pf-native data-tm data-pf-say="Hey {first}, I did the next step check. Can you send me the License Checklist and more info on how the career works?">
+  <div class="rl-frame">
+    <div class="rl-track">
+      <section class="rl-p rl-night rl-plain rl-wide ins-scroll is-on">
+        <div class="rl-in">
+          <h1 data-in>Message me<span data-if-name>, {{contact.first_name}},</span> and I'll send you the License Checklist and more info on how the career works.</h1>
+          <p data-in style="--d:.1s">The message is written for you. Tap send and it comes straight to me.</p>
+          <span class="tm-bubble" data-in data-tm-words style="--d:.2s"></span>
+          <div class="rl-btns" data-in style="--d:.3s">
+            <a class="rl-btn" data-tm-text data-pf-text-link data-needs="{{custom_values.mlm_rep_sms}}" href="sms:{{custom_values.mlm_rep_sms}}">💬 Send it as a text</a>
+            <a class="rl-btn rl-btn-2" data-pf-ask data-pf-message-link data-needs="{{custom_values.mlm_rep_messenger}}" href="https://{{custom_values.mlm_rep_messenger}}">Message me on Facebook</a>
+          </div>
+          <p class="tm-desk" data-tm-desk hidden>Or text it to <b data-tm-num>{{custom_values.mlm_rep_sms}}</b> from your phone.</p>
+          <p class="rl-fine" data-in style="--d:.35s">This check is general information about a licensed insurance career. It isn't a job offer, and nothing here is a promise of income. A state license is required to sell insurance.</p>
+          <p class="rl-fine" data-in style="--d:.4s">{{custom_values.mlm_income_disclaimer}}</p>
+          <p class="rl-fine" data-in style="--d:.4s">{{custom_values.mlm_independence_line}}</p>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+<script src="/_p/_shared/text-me/v1/text-me.js?v=1" defer></script>
+<script src="/_p/_shared/reel/v1/reel.js?v=5" defer></script>
