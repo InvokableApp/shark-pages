@@ -1,0 +1,76 @@
+@import url("https://fonts.googleapis.com/css2?family=Epilogue:wght@700..800&family=Figtree:wght@400..800&display=swap");
+/* _shared/reel/looks/cut-paper.css: LOOK "Cut paper" (references/REEL-LOOKS.md; Jeff 2026-11-30, on MLM's Natural Medicine
+ * Cabinet: "i like the look", "love it"). A handmade cut-paper set, photographed: the picture stands on the bottom of the
+ * screen and runs into a wall of its own colour; the words sit on the wall above it. Every object is in the picture, never
+ * drawn in code. Use: @import after reel.css, <div class="rl rl-look-cutpaper">, each screen
+ *   <section class="rl-p cp cp-NAME"><div class="cp-scene" style="aspect-ratio:W/H"><img ...></div><div class="rl-in">words</div></section>
+ * and give .cp-NAME its --wall (the picture's top colour) and --ink. Pieces placed on the picture (.cp-lab, .cp-memo, .cp-sun,
+ * .cp-steam) go inside .cp-scene in percents, so they move with it. Motion: the picture settles, light sweeps once, steam and
+ * sun breathe slowly; reduced motion shows it finished. */
+.rl.rl-look-cutpaper{ --paper:#F3DCBF; --tint:#F3DCBF; --night:#277470; --ink:#143F41; --body:#23403f; --grey:#4d5c58; --on-dark:#FFF3DC;
+  --head:Epilogue,sans-serif; --head-w:800; --sans:Figtree,system-ui,sans-serif; --eyebrow:#D9523F; --eyebrow-dark:#F2B134;
+  --cta:#12494B; --cta-ink:#FFF6E4; --mark:#F2B134; --shade:20,63,65; --sk-accent:#12494B; --pfn-accent:#12494B; --pfn-ink:#FFF6E4; }
+.rl-look-cutpaper .cp{ --wall:#f3dcbf; background:var(--wall); color:var(--ink); justify-content:flex-start; }
+.cp-cover{ --wall:#f3dcbf !important; } .cp-kitchen{ --wall:#e8a329 !important; --ink:#22302A; --body:#22302A; } .cp-shelves{ --wall:#f3dbba !important; }
+.cp-oats{ --wall:#277e7e !important; } .cp-fridge{ --wall:#277470 !important; } .cp-mailbox{ --wall:#efd2ad !important; }
+.cp-oats,.cp-fridge,.cp-basket{ --ink:#FFF3DC; --body:#FFF3DC; --grey:#e3efe6; }
+.rl-look-cutpaper .cp h1,.rl-look-cutpaper .cp h2{ color:var(--ink); letter-spacing:-.025em; line-height:1.05; text-wrap:balance; }
+.rl-look-cutpaper h1{ font-size:clamp(27px,7.7vw,34px); } .rl-look-cutpaper h2{ font-size:clamp(27px,7.7vw,34px); }
+.rl-look-cutpaper .cp p{ color:var(--body); font-size:16.5px; line-height:1.42; font-weight:500; margin-top:11px; }
+.rl-look-cutpaper .cp .rl-in{ position:relative; z-index:3; padding:calc(30px + env(safe-area-inset-top,0px)) 30px 0 26px; max-width:none; }
+.cp-scene{ position:absolute; z-index:0; left:0; right:0; bottom:var(--drop,0px); width:100%; container-type:inline-size; }
+.cp-scene > img{ position:absolute; inset:0; width:100%; height:100%; display:block; object-fit:cover; -webkit-mask-image:linear-gradient(#0000,#000 10%); mask-image:linear-gradient(#0000,#000 10%); }
+.cp-tag{ display:inline-block; background:#D9523F; color:#FFF6E4; font:700 14px/1.2 Figtree,sans-serif; padding:6px 12px; border-radius:4px; box-shadow:0 3px 5px -1px rgba(60,25,10,.35); margin-bottom:12px; }
+.rl-look-cutpaper .cp-tag[data-in],.rl-look-cutpaper .rl-p.is-on .cp-tag[data-in]{ rotate:-1.4deg; }
+.cp-oats .cp-tag,.cp-fridge .cp-tag,.cp-basket .cp-tag{ background:#F2B134; color:#143F41; } .cp-shelves .cp-tag{ background:#12494B; }
+.cp-pills{ position:absolute; left:0; right:0; justify-content:center; margin:0 !important; padding:0 16px !important; }
+.cp-cover .rl-in{ position:static !important; } .cp-cover .cp-pills{ z-index:3; bottom:calc(var(--dock-room) + 4px); }
+.rl-look-cutpaper .cp .cp-pills li{ background:#fbf1dc; color:#143F41; border:0; border-radius:4px; font:700 14.5px/1.2 Figtree,sans-serif; padding:8px 13px; box-shadow:0 3px 5px -1px rgba(60,25,10,.4); -webkit-backdrop-filter:none; backdrop-filter:none; }
+.cp-pills li:nth-child(2){ rotate:1.3deg; }
+/* the cabinet's shelf labels and the note on the fridge, on the picture */
+.cp-shelves{ --drop:6%; }
+.cp-lab{ position:absolute; z-index:2; left:50.5%; width:42%; color:#FFF3DC; } .cp-lab b{ display:block; font:800 4.5cqw/1.1 Epilogue,sans-serif; letter-spacing:-.01em; } .cp-lab span{ display:block; margin-top:1cqw; font:600 3.45cqw/1.28 Figtree,sans-serif; }
+.cp-lab.l1{ top:28%; } .cp-lab.l2{ top:43.2%; } .cp-lab.l3{ top:61.4%; } .cp-lab.l4{ top:78%; }
+.cp-memo{ position:absolute; z-index:2; left:20.5%; width:44%; top:49%; display:grid; gap:2.4cqw; text-align:center; color:#143F41; font:700 4cqw/1.3 Figtree,sans-serif; }
+.cp-memo b{ font:800 6cqw/1.05 Epilogue,sans-serif; } .cp-memo a{ white-space:nowrap; background:#D9523F; color:#FFF6E4; border-radius:1.2cqw; padding:2cqw 1cqw; font-size:4.6cqw; font-weight:800; text-decoration:none; }
+/* light */
+.cp-sun{ position:absolute; z-index:1; width:44cqw; height:44cqw; margin:-22cqw 0 0 -22cqw; border-radius:50%; background:radial-gradient(#ffcf5aaa,#ffcf5a00 65%); mix-blend-mode:soft-light; }
+.cp-steam{ position:absolute; z-index:1; width:9cqw; height:22cqw; margin-top:-20cqw; opacity:0; border-radius:50%; background:radial-gradient(closest-side,#fff9,#fff0); filter:blur(5px); }
+.cp-sweep{ position:absolute; inset:0; z-index:2; pointer-events:none; background:linear-gradient(105deg,#fff0 38%,#fff3cf66 50%,#fff0 62%); mix-blend-mode:soft-light; transform:translateX(-110%); }
+.rl-p.is-on .cp-scene > img{ animation:cp-settle 1.4s cubic-bezier(.2,.7,.2,1) both; }
+.rl-p.is-on .cp-sweep{ animation:cp-sweep 2.4s .4s ease-out both; } .rl-p.is-on .cp-sun{ animation:cp-dawn 5s .4s ease-in-out infinite alternate; }
+.rl-p.is-on .cp-steam{ animation:cp-puff 4.4s 1s ease-out infinite; } .rl-p.is-on .cp-steam.b{ animation-delay:2.9s; }
+@keyframes cp-settle{ from{ opacity:0; transform:scale(1.03); } to{ opacity:1; transform:none; } }
+@keyframes cp-sweep{ to{ transform:translateX(110%); } } @keyframes cp-dawn{ from{ opacity:.25; } to{ opacity:1; } }
+@keyframes cp-puff{ 0%{ opacity:0; transform:scale(.6); } 25%{ opacity:.8; } 100%{ opacity:0; transform:translate(2cqw,-18cqw) scale(1.4); } }
+/* buttons */
+.rl-look-cutpaper .rl-btn{ border-radius:13px; font-family:Figtree,sans-serif; font-weight:800; background:#12494B; border-color:#12494B; color:#FFF6E4; box-shadow:0 5px 8px -2px rgba(40,20,10,.45); }
+.rl-look-cutpaper .rl-btn-2{ background:#fff6e4; color:#12494B; border-color:#fff6e4; }
+.rl-look-cutpaper .cp-two{ flex-direction:row; margin-top:15px; } .rl-look-cutpaper .cp-two .rl-btn{ flex:1; padding:12px 8px; font-size:15.5px; }
+.cp-foot{ position:fixed; } .rl-look-cutpaper .cp-basket .cp-foot{ position:absolute; z-index:4; left:22px; right:22px; bottom:calc(16px + env(safe-area-inset-bottom,0px)); margin:0; background:#fff6e4ee; border-radius:18px; padding:12px 12px 8px; gap:0; }
+.cp-basket .rl-in{ position:static !important; } .rl-look-cutpaper .cp-basket .cp-claim{ background:#F2B134; border-color:#F2B134; color:#143F41; } .rl-look-cutpaper .cp-foot .rl-fine{ text-align:center; color:#143F41 !important; margin-top:8px; }
+.rl-look-cutpaper .rl-fine{ font-size:11px !important; color:var(--grey) !important; }
+.cp-close{ --wall:#e49d1c !important; --ink:#22302A; --body:#22302A; --grey:#3b3a2c; } .cp-small .rl-fine{ margin-top:8px !important; line-height:1.38 !important; }
+.cp-basket{ --wall:#125c56 !important; } .cp-info{ --wall:#8e947d !important; }
+/* the card pages and the Done popup */
+.cf-claim{ position:absolute; inset:0; z-index:30; display:grid; place-items:center; padding:20px; background:rgba(15,45,45,.62); opacity:0; transition:opacity .25s; } .cf-claim[hidden]{ display:none; } .cf-claim.is-open{ opacity:1; }
+.rl-look-cutpaper .cf-claim-card{ position:relative; width:100%; max-width:440px; background:#fffaf0; border-radius:18px; padding:24px 22px 22px; box-shadow:0 5px 0 #e8d6b4,0 24px 44px -18px rgba(20,20,10,.7); color:#143F41; }
+.rl-look-cutpaper .cf-claim-card p,.rl-look-cutpaper .cp .cf-claim-card p{ color:#2b3a38; font-size:16px; } .rl-look-cutpaper .cf-claim-card .cp-big,.rl-look-cutpaper .cf-claim-card p.cp-big,.rl-look-cutpaper .cp .cf-claim-card p.cp-big,.rl-look-cutpaper .cp .cf-claim-card h1.cp-big{ font:800 22px/1.2 Epilogue,sans-serif; color:#143F41; margin:0; letter-spacing:-.01em; } .cf-claim-card b{ color:inherit; }
+.rl-look-cutpaper .cf-claim-card .rl-fine{ color:#5c6a66 !important; margin-top:14px; } .cf-x{ position:absolute; right:10px; top:8px; width:40px; height:40px; border:0; background:none; font-size:26px; color:#143F41; cursor:pointer; } .cf-ok{ width:100%; margin-top:16px; cursor:pointer; }
+.rl-look-cutpaper .cf-claim-card .rl-btn-2{ background:#f3e3c7; border-color:#f3e3c7; margin-top:0; } .cf-claim-card > .rl-btn-2{ margin-top:16px !important; } .cf-num,.cf-claim-card a.cf-num{ color:#a8351f; font-weight:700; } .cf-num-plain{ text-decoration:none; }
+.cp-one .cp .rl-in{ padding:calc(26px + env(safe-area-inset-top,0px)) 20px 0 !important; position:relative !important; } .cp-sr{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+.cp-one [hidden]{ display:none !important; }
+.cp-info .cf-claim-card{ background:#fffaf0f2; }
+/* a short phone: the picture sinks behind the dock, the words shrink */
+@media (max-width:700px) and (max-height:740px){ .cp{ --drop:-9%; } .cp-shelves{ --drop:13%; } .cp-shelves .cp-scene{ width:auto; height:86%; left:50%; right:auto; transform:translateX(-50%); } .cp-shelves .cp-scene > img{ -webkit-mask-image:linear-gradient(#0000 14%,#000 23%); mask-image:linear-gradient(#0000 14%,#000 23%); } .cp-cover .cp-pills{ display:none; }
+  .rl-look-cutpaper h1,.rl-look-cutpaper h2{ font-size:25px; } .rl-look-cutpaper .cp p{ font-size:15px; margin-top:8px; } .rl-look-cutpaper .cp .rl-in{ padding-top:20px; } .cp-tag{ margin-bottom:8px; } }
+/* a computer: words left, the picture a tall paper panel on the right */
+@media (min-width:701px){
+  .rl-look-cutpaper .cp{ justify-content:center; } .rl-look-cutpaper .cp .rl-in{ position:relative !important; max-width:1180px; padding:72px 96px; grid-template-columns:minmax(0,1fr) minmax(0,.9fr); row-gap:0; }
+  .cp-scene,.cp-shelves .cp-scene{ left:auto; right:max(7vw,calc(50% - 560px)); width:auto; height:min(86vh,820px); max-width:44vw; bottom:auto; top:50%; transform:translateY(-50%); border-radius:26px; overflow:hidden; box-shadow:0 2px 0 #fff6,0 34px 60px -26px rgba(30,20,5,.65),0 8px 18px -8px rgba(30,20,5,.35); }
+  .cp-scene > img{ -webkit-mask-image:none; mask-image:none; }
+  .rl-look-cutpaper h1,.rl-look-cutpaper h2{ font-size:clamp(40px,4.1vw,60px); } .rl-look-cutpaper .cp p{ font-size:20px; margin-top:16px; } .rl-look-cutpaper .cp .rl-fine{ font-size:12.5px !important; }
+  .cp-tag{ justify-self:start; font-size:16px; } .cp-cover .cp-pills{ position:static; justify-content:flex-start; padding:0 !important; margin-top:24px !important; }
+  .rl-look-cutpaper .cp-basket .cp-foot{ position:static; margin-top:24px; max-width:440px; flex-direction:column !important; background:none; padding:0; } .rl-look-cutpaper .cp-foot .rl-fine{ color:#e3efe6 !important; text-align:left; } .cp-one .cp .rl-in{ padding:72px 96px !important; }
+}
+@media (prefers-reduced-motion:reduce){ .rl-look-cutpaper .cp *{ animation:none !important; } .cp-sweep,.cp-steam{ display:none; } }

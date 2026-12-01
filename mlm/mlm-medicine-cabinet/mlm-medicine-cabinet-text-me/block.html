@@ -1,0 +1,25 @@
+<!--
+  mlm/mlm-medicine-cabinet/mlm-medicine-cabinet-text-me
+  Marketing Shark | MLM (company-neutral): "The Natural Medicine Cabinet". Written by MLMSHARK/campaigns/natural/medicine-cabinet/build-pages.mjs
+  from copy.json: change the words there and rebuild, never here. The emails' "message me for the list" link. ITS VIEW IS AN ALERT. Platform only: migration 1180.
+-->
+<div class="rl rl-look-cutpaper cp-one" data-pf-native data-tm data-pf-arrive="#125C56" data-pf-say="Hey {first}, I downloaded the Natural Medicine Cabinet guide, can you send me the shopping list and more info on the oils you recommend for the home?">
+  <div class="rl-frame">
+    <div class="rl-track">
+      <section class="rl-p cp cp-basket is-on">
+        <div class="cp-scene" style="aspect-ratio:1184/1776"><img src="/_p/mlm/mlm-medicine-cabinet/_img/basket.jpg" width="1184" height="1776" alt="" loading="lazy"></div>
+        <div class="rl-in"><div class="cf-claim-card cp-card" data-in>
+          <h1 class="cp-big">Message me<span data-if-name>, {{contact.first_name}},</span> and I'll send you the <b>shopping list</b> and <b>more info on the oils I recommend for the home</b>.</h1>
+          <p>The message is written for you. Tap send and it comes straight to me.</p>
+          <span class="tm-bubble" data-tm-words></span>
+          <div class="rl-btns"><a class="rl-btn" data-tm-text data-pf-text-link data-needs="{{custom_values.mlm_rep_sms}}" href="sms:{{custom_values.mlm_rep_sms}}">💬 Send it as a text</a>
+            <a class="rl-btn rl-btn-2" data-pf-ask data-pf-message-link data-needs="{{custom_values.mlm_rep_messenger}}" href="https://{{custom_values.mlm_rep_messenger}}">Message me on Facebook</a></div>
+          <p class="tm-desk" data-tm-desk hidden>Or text it to <b data-tm-num>{{custom_values.mlm_rep_sms}}</b> from your phone.</p>
+          <p class="rl-fine mlm-ind">{{custom_values.mlm_independence_line}}</p>
+        </div></div>
+      </section>
+    </div>
+  </div>
+</div>
+<script src="/_p/_shared/text-me/v1/text-me.js?v=1" defer></script>
+<script src="/_p/_shared/reel/v1/reel.js?v=6" defer></script>

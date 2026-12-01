@@ -1,0 +1,47 @@
+<!--
+  mlm/mlm-medicine-cabinet/mlm-medicine-cabinet-confirmation-reel
+  Marketing Shark | MLM (company-neutral): "The Natural Medicine Cabinet". Written by MLMSHARK/campaigns/natural/medicine-cabinet/build-pages.mjs
+  from copy.json: change the words there and rebuild, never here. THE CLAIM IS A TAP, NEVER A SWIPE: the claim button opens the Done popup and fetches the bonus step in the background (block.js), whose view is the rep's alert. Platform only: migration 1180.
+-->
+<div class="rl rl-look-cutpaper cp-confirm" data-pf-native data-pf-dock="Swipe up for your shopping list 🎁" data-cf-claim-url="/mlm-medicine-cabinet-bonus" data-pf-arrive="#EFD2AD">
+  <div class="rl-frame">
+    <div class="rl-track">
+
+      <section class="rl-p cp cp-mailbox" aria-label="Your guide is on its way">
+        <div class="cp-scene" style="aspect-ratio:896/1776"><img src="/_p/mlm/mlm-medicine-cabinet/_img/mailbox.jpg" width="896" height="1776" alt="A paper mailbox with a letter in it"><i class="cp-sun" style="left:21%;top:50%"></i></div>
+        <div class="rl-in">
+          <span class="cp-tag" data-in>You're in</span>
+          <h1 data-in style="--d:.1s">Your guide is on its way<span data-if-name>, {{contact.first_name}}</span></h1>
+          <p data-in style="--d:.2s">Check your email in the next couple of minutes. If it isn't there, look in your spam folder.</p>
+          <div class="rl-btns cp-two" data-in style="--d:.3s"><a class="rl-btn" href="/mlm-medicine-cabinet-read">Read it now</a><a class="rl-btn rl-btn-2" href="/_p/mlm/mlm-medicine-cabinet/_guide/natural-medicine-cabinet.pdf" target="_blank" rel="noopener">Get the PDF</a></div>
+        </div>
+        <i class="cp-sweep" aria-hidden="true"></i>
+      </section>
+
+      <section class="rl-p cp cp-basket" aria-label="The shopping list">
+        <div class="cp-scene" style="aspect-ratio:1184/1776"><img src="/_p/mlm/mlm-medicine-cabinet/_img/basket.jpg" width="1184" height="1776" alt="A paper market basket with a blank shopping list" loading="lazy"></div>
+        <div class="rl-in">
+          <span class="cp-tag" data-in>Free bonus</span>
+          <h2 data-in style="--d:.1s">The shopping list</h2>
+          <p data-in style="--d:.2s">All 25 on one page to print and take to the store, with a box to tick for what you already have. I'll message it to you with more info on the oils I recommend for the home.</p>
+          <div class="rl-btns cp-foot" data-in style="--d:.35s"><a class="rl-btn cp-claim " data-cf-claim-open href="/mlm-medicine-cabinet-bonus">🎁 YES! Message me the shopping list + more info</a><p class="rl-fine mlm-ind">{{custom_values.mlm_independence_line}}</p></div>
+        </div>
+        <i class="cp-sweep" aria-hidden="true"></i>
+      </section>
+
+    </div>
+    <nav class="rl-dots" aria-label="Screens"></nav>
+    <div class="rl-arrows"><button type="button" data-go="-1" aria-label="Previous screen"><svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg></button><button type="button" data-go="1" aria-label="Next screen"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button></div>
+  </div>
+  <div class="cf-claim" data-cf-claim role="dialog" aria-modal="true" aria-labelledby="cf-claim-h" hidden>
+    <div class="cf-claim-card">
+      <button type="button" class="cf-x" data-cf-close aria-label="Close">×</button>
+      <span class="cp-tag">Done</span>
+      <p class="cp-big" id="cf-claim-h">I'll message you the <b>shopping list</b> and <b>more info on the oils I recommend for the home</b> within 24 hours, usually much sooner.</p>
+      <p>Check your texts, including your <b>“Unknown Senders” folder</b>, so you don't miss it.</p>
+      <p data-cf-sms><b>Want to make sure it gets to you?</b> Text <b>“LIST”</b> to <a class="cf-num" data-cf-num data-word="LIST" href="sms:{{custom_values.mlm_rep_sms}}?&amp;body=LIST">{{custom_values.mlm_rep_sms}}</a> so it doesn't land in “Unknown Senders”.</p>
+      <button type="button" class="rl-btn cf-ok" data-cf-close>Got it</button>
+    </div>
+  </div>
+</div>
+<script src="/_p/_shared/reel/v1/reel.js?v=6" defer></script>
