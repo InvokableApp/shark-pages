@@ -1,0 +1,48 @@
+{
+/* A button whose value didn't come through leaves the page, or takes its data-alt-href when that one's value did.
+   On a computer, where a text link may open nothing, Messenger comes first when the rep has it. */
+const desk=matchMedia('(hover:hover) and (pointer:fine)').matches;
+for(const el of document.querySelectorAll('[data-needs]')){
+  const ok=k=>{const v=(el.getAttribute(k)||'').trim();return v&&!/^(https?:\/\/)?$|\{\{/.test(v)};
+  if(ok('data-needs')&&!(desk&&ok('data-alt-needs')))continue;
+  if(el.hasAttribute('data-alt-href')&&ok('data-alt-needs')){const a=el.matches('a')?el:el.querySelector('a.btn');a.href=el.getAttribute('data-alt-href');a.classList.remove('contact');continue}
+  el.remove();
+}
+const loadV=v=>{if(v.querySelector('iframe'))return;const f=document.createElement('iframe');f.src='https://player.vimeo.com/video/'+v.dataset.vimeo+'?autoplay=1&title=0&byline=0&portrait=0';f.allow='autoplay; fullscreen; picture-in-picture';f.allowFullscreen=true;f.title='Video';f.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0;z-index:4';v.appendChild(f)};
+document.querySelectorAll('[data-vimeo]').forEach(v=>{v.style.cursor='pointer';v.addEventListener('click',e=>{if(e.target.closest('a'))return;loadV(v)});v.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();loadV(v)}})});
+for(const car of document.querySelectorAll('.car')){
+  const tr=car.querySelector('.track'),cnt=car.querySelector('.count'),bs=car.querySelectorAll('.ctl button'),cards=[...tr.children];
+  const idx=()=>{const w=(cards[0].offsetWidth||1)+14;return Math.min(cards.length-1,Math.round(tr.scrollLeft/w))};
+  const upd=()=>{const i=idx();car.querySelector('.ctl').hidden=tr.scrollWidth<=tr.clientWidth+4;cnt.textContent=`${i+1} OF ${cards.length}`;bs[0].disabled=i===0;bs[1].disabled=i===cards.length-1};
+  bs.forEach(b=>b.addEventListener('click',()=>{const i=Math.max(0,Math.min(cards.length-1,idx()+(+b.dataset.dir)));tr.scrollTo({left:cards[i].offsetLeft-tr.offsetLeft,behavior:'smooth'})}));
+  tr.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});
+  tr.tabIndex=0;tr.setAttribute('aria-label','Swipe for more cards');
+  tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight')bs[1].click();if(e.key==='ArrowLeft')bs[0].click()});
+  upd();addEventListener('resize',upd);
+}
+const secs=[...document.querySelectorAll('.sw section')],rail=document.getElementById('rail'),navs=[...document.querySelectorAll('nav.top a.l')];
+const map={hi:'',videos:'videos',why:'why',product:'product',reasons:'why',comp:'comp',system:'comp',go:'go'};
+secs.forEach(s=>{const a=document.createElement('a');a.href='#'+s.id;rail.appendChild(a)});
+const dots=[...rail.querySelectorAll('a')];
+const so=new IntersectionObserver(es=>es.forEach(en=>{
+  const on=en.intersectionRatio>=.6||en.intersectionRect.height>=innerHeight*.6;
+  en.target.classList.toggle('act',on);
+  if(on){const i=secs.indexOf(en.target);dots.forEach((d,j)=>d.classList.toggle('on',i===j));rail.style.color=en.target.dataset.c;
+    const sid=map[en.target.id];navs.forEach(n=>n.classList.toggle('on',n.getAttribute('href')==='#'+sid));
+    const on=navs.find(n=>n.classList.contains('on'));if(on){const nv=on.parentElement;nv.scrollTo({left:on.offsetLeft-nv.clientWidth/2+on.offsetWidth/2,behavior:'smooth'})}}
+}),{threshold:[0,.1,.2,.3,.4,.5,.6,.7,.8,.9,1]});
+secs.forEach(s=>so.observe(s));
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const t=document.getElementById(a.getAttribute('href').slice(1));if(!t)return;e.preventDefault();t.scrollIntoView({behavior:'smooth'})});
+document.addEventListener('keydown',e=>{if(e.target.closest('.track,a,button,[role=button],video'))return;const i=secs.findIndex(x=>x.classList.contains('act'));let j=-1;
+  if(['ArrowDown','PageDown',' '].includes(e.key))j=i+1;if(['ArrowUp','PageUp'].includes(e.key))j=i-1;
+  while(secs[j]&&!secs[j].offsetHeight)j+=j>i?1:-1;
+  if(i>=0&&j>=0&&j<secs.length){e.preventDefault();secs[j].scrollIntoView({behavior:'smooth'})}});
+/* A phone screen is exactly one screen tall: when its words don't fit under the bar, they shrink until they do. */
+const fit=()=>{for(const s of document.querySelectorAll('.sw section')){
+  const w=s.querySelector('.wrap');w.style.zoom='';
+  if(innerWidth>700||!s.offsetHeight)continue;
+  const up=[...s.querySelectorAll('.up')].some(u=>u.offsetHeight),room=()=>s.clientHeight-58-(up?46:12);
+  let z=1;while(z>.74&&w.getBoundingClientRect().height>room()){z-=.02;w.style.zoom=z.toFixed(2)}
+}};
+fit();addEventListener('load',fit);addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);
+}
