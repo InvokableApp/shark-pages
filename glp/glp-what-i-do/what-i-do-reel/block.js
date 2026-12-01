@@ -71,6 +71,8 @@ document.addEventListener('keydown',e=>{if(e.target.closest('.track,a,button,inp
   if(['ArrowDown','PageDown',' '].includes(e.key))j=i+1;if(['ArrowUp','PageUp'].includes(e.key))j=i-1;
   while(secs[j]&&!secs[j].offsetHeight)j+=j>i?1:-1;
   if(i>=0&&j>=0&&j<secs.length){e.preventDefault();secs[j].scrollIntoView({behavior:'smooth'})}});
+/* This page is English in every language until it has its own translation (block.<lang>.html): say so. */
+document.documentElement.lang='en';document.documentElement.removeAttribute('dir');
 /* The still goes when its video plays (or the tap lands in the player, if Vimeo's script didn't come). */
 for(const v of document.querySelectorAll('.vid')){
   const go=()=>v.classList.add('on');let n=0;
