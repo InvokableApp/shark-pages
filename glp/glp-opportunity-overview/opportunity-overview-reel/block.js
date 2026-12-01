@@ -8,8 +8,8 @@ for(const el of document.querySelectorAll('[data-needs]')){
   if(el.hasAttribute('data-alt-href')&&ok('data-alt-needs')){const a=el.matches('a')?el:el.querySelector('a.btn');a.href=el.getAttribute('data-alt-href');a.classList.remove('contact');continue}
   el.remove();
 }
-const loadV=v=>{if(v.querySelector('iframe'))return;const f=document.createElement('iframe');f.src='https://player.vimeo.com/video/'+v.dataset.vimeo+'?autoplay=1&title=0&byline=0&portrait=0';f.allow='autoplay; fullscreen; picture-in-picture';f.allowFullscreen=true;f.title='Video';f.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0;z-index:4';v.appendChild(f)};
-document.querySelectorAll('[data-vimeo]').forEach(v=>{v.style.cursor='pointer';v.addEventListener('click',e=>{if(e.target.closest('a'))return;loadV(v)});v.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();loadV(v)}})});
+
+
 for(const car of document.querySelectorAll('.car')){
   const tr=car.querySelector('.track'),cnt=car.querySelector('.count'),bs=car.querySelectorAll('.ctl button'),cards=[...tr.children];
   const idx=()=>{const w=(cards[0].offsetWidth||1)+14;return Math.min(cards.length-1,Math.round(tr.scrollLeft/w))};
@@ -33,10 +33,22 @@ const so=new IntersectionObserver(es=>es.forEach(en=>{
 }),{threshold:[0,.1,.2,.3,.4,.5,.6,.7,.8,.9,1]});
 secs.forEach(s=>so.observe(s));
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const t=document.getElementById(a.getAttribute('href').slice(1));if(!t)return;e.preventDefault();t.scrollIntoView({behavior:'smooth'})});
-document.addEventListener('keydown',e=>{if(e.target.closest('.track,a,button,[role=button],video'))return;const i=secs.findIndex(x=>x.classList.contains('act'));let j=-1;
+document.addEventListener('keydown',e=>{if(e.target.closest('.track,a,button,input,textarea,select,label,form,[role=button],video')||document.querySelector('.ask-ov[data-up]'))return;const i=secs.findIndex(x=>x.classList.contains('act'));let j=-1;
   if(['ArrowDown','PageDown',' '].includes(e.key))j=i+1;if(['ArrowUp','PageUp'].includes(e.key))j=i-1;
   while(secs[j]&&!secs[j].offsetHeight)j+=j>i?1:-1;
   if(i>=0&&j>=0&&j<secs.length){e.preventDefault();secs[j].scrollIntoView({behavior:'smooth'})}});
+/* The still goes when its video plays (or the tap lands in the player, if Vimeo's script didn't come). */
+for(const v of document.querySelectorAll('.vid')){
+  const go=()=>v.classList.add('on');let n=0;
+  (function hook(){const f=v.querySelector('.qv iframe');
+    if(!f){if(n++<60)setTimeout(hook,200);return}
+    addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement===f)go()},300));
+    const ready=()=>{try{new Vimeo.Player(f).on('play',go)}catch(e){}};
+    if(window.Vimeo)return ready();
+    const s=document.createElement('script');s.src='https://player.vimeo.com/api/player.js';s.onload=ready;document.head.appendChild(s);
+  })();
+}
+
 /* A phone screen is exactly one screen tall: when its words don't fit under the bar, they shrink until they do. */
 const fit=()=>{for(const s of document.querySelectorAll('.sw section')){
   const w=s.querySelector('.wrap');w.style.zoom='';
