@@ -65,7 +65,7 @@
         '<span class="ks-lb">' + w[1] + (w[2] ? "<i>" + w[2] + "</i>" : "") + "</span></div>";
     }
     html += '<div class="ks-day-c is-fin" style="--i:7"><span class="ks-wd">' + (finale ? fmt(finale) : "The Tuesday after") +
-      '</span><span class="ks-ic">🏆</span><span class="ks-lb">Grand finale<i>8 PM ET · grand prize drawing</i></span></div>';
+      '</span><span class="ks-ic">🏆</span><span class="ks-lb">Grand finale<i>8 PM ET · grand prize winner</i></span></div>';
     wk.innerHTML = html;
   }
 

@@ -29,7 +29,7 @@
               <a class="rl-btn rl-btn-2" href="https://{{custom_values.nueva_kickstart_invite}}" target="_blank" rel="noopener">👋 Join the group</a></div>
             </li>
             <li>
-              <b data-ks-n>3</b><div><strong>Save the date</strong>
+              <b>3</b><div><strong>Save the date</strong>
               <span data-lives>We start on <span data-ks="start"></span>. The grand finale is <span data-ks="finale"></span> at 8 PM Eastern.</span>
               <span data-nolives>We start on <span data-ks="start"></span> and finish on <span data-ks="end"></span>.</span>
               <a class="rl-btn rl-btn-2" data-ks-cal href="#" target="_blank" rel="noopener">📅 Add it to my calendar</a></div>
@@ -47,8 +47,9 @@
           <div class="ks-guide" data-in style="--d:.15s">
             <a href="https://nuevabodykickstart.com" target="_blank" rel="noopener"><span class="ks-gi">📘</span><b>The Kickstart Guide</b><span>When to take your products, the 4-4-12 meal timing and the daily check-ins</span></a>
             <a href="https://mealplan.nuevabodykickstart.com" target="_blank" rel="noopener"><span class="ks-gi">🥗</span><b>The 7-day meal plan</b><span>Breakfast, lunch and dinner for all 7 days, with vegan and gluten-free swaps, if you want it</span></a>
+            <a data-needs="{{custom_values.nueva_kickstart_checkin}}" href="https://{{custom_values.nueva_kickstart_checkin}}" target="_blank" rel="noopener"><span class="ks-gi">📍</span><b>Our Facebook group</b><span>Check in there every day by 2 PM Eastern</span></a>
           </div>
-          <div class="ks-tip" data-in style="--d:.3s" data-lives><b>Before day 1</b>Take a before photo, weigh in and take your measurements. If you win a prize, Nueva asks for them.</div>
+          <div class="ks-tip" data-in style="--d:.3s" data-lives><b>Before day 1</b>Take a before photo, weigh in and take your measurements. You'll need them if you want a chance at the grand prize. Your final check-in is the Monday after, by 2 PM Eastern.</div>
           <div class="ks-tip" data-in style="--d:.3s" data-nolives><b>Before day 1</b>Take a before photo, weigh in and take your measurements, so you can compare at the end of the week.</div>
         </div>
       </section>
@@ -74,9 +75,12 @@
   </div>
 </div>
 <script>
-/* Number the to-do list right when the invite step hides itself (no invite link: steps 1 and 2, not 1 and 3). */
-(function () { var li = document.querySelector('.ks-todo li[data-needs]'); var n = document.querySelector('[data-ks-n]');
-  if (li && n && !li.getAttribute('data-needs').replace(/\{\{[^}]*\}\}/g, '').trim()) { li.remove(); n.textContent = '2'; } })();
+/* Drop the steps whose link is empty, then number what's left (no invite or check-in link: 1 and 2). */
+(function () {
+  [].forEach.call(document.querySelectorAll('.ks-todo li[data-needs]'), function (li) {
+    if (!li.getAttribute('data-needs').replace(/\{\{[^}]*\}\}/g, '').trim()) li.remove(); });
+  [].forEach.call(document.querySelectorAll('.ks-todo > li > b'), function (b, i) { b.textContent = i + 1; });
+})();
 </script>
-<script src="/_p/nueva/n-kickstart/ks-dates.js?v=2"></script>
+<script src="/_p/nueva/n-kickstart/ks-dates.js?v=3"></script>
 <script src="/_p/_shared/reel/v1/reel.js?v=4" defer></script>
