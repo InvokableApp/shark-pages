@@ -1,0 +1,17 @@
+@import url("https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400..800&display=swap");
+/* _shared/reel/looks/sixties.css: LOOK "Sixties cookbook" (references/REEL-LOOKS.md; Jeff 2026-12-01, MLM Unhappy Stomach: "do 60s cookbook
+ * that looks awesome"). Gouache and ink on flat tomato, mustard, olive, sky and cream; Gloock headlines in chocolate or cream. This file is the
+ * colours, type, buttons and the Done popup only: each funnel draws its own screens (its _screens.css). Use: @import after reel.css,
+ * <div class="rl rl-look-sixties">. */
+.rl.rl-look-sixties{ --paper:#F6E8C6; --tint:#E3B32A; --night:#B5281A; --ink:#3B2012; --body:#4A3424; --grey:#6b5644; --on-dark:#FFF6E0; --head:Gloock,Georgia,serif; --head-w:400; --sans:Figtree,system-ui,sans-serif;
+  --eyebrow:#A92E1C; --eyebrow-dark:#FFE3A6; --cta:#A92E1C; --cta-ink:#FFF6E0; --mark:#A92E1C; --shade:59,32,18; --sk-accent:#A92E1C; --pfn-accent:#A92E1C; --pfn-ink:#FFF6E0; --dock-flip:#FFF1CF; --dock-flip-ink:#3B2012; }
+.rl-look-sixties h1,.rl-look-sixties h2,.rl-look-sixties h3{ font-synthesis:none; letter-spacing:-.005em; line-height:1.06; color:var(--ink); }
+.rl-look-sixties .nf-tag{ display:inline-block; background:#A92E1C; color:#FFF6E0; font:700 14px/1.2 Figtree,sans-serif; padding:7px 13px; border-radius:99px; }
+.rl-look-sixties .rl-btn{ border-radius:12px; font-family:Figtree,sans-serif; font-weight:800; background:#A92E1C; border-color:#A92E1C; color:#FFF6E0; } .rl-look-sixties .rl-btn-2{ background:#FFF6E0; border-color:#A92E1C; color:#3B2012; }
+.cf-claim{ position:absolute; inset:0; z-index:30; display:grid; place-items:center; padding:20px; background:rgba(59,32,18,.66); opacity:0; transition:opacity .25s; } .cf-claim[hidden]{ display:none; } .cf-claim.is-open{ opacity:1; }
+.rl-look-sixties .cf-claim-card{ position:relative; width:100%; max-width:440px; background:#FFF8E8; border:3px solid #A92E1C; outline:1.5px solid #A92E1C; outline-offset:-10px; border-radius:6px; padding:30px 28px 28px; box-shadow:0 24px 44px -18px rgba(40,18,8,.8); color:#3B2012; }
+.rl-look-sixties .cf-claim-card p{ color:#4A3424; font-size:16px; } .rl-look-sixties .nf-big{ font:400 23px/1.2 Gloock,Georgia,serif !important; color:#3B2012 !important; margin:14px 0 0; } .nf-big b,.cf-claim-card b{ color:inherit; font-weight:inherit; } .cf-claim-card p:not(.nf-big) b{ font-weight:700; }
+.cf-x{ position:absolute; right:14px; top:12px; width:40px; height:40px; border:0; background:none; font-size:26px; color:#3B2012; cursor:pointer; } .cf-ok{ width:100%; margin-top:16px; cursor:pointer; } .cf-num,.rl-look-sixties a.cf-num{ color:#A92E1C; font-weight:700; } .cf-num-plain{ text-decoration:none; } .cf-claim-card > .rl-btn-2{ margin-top:16px !important; }
+.nf-sr{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); } .nf-one [hidden]{ display:none !important; }
+/* the form sheet takes the cookbook's cream */
+html:has(.rl-look-sixties) .pf-ov:not([data-light]) .pf-card:not([data-done]){ background:#5a2417; } html:has(.rl-look-sixties) .pf-ov:not([data-light]) .pf-f input{ background:#47190e; border-color:#a5634f; color:#FFF6E0; }

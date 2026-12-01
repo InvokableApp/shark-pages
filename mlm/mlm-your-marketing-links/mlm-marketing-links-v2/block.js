@@ -96,7 +96,12 @@ var SYS = {
         name:"Headache Days",
         tease:"15 less obvious natural helps, sells your oils",
         guides:[ { label:"The Two Week Tracker", path:"mlm-headache-days-tracker" }, { label:"Read 15 Natural Helps online", path:"mlm-headache-days-read" } ],
-        desc:"A free guide to 15 things to try on a headache day that most people haven't, with when to call a doctor on page one. They can ask you for the two week tracker and you get an alert with your message written. More info on the oils you recommend, for how a room smells, comes later." } ]},
+        desc:"A free guide to 15 things to try on a headache day that most people haven't, with when to call a doctor on page one. They can ask you for the two week tracker and you get an alert with your message written. More info on the oils you recommend, for how a room smells, comes later." },
+      { slug:"mlm-unhappy-stomach", icon:"leaf", platformOnly:true,
+        name:"Unhappy Stomach",
+        tease:"15 less obvious natural helps, sells your oils",
+        guides:[ { label:"The Food And Feelings Diary", path:"mlm-unhappy-stomach-diary" }, { label:"Read 15 Natural Helps online", path:"mlm-unhappy-stomach-read" } ],
+        desc:"A free guide to 15 things to try for an unhappy stomach that most people haven't, with when to call a doctor on page one. They can ask you for the food and feelings diary and you get an alert with your message written. More info on the oils you recommend, for how a room smells, comes later." } ]},
     /* Only reps who gave a license number at setup (needs: platform 1122, rep-hub.mjs): the cards and the pages. */
     { label:"Life insurance", needs:"mlm_license_number", items:[
       { slug:"mlm-funeral-cost", icon:"quiz", platformOnly:true,
