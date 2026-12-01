@@ -88,7 +88,7 @@ var SYS = {
         guides:[ { label:"The room by room checklist", path:"mlm-swap-checklist" } ],
         desc:"Six questions about their kitchen, laundry and water give them their three top swaps, most of them free. They can ask you for the 29 swap room by room checklist, and you get an alert with your text written." },
       { slug:"mlm-medicine-cabinet", icon:"leaf", platformOnly:true,
-        name:"The Natural Medicine Cabinet",
+        name:"Natural Medicine Cabinet",
         tease:"25 things to keep at home, sells your oils",
         guides:[ { label:"The Shopping List", path:"mlm-medicine-cabinet-list" }, { label:"Read The Natural Medicine Cabinet online", path:"mlm-medicine-cabinet-read" } ],
         desc:"A free guide to 25 things to keep at home, how to use each one and when to call a doctor. They can ask you for the shopping list and more info on the oils you recommend for how a room smells, and you get an alert with your message written." } ]},
