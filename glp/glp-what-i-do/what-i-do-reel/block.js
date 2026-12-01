@@ -17,7 +17,7 @@ const res=[
   {n:'Laura and her husband',q:'Our journey just gets better and better!! Consistency is the key!!',i:'p-laura'},
   {n:'Real results at 68',q:'After trying the drops, I was able to control the snacking better. Once I started seeing changes, I was hooked!',i:'p-68'},
   {n:'Dr. Jeremy',c:'Before, and after, side by side.',i:'p-drjer'},
-  {n:'Lutian',c:'triGLP drops and the IGNYT drink, and just getting started.',i:'p-lutian'},
+  {n:'Lutian',c:'triGLP drops and the IGNYT drink, and just getting started.',i:'p-lutian-pair'},
   {n:'March to August',q:'First I just loved that the drops were helping my appetite control. Now I can see the results.',i:'p-aug'},
   {n:'Three months in',c:'Three check-ins in the same doorway, November to February.',i:'p-weighin'},
   {n:'On triGLP',c:'Before, and after with triGLP in hand.',i:'p-blonde'},
