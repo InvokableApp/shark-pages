@@ -91,7 +91,12 @@ var SYS = {
         name:"Natural Medicine Cabinet",
         tease:"25 natural remedies and basics, sells your oils",
         guides:[ { label:"The Shopping List", path:"mlm-medicine-cabinet-list" }, { label:"Read The Natural Medicine Cabinet online", path:"mlm-medicine-cabinet-read" } ],
-        desc:"A free guide to 25 natural remedies and home basics, how to use each one and when to call a doctor. They can ask you for the shopping list and more info on the oils you recommend for how a room smells, and you get an alert with your message written." } ]},
+        desc:"A free guide to 25 natural remedies and home basics, how to use each one and when to call a doctor. They can ask you for the shopping list and more info on the oils you recommend for how a room smells, and you get an alert with your message written." },
+      { slug:"mlm-headache-days", icon:"leaf", platformOnly:true,
+        name:"Headache Days",
+        tease:"15 less obvious natural helps, sells your oils",
+        guides:[ { label:"The Two Week Tracker", path:"mlm-headache-days-tracker" }, { label:"Read 15 Natural Helps online", path:"mlm-headache-days-read" } ],
+        desc:"A free guide to 15 things to try on a headache day that most people haven't, with when to call a doctor on page one. They can ask you for the two week tracker and you get an alert with your message written. More info on the oils you recommend, for how a room smells, comes later." } ]},
     /* Only reps who gave a license number at setup (needs: platform 1122, rep-hub.mjs): the cards and the pages. */
     { label:"Life insurance", needs:"mlm_license_number", items:[
       { slug:"mlm-funeral-cost", icon:"quiz", platformOnly:true,
