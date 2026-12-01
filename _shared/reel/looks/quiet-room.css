@@ -50,3 +50,5 @@
   .nf-rows b{ font-size:22px; } .nf-rows span{ font-size:18px; } .rl-look-quiet .nf-foot{ position:static; margin-top:24px; max-width:440px; flex-direction:column !important; background:none; padding:0; } .rl-look-quiet .nf-foot .rl-fine{ text-align:left; }
 }
 @media (prefers-reduced-motion:reduce){ .rl-look-quiet .nf *{ animation:none !important; } .nf-steam{ display:none; } }
+/* the form sheet takes the room's slate, not the platform's near black (it picks dark because the screen is dark) */
+html:has(.rl-look-quiet) .pf-ov:not([data-light]) .pf-card:not([data-done]){ background:#2f424c; } html:has(.rl-look-quiet) .pf-ov:not([data-light]) .pf-f input{ background:#24343c; border-color:#5f7681; color:#FBF6EA; }
