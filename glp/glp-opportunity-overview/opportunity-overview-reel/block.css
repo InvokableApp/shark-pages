@@ -7,10 +7,10 @@ LAYOUT: sticky nav, right progress rail, "swipe up" cue, carousels with 1 OF N c
 */
 :root{color-scheme:light;--or:#EE6A2C;--or2:#C4501C;--ink:#121212;--dk:#0E0E0F;--lt:#F2F2F4;--card:#fff}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-/* Phones scroll freely. A forced snap fought every button's scroll on iPhone Safari (Joe 2026-12-02, on the What I Do
-   page built the same way). Computers keep a gentle snap. */
-@media (pointer:fine){html{scroll-snap-type:y proximity}}
+/* ONE CARD A SWIPE on phones and computers (Joe 2026-12-02: "The page lost its scroll effect claude - on both desktop and
+   mobile"). The glitch that took the snap off (68f3dfe) came from cards taller than the screen under it, so every card is
+   exactly one screen: one with more than fits scrolls inside itself, then the next swipe pages. */
+html{scroll-snap-type:y mandatory;scroll-behavior:smooth}
 body{margin:0;background:var(--dk);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 img{display:block;max-width:100%}button{font:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--or);outline-offset:3px}
@@ -27,7 +27,10 @@ nav.top a.on{background:var(--or);color:#fff}
 .rail a{color:inherit;width:5px;height:5px;border-radius:5px;background:currentColor;opacity:.35;transition:height .25s,opacity .25s}
 .rail a.on{height:22px;opacity:1}
 
-section{min-height:100svh;scroll-snap-align:start;padding:68px max(6vw,20px) 52px;position:relative;display:flex;flex-direction:column;justify-content:center}
+section{height:100svh;scroll-snap-align:start;scroll-snap-stop:always;padding:68px max(6vw,20px) 12px;position:relative;display:flex;flex-direction:column;overflow-y:auto;overflow-x:clip;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+section::-webkit-scrollbar{display:none}
+section>.wrap{margin-block:auto}   /* centred, and a card taller than the screen starts at its top, never cut off */
+.hero{overflow:clip}   /* its glow arc (.hero::after) hangs below the card: cut at the card's edge, as the next card always covered it */
 section.d{background:var(--dk);color:#F4F4F4}
 section.l{background:var(--lt);color:var(--ink)}
 .wrap{width:100%;max-width:1040px;margin:0 auto;padding-right:18px}
@@ -36,7 +39,7 @@ section.l{background:var(--lt);color:var(--ink)}
 :where(.sw) h1{font-size:clamp(38px,8vw,72px)}:where(.sw) h2{font-size:clamp(28px,5.6vw,52px)}
 h1 em,h2 em{font-style:normal;color:var(--or)}
 .lede{font-size:17px;max-width:60ch;margin:0 0 18px;opacity:.88}
-.up{position:absolute;left:0;right:0;bottom:10px;text-align:center;font:800 10px/1 Archivo,sans-serif;letter-spacing:2px;color:var(--or);text-decoration:none}
+.up{display:block;flex:none;margin-top:14px;text-align:center;font:800 10px/1 Archivo,sans-serif;letter-spacing:2px;color:var(--or);text-decoration:none}
 .up svg{display:block;margin:0 auto 6px;animation:bob 1.6s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-5px)}}
 
 .rv>*{opacity:0;filter:blur(10px);transform:translateY(22px);transition:opacity .7s ease,filter .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
@@ -184,7 +187,7 @@ section.act .rv>*:nth-child(2){transition-delay:.08s}section.act .rv>*:nth-child
 
 /* mobile: every slide is exactly one screen so swipes snap cleanly */
 @media (max-width:700px){
-  section{height:100svh;min-height:0;overflow:hidden}
+  section{height:100svh;min-height:0}
   #what .btns,#results .btns{flex-wrap:nowrap;gap:8px}#what .btns .btn{flex:1;justify-content:center;text-align:center;min-height:44px;padding:0 10px;font-size:13px}
   #next .path{padding:16px;gap:10px}#next .path h3{font-size:19px}#next .fda{margin-top:14px;font-size:11.5px}
 }
@@ -299,7 +302,7 @@ nav.top .mb{display:none}
 .h1x .s2{font-size:1.15em;line-height:.98;margin-bottom:14px;background:linear-gradient(100deg,#FF9F5A 0%,#FF7A33 45%,#F0531A 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;filter:drop-shadow(0 0 14px rgba(255,110,40,.16))}
 .h1x .s3{font-size:.5em;line-height:1.38;color:#E8E8E8}
 #hi .eye{display:none}
-#hi .up{bottom:18px}#hi .up svg{margin-bottom:10px}
+#hi .up svg{margin-bottom:10px}
 .h1x .nyc{color:var(--or);font-weight:inherit;position:relative;display:inline-block;white-space:nowrap}
 @media (min-width:701px){#hi .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr);grid-template-areas:"e i" "h i" "l i";column-gap:32px;align-items:center;align-content:center}#hi .eye{grid-area:e}#hi h1{grid-area:h}#hi .lede{grid-area:l}#hi .hprod{grid-area:i;max-height:62svh;width:100%;object-fit:contain}}
 @media (max-width:700px){.h1x{font-size:clamp(34px,10.5vw,44px)}.h1x .s1,.h1x .s3{font-size:.52em}#hi .hprod{max-height:26svh}}
@@ -342,7 +345,7 @@ nav.top .mb{display:none}
 .cc .ci{font-size:26px}.cc b{font:900 20px/1.1 Archivo,sans-serif;text-transform:uppercase}.cc small{color:#BDBDBD;font-size:13.5px}
 .paths{grid-template-columns:repeat(3,minmax(0,1fr))!important}
 @media (max-width:700px){
-  section{height:100svh;min-height:0;overflow:hidden}
+  section{height:100svh;min-height:0}
   #videos .vid{height:min(calc(100svh - 270px),calc((100vw - 110px) * 1.7778))}
   .pgrid{grid-template-columns:1fr;gap:8px}.pbottle{height:130px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.st small{font-size:10px}
   .st{padding:9px 10px}.st b{font-size:24px}.st small{font-size:11px}
@@ -381,7 +384,7 @@ nav.top .mb{display:none}
 
 .ctl[hidden]{display:none}
 
-@media (max-width:700px){section{padding-top:58px;padding-bottom:46px}section:last-of-type{padding-bottom:12px}}
+@media (max-width:700px){section{padding-top:58px;padding-bottom:10px}}
 @media (max-width:700px) and (max-height:700px){
   .vid.dark .play{left:5%!important;right:5%!important}.vthumb .play .wf{font-size:13px;letter-spacing:.6px}
   #system .co{padding:7px 8px;gap:6px}#system .co i{width:22px;height:22px;border-radius:7px}#system .co i svg{width:12px;height:12px}
