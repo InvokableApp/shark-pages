@@ -1,0 +1,18 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600..700&family=Figtree:wght@400..800&display=swap");
+/* _shared/reel/looks/stitched.css: LOOK "Stitched" (references/REEL-LOOKS.md; Jeff 2026-12-02, MLM Wind Down At Night: "lets do a").
+ * Hand embroidery on navy linen: cream wool, honey gold, dusty rose and sage; Fraunces headlines in cream on navy. This file is the colours, type,
+ * buttons and the Done popup only: each funnel draws its own screens (its _screens.css). Use: @import after reel.css, <div class="rl rl-look-stitched">. */
+.rl.rl-look-stitched{ --paper:#F6E9CF; --tint:#24305a; --night:#1b2540; --ink:#1b2540; --body:#2b3550; --grey:#5d6378; --on-dark:#FFF6E0; --head:Fraunces,Georgia,serif; --head-w:600; --sans:Figtree,system-ui,sans-serif;
+  --eyebrow:#A4504A; --eyebrow-dark:#E9B44C; --cta:#E9B44C; --cta-ink:#1b2540; --mark:#E9B44C; --shade:15,22,44; --sk-accent:#E9B44C; --pfn-accent:#E9B44C; --pfn-ink:#1b2540; --dock-flip:#E9B44C; --dock-flip-ink:#1b2540; }
+.rl-look-stitched h1,.rl-look-stitched h2,.rl-look-stitched h3{ font-synthesis:none; letter-spacing:-.005em; line-height:1.06; color:var(--ink); }
+.rl-look-stitched .nf-tag{ display:inline-block; background:#E9B44C; color:#1b2540; font:700 14px/1.2 Figtree,sans-serif; padding:7px 13px; border-radius:99px; }
+.rl-look-stitched .rl-btn{ border-radius:12px; font-family:Figtree,sans-serif; font-weight:800; background:#E9B44C; border-color:#E9B44C; color:#1b2540; } .rl-look-stitched .rl-btn-2{ background:transparent; border-color:#F6E9CF; color:#F6E9CF; }
+.cf-claim{ position:absolute; inset:0; z-index:30; display:grid; place-items:center; padding:20px; background:rgba(15,22,44,.7); opacity:0; transition:opacity .25s; } .cf-claim[hidden]{ display:none; } .cf-claim.is-open{ opacity:1; }
+.rl-look-stitched .cf-claim-card{ position:relative; width:100%; max-width:440px; background:#FBF4E4; border:3px dashed #E9B44C; outline:1.5px solid #1b2540; outline-offset:-10px; border-radius:6px; padding:30px 28px 28px; box-shadow:0 24px 44px -18px rgba(8,12,28,.8); color:#1b2540; }
+.rl-look-stitched .cf-claim-card p{ color:#2b3550; font-size:16px; } .rl-look-stitched .nf-big{ font:600 23px/1.2 Fraunces,Georgia,serif !important; color:#1b2540 !important; margin:14px 0 0; } .nf-big b,.cf-claim-card b{ color:inherit; font-weight:inherit; } .cf-claim-card p:not(.nf-big) b{ font-weight:700; }
+.cf-x{ position:absolute; right:14px; top:12px; width:40px; height:40px; border:0; background:none; font-size:26px; color:#1b2540; cursor:pointer; } .cf-ok{ width:100%; margin-top:16px; cursor:pointer; } .cf-num,.rl-look-stitched a.cf-num{ color:#A4504A; font-weight:700; } .cf-num-plain{ text-decoration:none; } .cf-claim-card > .rl-btn-2{ margin-top:16px !important; }
+.nf-sr{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); } .nf-one [hidden]{ display:none !important; }
+/* the form sheet takes the navy linen */
+html:has(.rl-look-stitched) .pf-ov:not([data-light]) .pf-card:not([data-done]){ background:#24305a; } html:has(.rl-look-stitched) .pf-ov:not([data-light]) .pf-f input{ background:#15203a; border-color:#6b7494; color:#F6E9CF; }
+
+.rl-look-stitched .cf-claim-card .rl-btn-2{ background:#FBF4E4; border-color:#1b2540; color:#1b2540; }
