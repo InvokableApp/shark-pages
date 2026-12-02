@@ -1,0 +1,17 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Figtree:wght@400..800&display=swap");
+/* _shared/reel/looks/watercolor.css: LOOK "Watercolor" (references/REEL-LOOKS.md; Jeff 2026-12-02, MLM That Time of the Month: "watercolor, thats awesome").
+ * Loose watercolor on warm cotton paper: terracotta, blush, ochre and sage, fine ink lines; Cormorant Garamond headlines in ink brown on paper. This file is
+ * the colours, type, buttons and the Done popup only: each funnel draws its own screens (its _screens.css). Use: @import after reel.css, <div class="rl rl-look-watercolor">. */
+.rl.rl-look-watercolor{ --paper:#F8F2E9; --tint:#F1E2D2; --night:#4a2219; --ink:#4a2219; --body:#5e3a2e; --grey:#7a5e52; --on-dark:#FFF8EE; --head:'Cormorant Garamond',Georgia,serif; --head-w:700; --sans:Figtree,system-ui,sans-serif;
+  --eyebrow:#9a3f28; --eyebrow-dark:#F2C6A8; --cta:#B8563B; --cta-ink:#fff; --mark:#B8563B; --shade:74,34,25; --sk-accent:#B8563B; --pfn-accent:#B8563B; --pfn-ink:#fff; --dock-flip:#B8563B; --dock-flip-ink:#fff; }
+.rl-look-watercolor h1,.rl-look-watercolor h2,.rl-look-watercolor h3{ font-synthesis:none; letter-spacing:0; line-height:1.06; color:var(--ink); }
+.rl-look-watercolor .nf-tag{ display:inline-block; background:#B8563B; color:#fff; font:700 14px/1.2 Figtree,sans-serif; padding:7px 13px; border-radius:99px; }
+.rl-look-watercolor .rl-btn{ border-radius:12px; font-family:Figtree,sans-serif; font-weight:800; background:#B8563B; border-color:#B8563B; color:#fff; } .rl-look-watercolor .rl-btn-2{ background:transparent; border-color:#4a2219; color:#4a2219; }
+.cf-claim{ position:absolute; inset:0; z-index:30; display:grid; place-items:center; padding:20px; background:rgba(74,34,25,.55); opacity:0; transition:opacity .25s; } .cf-claim[hidden]{ display:none; } .cf-claim.is-open{ opacity:1; }
+.rl-look-watercolor .cf-claim-card{ position:relative; width:100%; max-width:440px; background:#FFFCF7; border:1.5px solid #E5C9B6; border-radius:18px; padding:30px 28px 28px; box-shadow:0 24px 44px -18px rgba(74,34,25,.6); color:#4a2219; }
+.rl-look-watercolor .cf-claim-card p{ color:#5e3a2e; font-size:16px; } .rl-look-watercolor .nf-big{ font:700 25px/1.15 'Cormorant Garamond',Georgia,serif !important; color:#4a2219 !important; margin:14px 0 0; } .nf-big b,.cf-claim-card b{ color:inherit; font-weight:inherit; } .cf-claim-card p:not(.nf-big) b{ font-weight:700; }
+.cf-x{ position:absolute; right:14px; top:12px; width:40px; height:40px; border:0; background:none; font-size:26px; color:#4a2219; cursor:pointer; } .cf-ok{ width:100%; margin-top:16px; cursor:pointer; } .cf-num,.rl-look-watercolor a.cf-num{ color:#9a3f28; font-weight:700; } .cf-num-plain{ text-decoration:none; } .cf-claim-card > .rl-btn-2{ margin-top:16px !important; }
+.nf-sr{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); } .nf-one [hidden]{ display:none !important; }
+/* the form sheet takes the ink brown */
+html:has(.rl-look-watercolor) .pf-ov:not([data-light]) .pf-card:not([data-done]){ background:#4a2219; } html:has(.rl-look-watercolor) .pf-ov:not([data-light]) .pf-f input{ background:#3a1a12; border-color:#8a5a4a; color:#FBF1E6; }
+.rl-look-watercolor .cf-claim-card .rl-btn-2{ background:#FFFCF7; border-color:#4a2219; color:#4a2219; }
