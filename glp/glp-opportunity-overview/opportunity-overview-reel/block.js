@@ -36,7 +36,8 @@ const mark=()=>{const t=here();if(!t||t===cur)return;cur=t;t.classList.add('act'
   const sid=map[t.id];navs.forEach(n=>n.classList.toggle('on',n.getAttribute('href')==='#'+sid));
   const on=navs.find(n=>n.classList.contains('on'));if(on){const nv=on.parentElement;nv.scrollTo({left:on.offsetLeft-nv.clientWidth/2+on.offsetWidth/2})}};
 let tick=0;const onScroll=()=>{if(!tick){tick=1;requestAnimationFrame(()=>{tick=0;mark()})}};
-addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);mark();
+document.querySelector('.sw main').addEventListener('scroll',onScroll,{passive:true});   /* v2: the cards scroll in .sw main, not the page */
+addEventListener('resize',onScroll);mark();
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const t=document.getElementById(a.getAttribute('href').slice(1));if(!t)return;e.preventDefault();t.scrollIntoView({behavior:'smooth'})});
 document.addEventListener('keydown',e=>{if(e.target.closest('.track,a,button,input,textarea,select,label,form,[role=button],video')||document.querySelector('.ask-ov[data-up]'))return;const i=secs.indexOf(here());let j=-1;
   if(['ArrowDown','PageDown',' '].includes(e.key))j=i+1;if(['ArrowUp','PageUp'].includes(e.key))j=i-1;
