@@ -8,9 +8,13 @@
   ⚠️ THE ONE THING THIS PAGE ASKS FOR is the native page's: message "VIEW COMPENSATION PLAN" to the rep on Messenger, or
      text it. The button goes where the native page's did, the DM redirect step /wfh-redirect-message (the rep's
      Messenger): that visit fires the Fire Lead alert. The text is an sms: link with the words in it.
+  THE REP'S SWITCH (Jeff, 2026-12-02; platform migration 1330, the switch on the funnel's screen in the app): with
+     glp_side_hustle_opportunity "on", block.js turns the main button and the bottom button into "See the opportunity",
+     opening the rep's /opportunity-overview, and drops the "message a company leader" line under it. The Messenger and
+     text buttons on the last screen stay. English only: the other languages keep the comp plan button.
   The look is the quiz reel's sheet (block.css imports it).
 -->
-<div class="rl rl-match rl-glpq rlr" data-pf-native data-pf-message="to see the compensation plan" data-pf-say="VIEW COMPENSATION PLAN" data-pf-arrive="#ffffff">
+<div class="rl rl-match rl-glpq rlr" data-opp-switch="{{custom_values.glp_side_hustle_opportunity}}" data-pf-native data-pf-message="to see the compensation plan" data-pf-say="VIEW COMPENSATION PLAN" data-pf-arrive="#ffffff">
   <div class="rl-frame">
     <div class="rl-track">
 
