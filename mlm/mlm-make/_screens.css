@@ -1,0 +1,64 @@
+/* mlm-make: each screen's own layout. Written from MLMSHARK/campaigns/natural/diy/screens.css: change it there. A real kitchen table photo, the words on the linen.
+ * The picture is pinned to the bottom of a phone (right of a computer) and the linen colour runs on above it, so the words sit on paper at any size. */
+.z{ container:z / size; background:#E3D8CA; } .z.z{ justify-content:flex-start; }
+.z-st{ position:absolute; left:0; right:0; bottom:0; } .z-st img.pic{ display:block; width:100%; height:auto; -webkit-mask-image:linear-gradient(#0000,#000 6%); mask-image:linear-gradient(#0000,#000 6%); }
+.z-w{ position:absolute; z-index:3; left:26px; right:26px; top:calc(30px + env(safe-area-inset-top,0px)); }
+.z h1,.z h2{ text-wrap:balance; color:#3b3226; font-family:'Libre Caslon Text',Georgia,serif; font-weight:700; letter-spacing:0; } .z p{ margin:0; font-weight:500; color:#4d4236; } .z .rl-fine{ max-width:none; }
+.z h2{ font-size:clamp(28px,8.4cqw,40px); line-height:1.02; } .z-w > p{ font-size:clamp(16px,4.4cqw,18px); line-height:1.45; margin-top:14px; }
+.z .rl-btn{ min-height:46px; padding:11px 10px; display:grid; place-items:center; font-size:16px; line-height:1.2; }
+/* 1 cover: the big 15 in terracotta */
+.z-cover .z-w{ top:calc(36px + env(safe-area-inset-top,0px)); right:44px; } .z-cover h1{ font-size:clamp(22px,7cqw,30px); line-height:1.05; } .z-cover h1 .n{ display:block; font:700 clamp(80px,25cqw,112px)/.78 'Libre Caslon Text',serif; color:#A85A22; margin:.06em 0 .04em -.03em; }
+/* 2 the hot water bottle, and then what */
+.z-spray .z-w{ right:40px; }
+/* 3 the menu: four photos on a card */
+.z-card{ position:absolute; inset:calc(14px + env(safe-area-inset-top,0px)) 16px calc(var(--dock-room) + 2px) 16px; display:flex; flex-direction:column; padding:18px 16px 10px; background:#FBF7EE; border:1.5px solid #E2D3BE; border-radius:18px; box-shadow:0 14px 30px -18px #3b322666; }
+.z-hd{ text-align:center; padding-bottom:4px; } .z-menu h2{ font-size:clamp(27px,8cqw,36px); } .z-hd::after{ content:""; display:block; width:60px; height:3px; margin:8px auto 0; border-radius:3px; background:#A85A22; opacity:.7; }
+.z-rows{ flex:1; min-height:0; display:grid; grid-template-rows:repeat(4,minmax(0,1fr)); } .z-row{ display:flex; align-items:center; gap:8px; min-height:0; } .z-row:nth-child(even){ flex-direction:row-reverse; }
+.z-row img{ height:100%; width:42%; object-fit:contain; -webkit-mask-image:radial-gradient(closest-side,#000 75%,#0000); mask-image:radial-gradient(closest-side,#000 75%,#0000); } .z-row > div{ flex:1; display:flex; gap:10px; align-items:center; }
+.z-row i{ font:700 clamp(52px,16cqw,70px)/.8 'Libre Caslon Text',serif; color:#A85A22; font-style:normal; } .z-row b{ display:block; font:700 clamp(17px,4.8cqw,21px)/1.04 'Libre Caslon Text',serif; color:#3b3226; } .z-row span{ display:block; font:500 14.5px/1.32 Figtree,sans-serif; color:#4d4236; margin-top:4px; }
+.z-menu.is-on .z-row{ transition:opacity .6s; transition-delay:calc(var(--k) * .14s); } .z-menu:not(.is-on) .z-row{ opacity:0; }
+/* 4 the example: low heat for hours */
+.z-bath .z-w{ right:70px; }
+/* 5 page one: the list sits on the notepaper */
+.z-note .z-w > p{ font-size:clamp(15px,4.1cqw,17px); } .z-pg{ position:absolute; z-index:3; left:13%; right:13%; bottom:calc(100cqw * 1792 / 832 * .25); top:auto; } .z-pg strong{ display:block; font:700 clamp(20px,6cqw,26px)/1.05 'Libre Caslon Text',serif; color:#8A4518; } .z-pg ul{ margin:6px 0 0; padding-left:1.1em; font:500 clamp(14px,3.8cqw,16px)/1.36 Figtree,sans-serif; color:#3b3226; } .z-pg li{ margin-top:4px; } .z-pg p{ font-size:14px !important; margin-top:8px !important; font-style:italic; }
+/* 6 close: the ginger tea, centred, steam rising */
+.z-gift .z-w{ text-align:center; left:30px; right:30px; } .z-gift h2{ font-size:clamp(25px,7.2cqw,34px); } .z.z-gift .rl-fine{ color:#4d4236 !important; font-size:12px !important; line-height:1.4 !important; margin:12px 0 0 !important; text-align:center; }
+.z-steam{ position:absolute; z-index:2; left:0; right:0; bottom:calc(100cqw * 1792 / 832 * .3); height:22cqw; pointer-events:none; } .z-steam i{ position:absolute; left:calc(var(--x) * 1%); bottom:0; width:16cqw; aspect-ratio:1; border-radius:50%; background:radial-gradient(closest-side,#ffffffcc,#ffffff00); opacity:0; }
+ @keyframes z-up{ 0%{ opacity:0; transform:translateY(0) scale(.6); } 25%{ opacity:.9; } 100%{ opacity:0; transform:translateY(-140%) scale(1.5); } }
+/* 7 the envelope on the mat */
+.z-mail h1{ font-size:clamp(28px,8.2cqw,38px); line-height:1.02; } .z-mail .rl-btns{ margin-top:18px; gap:9px; flex-direction:column; } .z-mail .rl-btn{ flex:none; }
+/* 8 the cycle journal */
+.z-labels h2{ margin-top:10px; } .z-labels .z-w > p{ font-size:clamp(15px,4.1cqw,17px); margin-top:10px; }
+.z-foot{ position:absolute; z-index:5; left:20px; right:20px; bottom:calc(14px + env(safe-area-inset-bottom,0px)); } .z-foot .rl-btn{ min-height:56px; font-size:17px; box-shadow:0 12px 26px -10px #3b322688; } .z.z .z-foot .rl-fine{ text-align:center; margin-top:7px !important; color:#3b3226 !important; font-size:11.5px !important; background:#E3D8CAe6; border-radius:12px; padding:4px 8px; }
+/* the one-screen pages */
+.z-one .z-w h1{ font-size:clamp(23px,6.6cqw,30px); line-height:1.06; } .z-one .z-w > p{ font-size:clamp(15px,4.1cqw,17px); margin-top:10px; } .z-one .rl-btns{ margin-top:14px; gap:8px; flex-direction:column; } .z-one .rl-btn{ flex:none; } .z.z-one .z-w .rl-fine{ font-size:11px !important; line-height:1.35 !important; margin-top:10px !important; color:#4d4236 !important; }
+.z.z-say .tm-bubble{ margin-top:12px; background:#A85A22; color:#fff; border-radius:18px 18px 18px 4px; font-size:max(15px,4cqw); }
+.z-done .z-w{ text-align:center; top:calc(40px + env(safe-area-inset-top,0px)); } .z-done .nf-big{ font-size:clamp(24px,6.6cqw,30px) !important; margin-top:12px !important; } .z-done .z-w p{ font-size:clamp(14.5px,3.9cqw,16px); margin-top:10px; }
+/* short phones */
+@media (max-width:700px) and (max-height:740px){ .z-w{ top:18px; } .z h2{ font-size:29px; } .z-w > p{ font-size:15px; margin-top:9px; } .z-cover h1{ font-size:26px; } .z-cover h1 .n{ font-size:78px; } .z-row span{ font-size:13px; line-height:1.25; } .z-row img{ width:34%; } .z-row b{ font-size:19px; } .z-row i{ font-size:46px; } .z-card{ padding:12px 12px 6px; }
+  .z-pg li:nth-child(n+3){ display:none; } .z-pg p{ font-size:13px !important; margin-top:4px !important; } .z-mail h1{ font-size:29px; } .z-mail .rl-btns{ margin-top:12px; } .z-labels .nf-tag{ display:none; } .z-labels h2{ margin-top:0; } .z-one .z-w h1{ font-size:24px; } .z-one .z-w > p{ font-size:14px; } .z-one .rl-btn{ min-height:42px; padding:7px 10px; font-size:15px; } }
+/* a computer: the photo on the right, the words on the paper to its left */
+@media (min-width:701px) and (min-aspect-ratio:1/1){
+  .z-st{ inset:0; } .z-st picture{ position:absolute; inset:0; } .z-st img.pic{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:100% 50%; -webkit-mask-image:linear-gradient(90deg,#0000 20%,#000 42%); mask-image:linear-gradient(90deg,#0000 20%,#000 42%); }
+  .z-w,.z-cover .z-w,.z-spray .z-w,.z-bath .z-w,.z-done .z-w{ left:7cqw; right:auto; width:32cqw; top:50%; transform:translateY(-50%); text-align:left; }
+  .z h2{ font-size:clamp(40px,3.9cqw,62px); } .z-w > p,.z-note .z-w > p,.z-labels .z-w > p,.z-one .z-w > p{ font-size:clamp(18px,1.5cqw,23px); margin-top:20px; max-width:27em; }
+  .z-cover h1{ font-size:clamp(30px,2.8cqw,46px); } .z-cover h1 .n{ font-size:clamp(120px,12cqw,200px); }
+  .z-card{ inset:30px 70px 116px 70px; padding:30px 40px 24px; } .z-menu h2{ font-size:clamp(38px,3.6cqw,54px); } .z-rows{ grid-template:none; grid-template-columns:repeat(4,1fr); gap:24px; margin-top:8px; } .z-row,.z-row:nth-child(even){ flex-direction:column; justify-content:center; gap:4px; } .z-row img{ width:100%; height:58%; flex:none; } .z-row > div{ flex:none; gap:14px; min-height:120px; align-items:flex-start; } .z-row i{ font-size:clamp(80px,7cqw,116px); } .z-row b{ font-size:clamp(24px,2cqw,32px); } .z-row span{ font-size:17px; }
+  .z-note .z-w{ top:16cqh; transform:none; } .z-pg{ left:56cqw; right:12cqw; top:22cqh; bottom:auto; } .z-pg strong{ font-size:clamp(28px,2.6cqw,40px); } .z-pg ul{ font-size:clamp(16px,1.3cqw,20px); }
+  .z-gift .z-w{ text-align:left; } .z-gift h2{ font-size:clamp(30px,2.7cqw,44px); } .z.z-gift .rl-fine{ text-align:left; font-size:max(12.5px,.95cqw) !important; } .z-steam{ left:auto; right:0; width:55cqw; bottom:52cqh; height:14cqw; } .z-steam i{ width:7cqw; }
+  .z-mail h1{ font-size:clamp(40px,4cqw,64px); } .z-mail .rl-btns,.z-one .rl-btns{ max-width:26cqw; }
+  .z-labels .z-foot,.z-done .z-foot{ left:7cqw; right:auto; width:28cqw; bottom:14%; } .z.z .z-labels .z-foot .rl-fine,.z.z .z-done .z-foot .rl-fine{ text-align:left; background:none; padding:0; }
+  .z-one .z-w h1{ font-size:clamp(30px,2.7cqw,44px); } .z-done .nf-big{ font-size:clamp(26px,2.2cqw,36px) !important; } .z.z-say .tm-bubble{ font-size:max(15px,1.2cqw); }
+}
+/* a tablet held upright: the phone layout, bigger words */
+@media (min-width:701px) and (max-aspect-ratio:1/1){ .z h2{ font-size:6.6cqw; } .z-w > p{ font-size:2.8cqw; } .z-w{ left:7cqw; right:12cqw; top:5cqh; } .z-cover h1{ font-size:6cqw; } .z-cover h1 .n{ font-size:20cqw; } .z-row b{ font-size:32px; } .z-row span{ font-size:20px; } .z-one .z-w h1{ font-size:5.4cqw; } .z-one .rl-btns,.z-mail .rl-btns{ max-width:60cqw; } }
+@media (prefers-reduced-motion:reduce){ .z *{ animation:none !important; transition:none !important; } .z-row{ opacity:1 !important; } .z-steam{ display:none; } }
+.rl-frame:has(.z-gift.is-on) .rl-cta{ background:#A85A22; color:#fff; }
+/* phones: the words on the text-me and info screens sit on a band of paper that fades into the photo, so three buttons and the small print never land on it */
+@media (max-width:700px){ .z-say .z-w,.z-room .z-w{ left:0; right:0; top:0; padding:calc(30px + env(safe-area-inset-top,0px)) 26px 40px; background:linear-gradient(#E3D8CA,#E3D8CA calc(100% - 40px),#E3D8CA00); } }
+@media (max-width:700px) and (max-height:740px){ .z-say .z-w,.z-room .z-w{ padding-top:18px; } }
+/* page one: the list sits on a linen card under the words, not on the photo's card (the photo's card is smaller than asked for) */
+.z-note .z-pg{ left:26px; right:26px; top:calc(220px + env(safe-area-inset-top,0px)); bottom:auto; background:#FBF7EEee; border-radius:14px; padding:12px 16px; box-shadow:0 10px 24px -16px #3b322688; }
+/* short phones: the tall photo is cropped at the top, so the bottle and the basket drop below the words */
+@media (max-width:700px) and (max-height:740px){ .z-spray .z-st,.z-gift .z-st{ bottom:-150px; } .z-note .z-pg{ top:170px; } }
+@media (min-width:701px) and (min-aspect-ratio:1/1){ .z-note .z-pg{ left:7cqw; right:auto; width:32cqw; top:auto; bottom:12cqh; } .z-note .z-w{ top:12cqh; } }

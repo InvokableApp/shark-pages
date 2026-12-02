@@ -1,0 +1,30 @@
+<!--
+  mlm/mlm-make/mlm-make-confirmation-reel
+  Marketing Shark | MLM (company-neutral): "15 Things To Make At Home With Essential Oils". Written by MLMSHARK/campaigns/natural/_build/pages.mjs from diy/copy.json
+  and funnel.mjs: change the words there and rebuild, never here. THE CLAIM IS A TAP, NEVER A SWIPE: the claim button opens the Done popup and fetches the bonus step in the background (block.js), whose view is the rep's alert. Platform only: migration 1370.
+-->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&amp;family=Figtree:wght@400..800&amp;display=swap">
+<div class="rl rl-look-kitchen nf-confirm" data-pf-native data-pf-dock="Swipe up for your labels 🎁" data-cf-claim-url="/mlm-make-bonus" data-pf-arrive="#E3D8CA">
+  <div class="rl-frame">
+    <div class="rl-track">
+
+      <section class="rl-p z z-mail" aria-label="Your guide is on its way"><div class="z-st"><picture><source media="(min-width:701px) and (min-aspect-ratio:1/1)" srcset="/_p/mlm/mlm-make/_img/mail-w.webp?v=1"><img fetchpriority="high" class="pic" src="/_p/mlm/mlm-make/_img/mail-p.webp?v=1" width="832" height="1792" alt="A kraft envelope tied with twine and a sprig of rosemary"></picture></div><div class="z-w"><h1>Your guide is on its way<span data-if-name>, {{contact.first_name}}</span></h1><p>Check your email in the next couple of minutes. If it isn't there, look in your spam folder.</p><div class="rl-btns"><a class="rl-btn" href="/mlm-make-read">Read it now</a><a class="rl-btn rl-btn-2" href="/_p/mlm/mlm-make/_guide/15-things-to-make.pdf" target="_blank" rel="noopener">Get the PDF</a></div></div></section>
+      <section class="rl-p z z-labels" aria-label="The Printable Labels"><div class="z-st"><picture><source media="(min-width:701px) and (min-aspect-ratio:1/1)" data-hold data-srcset="/_p/mlm/mlm-make/_img/labels-w.webp?v=1"><img class="pic" data-hold data-src="/_p/mlm/mlm-make/_img/labels-p.webp?v=1" width="832" height="1792" alt="A sheet of blank kraft labels, small scissors and a jar with a label on it"></picture></div><div class="z-w"><span class="nf-tag">Free bonus</span><h2 data-in>The printable labels</h2><p data-in style="--d:.15s">A sheet of labels for everything in the guide, with what's in it, the date you made it and how to use it. Print it, cut them out and stick them on. I'll message it to you.</p></div><div class="z-foot"><a class="rl-btn" data-cf-claim-open href="/mlm-make-bonus">🎁 YES! Message me the labels</a><p class="rl-fine mlm-ind">{{custom_values.mlm_independence_line}}</p></div></section>
+    </div>
+    <nav class="rl-dots" aria-label="Screens"></nav>
+    <div class="rl-arrows"><button type="button" data-go="-1" aria-label="Previous screen"><svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg></button><button type="button" data-go="1" aria-label="Next screen"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button></div>
+  </div>
+  <div class="cf-claim" data-cf-claim role="dialog" aria-modal="true" aria-labelledby="cf-claim-h" hidden>
+    <div class="cf-claim-card">
+      <button type="button" class="cf-x" data-cf-close aria-label="Close">×</button>
+      <span class="nf-tag">Done</span>
+      <p class="nf-big" id="cf-claim-h">I'll message you <b>the printable labels</b> within 24 hours, usually much sooner.</p>
+      <p>Check your texts, including your <b>“Unknown Senders” folder</b>, so you don't miss it.</p>
+      <p data-cf-sms><b>Want to make sure it gets to you?</b> Text <b>“LABELS”</b> to <a class="cf-num" data-cf-num data-word="LABELS" href="sms:{{custom_values.mlm_rep_sms}}?&amp;body=LABELS">{{custom_values.mlm_rep_sms}}</a> so it doesn't land in “Unknown Senders”.</p>
+      <button type="button" class="rl-btn cf-ok" data-cf-close>Got it</button>
+    </div>
+  </div>
+</div>
+<script src="/_p/_shared/reel/v1/reel.js?v=6" defer></script>
+<script>(function(){var f=document.querySelector(".rl img[fetchpriority]"),d;function go(){if(d)return;d=1;document.querySelectorAll(".rl [data-hold]").forEach(function(e){if(e.classList.contains("f2")&&getComputedStyle(e).display==="none")return;e.hasAttribute("data-srcset")?e.srcset=e.dataset.srcset:e.src=e.dataset.src;e.removeAttribute("data-hold")})}
+if(!f||f.complete&&f.naturalWidth)go();else{f.addEventListener("load",go);f.addEventListener("error",go)}addEventListener("load",go);["touchstart","wheel","keydown","pointerdown"].forEach(function(e){addEventListener(e,go,{passive:true,once:true})});setTimeout(go,6000)})();</script>
