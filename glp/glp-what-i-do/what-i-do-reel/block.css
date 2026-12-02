@@ -7,7 +7,10 @@ LAYOUT: sticky nav, right progress rail, "swipe up" cue, carousels with 1 OF N c
 */
 :root{color-scheme:light;--or:#EE6A2C;--or2:#C4501C;--ink:#121212;--dk:#0E0E0F;--lt:#F2F2F4;--card:#fff}
 *{box-sizing:border-box;min-width:0}
-html{scroll-snap-type:y mandatory;scroll-behavior:smooth}
+html{scroll-behavior:smooth}
+/* Phones scroll freely. A forced snap fought every button's scroll on iPhone Safari: the page went to the card, then
+   snapped back and the cards faded out and in (Joe 2026-12-02). Computers keep a gentle snap. */
+@media (pointer:fine){html{scroll-snap-type:y proximity}}
 body{margin:0;background:var(--dk);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 img{display:block;max-width:100%}button{font:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--or);outline-offset:3px}
@@ -24,7 +27,7 @@ nav.top a.on{background:var(--or);color:#fff}
 .rail a{color:inherit;width:5px;height:5px;border-radius:5px;background:currentColor;opacity:.35;transition:height .25s,opacity .25s}
 .rail a.on{height:22px;opacity:1}
 
-section{min-height:100svh;scroll-snap-align:start;scroll-snap-stop:always;padding:68px max(6vw,20px) 52px;position:relative;display:flex;flex-direction:column;justify-content:center}
+section{min-height:100svh;scroll-snap-align:start;padding:68px max(6vw,20px) 52px;position:relative;display:flex;flex-direction:column;justify-content:center}
 section.d{background:var(--dk);color:#F4F4F4}
 section.l{background:var(--lt);color:var(--ink)}
 .wrap{width:100%;max-width:1040px;margin:0 auto;padding-right:18px}

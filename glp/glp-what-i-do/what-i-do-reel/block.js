@@ -28,7 +28,10 @@ document.getElementById('t-res').innerHTML=res.map(x=>`<div class="card tc"><div
 for(const car of document.querySelectorAll('.car')){
   const tr=car.querySelector('.track'),cnt=car.querySelector('.count'),bs=car.querySelectorAll('.ctl button'),cards=[...tr.children];
   const idx=()=>{const w=(cards[0].offsetWidth||1)+14;return Math.min(cards.length-1,Math.round(tr.scrollLeft/w))};
-  const upd=()=>{const i=idx();car.querySelector('.ctl').hidden=tr.scrollWidth<=tr.clientWidth+4;cnt.textContent=`${i+1} OF ${cards.length}`;bs[0].disabled=i===0;bs[1].disabled=i===cards.length-1};
+  /* At the end of the row (a computer shows several cards at once) it says so, and Next stops: on desktop the count stuck at
+   6 OF 8 and Next did nothing (found in the button audit, 2026-12-02). */
+  const end=()=>tr.scrollLeft>=tr.scrollWidth-tr.clientWidth-4;
+  const upd=()=>{const i=end()?cards.length-1:idx();car.querySelector('.ctl').hidden=tr.scrollWidth<=tr.clientWidth+4;cnt.textContent=`${i+1} OF ${cards.length}`;bs[0].disabled=i===0;bs[1].disabled=end()};
   bs.forEach(b=>b.addEventListener('click',()=>{const i=Math.max(0,Math.min(cards.length-1,idx()+(+b.dataset.dir)));tr.scrollTo({left:cards[i].offsetLeft-tr.offsetLeft,behavior:'smooth'})}));
   tr.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});
   tr.tabIndex=0;tr.setAttribute('aria-label','Swipe for more cards');
@@ -59,15 +62,19 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
 const secs=[...document.querySelectorAll('.sw section')],rail=document.getElementById('rail'),navs=[...document.querySelectorAll('nav.top a.l')];
 secs.forEach(s=>{const a=document.createElement('a');a.href='#'+s.id;if(s.classList.contains('monly'))a.className='monly';rail.appendChild(a)});
 const dots=[...rail.querySelectorAll('a')];
-const secObs=new IntersectionObserver(es=>es.forEach(en=>{
-  const on=en.intersectionRatio>=.6||en.intersectionRect.height>=innerHeight*.6;
-  en.target.classList.toggle('act',on);
-  if(on){const i=secs.indexOf(en.target);dots.forEach((d,j)=>d.classList.toggle('on',i===j));rail.style.color=en.target.dataset.c;
-    const sid=en.target.id==='opp-2'?'opportunity':en.target.id;navs.forEach(n=>n.classList.toggle('on',n.getAttribute('href')==='#'+sid));}
-}),{threshold:[0,.1,.2,.3,.4,.5,.6,.7,.8,.9,1]});
+/* Cards fade in once and never back out; the tabs and dots follow the card in the middle of the screen (Joe 2026-12-02:
+   the cards faded out and in again and again while the page settled). */
+const secObs=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)en.target.classList.add('act')}),{threshold:.15});
 secs.forEach(s=>secObs.observe(s));
+let cur=null;
+const here=()=>{const vis=secs.filter(x=>x.offsetHeight),m=innerHeight/2;return vis.find(x=>{const r=x.getBoundingClientRect();return r.top<=m&&r.bottom>m})||vis[0]};
+const mark=()=>{const t=here();if(!t||t===cur)return;cur=t;t.classList.add('act');
+  const i=secs.indexOf(t);dots.forEach((d,j)=>d.classList.toggle('on',i===j));rail.style.color=t.dataset.c;
+  const sid=t.id==='opp-2'?'opportunity':t.id;navs.forEach(n=>n.classList.toggle('on',n.getAttribute('href')==='#'+sid))};
+let tick=0;const onScroll=()=>{if(!tick){tick=1;requestAnimationFrame(()=>{tick=0;mark()})}};
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);mark();
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const t=document.getElementById(a.getAttribute('href').slice(1));if(!t)return;e.preventDefault();t.scrollIntoView({behavior:'smooth'})});
-document.addEventListener('keydown',e=>{if(e.target.closest('.track,a,button,input,textarea,select,label,form,[role=button],video')||document.querySelector('.ask-ov[data-up]'))return;const i=secs.findIndex(x=>x.classList.contains('act'));let j=-1;
+document.addEventListener('keydown',e=>{if(e.target.closest('.track,a,button,input,textarea,select,label,form,[role=button],video')||document.querySelector('.ask-ov[data-up]'))return;const i=secs.indexOf(here());let j=-1;
   if(['ArrowDown','PageDown',' '].includes(e.key))j=i+1;if(['ArrowUp','PageUp'].includes(e.key))j=i-1;
   while(secs[j]&&!secs[j].offsetHeight)j+=j>i?1:-1;
   if(i>=0&&j>=0&&j<secs.length){e.preventDefault();secs[j].scrollIntoView({behavior:'smooth'})}});
