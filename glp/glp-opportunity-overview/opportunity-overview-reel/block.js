@@ -23,7 +23,7 @@ for(const car of document.querySelectorAll('.car')){
   upd();addEventListener('resize',upd);
 }
 const secs=[...document.querySelectorAll('.sw section')],rail=document.getElementById('rail'),navs=[...document.querySelectorAll('nav.top a.l')];
-const map={hi:'',videos:'videos',why:'why',product:'product',reasons:'why',comp:'comp',system:'comp',go:'go'};
+const map={hi:'',videos:'videos',why:'reasons',product:'product',reasons:'reasons',system:'system',go:'go'};
 secs.forEach(s=>{const a=document.createElement('a');a.href='#'+s.id;rail.appendChild(a)});
 const dots=[...rail.querySelectorAll('a')];
 /* Cards fade in once and never back out; the tabs and dots follow the card in the middle of the screen. */

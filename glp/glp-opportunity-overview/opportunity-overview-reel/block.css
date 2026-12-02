@@ -393,3 +393,48 @@ nav.top .mb{display:none}
 .vstill{position:absolute;inset:0;z-index:3;pointer-events:none;transition:opacity .25s;background:#000;border-radius:inherit;overflow:hidden}.vthumb::after{display:none}
 .vstill::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.7),transparent 35%)}
 .vid.on .vstill{opacity:0;visibility:hidden}
+
+/* Joe's edits (2026-12-02): the pill, the numbered comparison cards, HOT SELLING POINTS, the reasons cards and the
+   system checklist beside the phone. His rules, as he styled them. */
+.vstage{gap:clamp(12px,3vw,28px)}
+.feats{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:clamp(6px,1.2svh,10px);flex:1;max-width:260px}
+.feats li{display:flex;align-items:center;gap:9px;padding:clamp(8px,1.4svh,12px) 11px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10);color:#fff;font:700 clamp(12px,1.75svh,15px)/1.2 Inter,sans-serif;opacity:0;transform:translateY(-14px)}
+.feats li i{flex:none;width:22px;height:22px;border-radius:50%;background:#22C55E;box-shadow:0 0 10px rgba(34,197,94,.35);color:#fff;display:grid;place-items:center}
+.feats li i svg{width:12px;height:12px}
+section.act .feats li{animation:fdrop .5s cubic-bezier(.2,.8,.2,1) var(--d) forwards}
+@media (prefers-reduced-motion:reduce){.feats li{opacity:1;transform:none;animation:none!important}}
+@media (max-width:700px){.vstage{justify-content:space-between;gap:10px}.vphone{margin-right:22px;height:calc(100svh - 390px)!important}.feats{max-width:none}.feats li{gap:8px;padding:8px 10px}}
+.vstage{grid-area:s;display:flex;justify-content:center;align-items:center}
+.vphone{height:min(64vh,620px);aspect-ratio:1320/2868;border-radius:34px;padding:7px;background:#1b1b1d;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 30px 60px rgba(0,0,0,.55),0 0 60px rgba(238,106,44,.18)}
+.vphone video{width:100%;height:100%;object-fit:cover;border-radius:28px;display:block;background:#f3efea}
+@media (max-width:700px){.vstage{margin-top:clamp(10px,2svh,18px)}.vphone{height:calc(100svh - 360px);max-height:520px;min-height:260px;border-radius:26px;padding:5px}.vphone video{border-radius:22px}}
+.oppill{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;justify-self:start;width:max-content;margin:0 0 16px;padding:8px 14px;border-radius:999px;background:rgba(238,106,44,.14);border:1px solid rgba(238,106,44,.55);color:#FF9F5A;font:800 11.5px/1 Archivo,sans-serif;letter-spacing:2px;box-shadow:0 0 22px rgba(238,106,44,.18);animation:pfloat 3.2s ease-in-out infinite}
+.oppill i{width:7px;height:7px;border-radius:50%;background:var(--or);box-shadow:0 0 0 0 rgba(238,106,44,.6);animation:pdot 1.8s ease-out infinite}
+@media (max-width:700px){.oppill{margin-bottom:12px;font-size:10.5px;padding:7px 12px}}
+@media (prefers-reduced-motion:reduce){.oppill,.oppill i{animation:none}}
+@media (max-width:700px){body main #reasons .rcard{padding:clamp(20px,3.2svh,28px) 22px!important;min-height:clamp(230px,36svh,320px);display:flex;flex-direction:column}body main #reasons .rcard .num2{font-size:clamp(44px,7.5svh,64px)!important;line-height:1}body main #reasons .rcard .tag{margin-top:clamp(10px,2svh,18px)}body main #reasons .rcard h3{font-size:clamp(20px,3.2svh,26px)!important;line-height:1.08!important;margin:8px 0 10px}body main #reasons .rcard p{font-size:clamp(15px,2.3svh,18px)!important;line-height:1.45!important;margin:0}}
+.hsp{display:none}
+@media (max-width:700px){.hsp{display:none}body main #product .hsp{display:flex;align-items:center;gap:8px;margin:4px 0 -2px;font:800 11px/1 Archivo,sans-serif;letter-spacing:2px;color:var(--or)}body main #product .hsp::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.12)}}
+.vs{gap:12px!important}
+.vs .vh{display:flex;align-items:center;gap:10px;margin-bottom:2px}
+.vs .vn{font:900 13px/1 Archivo,sans-serif;color:#fff;background:var(--or);border-radius:8px;padding:6px 7px;letter-spacing:.5px}
+.vs .vh .tag{margin:0}
+.vs .them,.vs .us{display:flex;gap:12px;align-items:flex-start;border-radius:16px}
+.vs i{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-style:normal;margin-top:1px}
+.vs small{display:block;font:800 10.5px/1 Archivo,sans-serif;letter-spacing:1.3px;text-transform:uppercase;margin-bottom:5px}
+.vs .them{padding:12px 14px;background:#F2F2F4;color:#8a8a8e}
+.vs .them i{background:#E2E2E6;color:#8a8a8e}
+.vs .them small{color:#a0a0a4}
+.vs .them span{font-size:15px;line-height:1.35;text-decoration:line-through;text-decoration-color:rgba(0,0,0,.25)}
+.vs .us{padding:16px 14px;background:#FFF1E8;color:#121212;box-shadow:inset 0 0 0 1.5px rgba(238,106,44,.35)}
+.vs .us i{background:var(--or);color:#fff}
+.vs .us small{color:var(--or2)}
+.vs .us strong{display:block;font:800 19px/1.2 Archivo,sans-serif;letter-spacing:-.2px;margin-bottom:5px}
+.vs .us span{display:block;font-size:15px;line-height:1.4;color:#444}
+@media (max-width:700px){body main #why .vs .us strong{font-size:clamp(17px,2.6svh,21px)!important}body main #why .vs .us span,body main #why .vs .them span{font-size:clamp(13.5px,2svh,16px)!important}#why .vs{gap:9px!important}#why .vs .them{padding:9px 12px}#why .vs .us{padding:12px}#why .vs i{width:22px;height:22px}#why .vs small{margin-bottom:4px}body main #why .vs .us strong{font-size:clamp(16px,2.4svh,19px)!important;margin-bottom:3px}}
+@keyframes fdrop{0%{opacity:0;transform:translateY(-14px)}70%{opacity:1;transform:translateY(2px)}100%{opacity:1;transform:none}}
+@keyframes pfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes pdot{0%{box-shadow:0 0 0 0 rgba(238,106,44,.6)}100%{box-shadow:0 0 0 8px rgba(238,106,44,0)}}
+
+.vphone img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:28px;display:block}
+@media (max-width:700px){.vphone img{border-radius:22px}}
