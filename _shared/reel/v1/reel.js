@@ -143,8 +143,11 @@
   // ARROWS FOR A ROW OF CARDS ON A COMPUTER (.rl-cards[data-rl-arrows]; Joe, 2026-11-25: "let's add slider for desktop",
   // after a practitioner on a computer couldn't get past the first two study cards): a mouse can't swipe a row, so a
   // computer gets a back and a next button beside the row's "1 of 4", and the left and right keys move the row while its
-  // screen is on. Only a row that asks for it; a phone keeps its swipe.
-  if (!touch) [].forEach.call(root.querySelectorAll(".rl-cards[data-rl-arrows]"), function (row) {
+  // screen is on. A phone keeps its swipe.
+  // EVERY ROW, NOT ONLY ONE THAT ASKS (2026-12-03, a GLP rep on a laptop: Real Results' "What people notice besides the
+  // scale" showed three of six cards and wouldn't move; 100 of 105 reels with a row had no arrows). The arrows hide while
+  // every card already shows. A row that must not get them says data-rl-arrows="off".
+  if (!touch) [].forEach.call(root.querySelectorAll('.rl-cards:not([data-rl-arrows="off"])'), function (row) {
     var cue = row.nextElementSibling, n = row.children.length;
     var step = function (d) {
       var c = row.children[0], w = c ? c.getBoundingClientRect().width + 12 : row.clientWidth;
@@ -164,6 +167,7 @@
     };
     row.addEventListener("scroll", ends, { passive: true });
     window.addEventListener("resize", ends);
+    if (window.ResizeObserver) new ResizeObserver(ends).observe(row);   // pictures and fonts that arrive late change the row's width
     if (cue && cue.classList.contains("rl-cards-cue")) {
       // "Swipe for more ..." is a phone's word: a computer reads "1 of 4" from the start, with the arrows after it.
       if (cue.firstChild && cue.firstChild.nodeType === 3) cue.firstChild.nodeValue = W("reel.k_of_n", "{k} of {n}").replace("{k}", 1).replace("{n}", n);
@@ -172,6 +176,9 @@
     } else row.insertAdjacentElement("afterend", nav);
     document.addEventListener("keydown", function (e) {
       if (!screens[on] || !screens[on].contains(row) || /^(INPUT|SELECT|TEXTAREA)$/.test((e.target || {}).tagName)) return;
+      // two rows on one screen: the keys move only the first one that has more to show
+      var first = [].filter.call(screens[on].querySelectorAll(".rl-cards"), function (r) { return r.scrollWidth > r.clientWidth + 4; })[0];
+      if (first !== row) return;
       if (e.key === "ArrowRight") { e.preventDefault(); step(1); } else if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
     });
     ends();
