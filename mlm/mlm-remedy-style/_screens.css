@@ -1,0 +1,63 @@
+/* mlm-remedy-style: each screen's own layout. Written from MLMSHARK/campaigns/natural/quiz/screens.css: change it there. A seed packet print, the words on the cream paper.
+ * The picture is pinned to the bottom of a phone (right of a computer) and the paper colour runs on above it, so the words sit on paper at any size. */
+.z{ container:z / size; background:#EFD9AD; } .z.z{ justify-content:flex-start; }
+.z-st{ position:absolute; left:0; right:0; bottom:0; } .z-st img.pic{ display:block; width:100%; height:auto; -webkit-mask-image:linear-gradient(#0000,#000 6%); mask-image:linear-gradient(#0000,#000 6%); }
+.z-w{ position:absolute; z-index:3; left:26px; right:26px; top:calc(30px + env(safe-area-inset-top,0px)); }
+.z h1,.z h2{ text-wrap:balance; color:#3a2a1c; font-family:'Playfair Display',Georgia,serif; font-weight:700; letter-spacing:0; } .z p{ margin:0; font-weight:500; color:#4f3d2c; } .z .rl-fine{ max-width:none; }
+.z h1{ font-size:clamp(32px,9.6cqw,44px); line-height:1.02; margin-top:12px; } .z h2{ font-size:clamp(27px,8cqw,38px); line-height:1.04; } .z-w > p{ font-size:clamp(16px,4.4cqw,18px); line-height:1.45; margin-top:14px; }
+.z .rl-btn{ min-height:46px; padding:11px 10px; display:grid; place-items:center; font-size:16px; line-height:1.2; }
+/* 1 the cover */
+.z-cover h1{ font-size:clamp(36px,11cqw,50px); } .z-pills{ display:flex; gap:8px; list-style:none; margin:16px 0 0; padding:0; } .z-pills li{ border:1.5px solid #3a2a1c; border-radius:99px; padding:5px 13px; font:700 14px/1.2 Figtree,sans-serif; color:#3a2a1c; }
+/* 2 how it works, and the four places to start */
+.z-card{ position:absolute; inset:calc(14px + env(safe-area-inset-top,0px)) 16px calc(var(--dock-room) + 2px) 16px; display:flex; flex-direction:column; padding:20px 18px 12px; background:#FBF3E2; border:2px solid #C9B48E; border-radius:18px; box-shadow:0 14px 30px -18px #3a2a1c66, inset 0 0 0 5px #FBF3E2, inset 0 0 0 6.5px #C9B48E; overflow:auto; }
+.z-card > p{ font-size:clamp(15px,4.1cqw,17px); line-height:1.45; margin-top:10px; } .z-how h2{ text-align:center; } .z-how .z-card > p{ text-align:center; }
+.z-four{ flex:1; min-height:0; display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px; } .z-four div{ display:flex; flex-direction:column; align-items:center; min-height:0; } .z-four img{ flex:1; min-height:0; width:100%; object-fit:contain; }
+.z-four b{ font:700 clamp(16px,4.6cqw,20px)/1.1 'Playfair Display',serif; color:#3a2a1c; text-align:center; margin-top:2px; }
+.z-how.is-on .z-four div{ transition:opacity .6s; transition-delay:calc(var(--k) * .14s); } .z-how:not(.is-on) .z-four div{ opacity:0; }
+/* 3 the questions: a small print top right, the answers as cards */
+.z-spot{ position:absolute; z-index:1; right:6px; top:calc(8px + env(safe-area-inset-top,0px)); width:34cqw; height:auto; -webkit-mask-image:radial-gradient(closest-side,#000 72%,#0000); mask-image:radial-gradient(closest-side,#000 72%,#0000); }
+.z-q .z-w{ right:36cqw; } .z-count{ display:block; font:800 13px/1.2 Figtree,sans-serif; letter-spacing:.08em; text-transform:uppercase; color:#9C3A22; margin-bottom:10px; } .z-q h2{ font-size:clamp(25px,7.4cqw,34px); }
+.z .qz-opts{ position:absolute; z-index:3; left:20px; right:20px; top:max(calc(34cqw + 40px), 46cqh); display:grid; gap:11px; }
+.z .qz-opts button{ appearance:none; text-align:left; cursor:pointer; background:#FBF3E2; color:#3a2a1c; border:2px solid #C9B48E; border-radius:16px; padding:15px 18px; font:600 clamp(16px,4.4cqw,18px)/1.25 Figtree,sans-serif; box-shadow:0 6px 16px -10px #3a2a1c55; transition:background .2s,border-color .2s,transform .15s; }
+.z .qz-opts button:hover{ border-color:#B5452B; } .z .qz-opts button.is-picked{ background:#B5452B; border-color:#B5452B; color:#fff; transform:scale(.98); }
+/* 4 ready */
+.z-ready .z-spot{ left:50%; right:auto; top:auto; bottom:calc(var(--dock-room) + 10px); transform:translateX(-50%); width:62cqw; } .z-ready .z-w{ text-align:center; } .z.z-ready .rl-fine{ font-size:11.5px !important; line-height:1.4 !important; margin-top:12px !important; color:#4f3d2c !important; }
+/* result: the picture, then the first thing, then four more */
+.z-res h1{ font-size:clamp(32px,9.4cqw,44px); }
+.z-lab{ display:block; font:800 13px/1.2 Figtree,sans-serif; letter-spacing:.08em; text-transform:uppercase; color:#9C3A22; margin-bottom:8px; }
+.z-first .z-card p,.z-more .z-card details p{ font-size:clamp(14.5px,3.9cqw,16px); line-height:1.45; margin-top:9px; } .z-card b{ color:#3a2a1c; }
+.z-care{ background:#F6E3C4; border-radius:10px; padding:8px 12px; } .z-care b{ color:#9C3A22 !important; } .z-src{ font-size:12.5px !important; color:#6b5a45 !important; } .z-src a{ color:#9C3A22; overflow-wrap:anywhere; }
+.z-acc{ margin-top:8px; } .z-acc details{ border-top:1.5px dashed #C9B48E; padding:11px 0; } .z-acc details:last-child{ border-bottom:1.5px dashed #C9B48E; }
+.z-acc summary{ cursor:pointer; list-style:none; display:flex; justify-content:space-between; gap:12px; font:700 clamp(18px,5cqw,21px)/1.2 'Playfair Display',serif; color:#3a2a1c; } .z-acc summary::-webkit-details-marker{ display:none; }
+.z-acc summary::after{ content:"+"; font:700 24px/1 Figtree,sans-serif; color:#B5452B; } .z-acc details[open] summary::after{ content:"\2212"; }
+.z.z-more .z-card > .rl-fine{ font-size:11px !important; line-height:1.4 !important; margin-top:12px !important; color:#4f3d2c !important; }
+/* the bonus screen and the one-screen pages */
+.z-list h2{ margin-top:10px; } .z-list .z-w > p{ font-size:clamp(15px,4.1cqw,17px); margin-top:10px; }
+.z-foot{ position:absolute; z-index:5; left:20px; right:20px; bottom:calc(14px + env(safe-area-inset-bottom,0px)); } .z-foot .rl-btn{ min-height:56px; font-size:17px; box-shadow:0 12px 26px -10px #3a2a1c88; } .z.z .z-foot .rl-fine{ text-align:center; margin-top:7px !important; color:#3a2a1c !important; font-size:11.5px !important; background:#EFD9ADe6; border-radius:12px; padding:4px 8px; }
+.z-one .z-w h1{ font-size:clamp(23px,6.6cqw,30px); line-height:1.06; margin-top:0; } .z-one .z-w > p{ font-size:clamp(15px,4.1cqw,17px); margin-top:10px; } .z-one .rl-btns{ margin-top:14px; gap:8px; flex-direction:column; } .z-one .rl-btn{ flex:none; } .z.z-one .z-w .rl-fine{ font-size:11px !important; line-height:1.35 !important; margin-top:10px !important; color:#4f3d2c !important; }
+.z.z-say .tm-bubble{ margin-top:12px; background:#B5452B; color:#fff; border-radius:18px 18px 18px 4px; font-size:max(15px,4cqw); }
+.z-done .z-w{ text-align:center; top:calc(40px + env(safe-area-inset-top,0px)); } .z-done .nf-big{ font-size:clamp(24px,6.6cqw,30px) !important; margin-top:12px !important; } .z-done .z-w p{ font-size:clamp(14.5px,3.9cqw,16px); margin-top:10px; }
+@media (max-width:700px){ .z-say .z-w,.z-room .z-w{ left:0; right:0; top:0; padding:calc(30px + env(safe-area-inset-top,0px)) 26px 40px; background:linear-gradient(#EFD9AD,#EFD9AD calc(100% - 40px),#EFD9AD00); } }
+/* short phones */
+@media (max-width:700px) and (max-height:740px){ .z-w{ top:18px; } .z h1,.z-cover h1,.z-res h1{ font-size:32px; } .z h2{ font-size:27px; } .z-q h2{ font-size:23px; } .z-w > p{ font-size:15px; margin-top:9px; } .z .qz-opts{ gap:8px; } .z .qz-opts button{ padding:11px 14px; font-size:15.5px; }
+  .z-card{ padding:12px 12px 6px; } .z-list .nf-tag{ display:none; } .z-list h2{ margin-top:0; } .z-one .z-w h1{ font-size:24px; } .z-one .z-w > p{ font-size:14px; } .z-one .rl-btn{ min-height:42px; padding:7px 10px; font-size:15px; } .z-say .z-w,.z-room .z-w{ padding-top:18px; } }
+/* a computer: the print on the right, the words on the paper to its left */
+@media (min-width:701px) and (min-aspect-ratio:1/1){
+  .z-st{ inset:0; } .z-st picture{ position:absolute; inset:0; } .z-st img.pic{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:100% 50%; -webkit-mask-image:linear-gradient(90deg,#0000 20%,#000 42%); mask-image:linear-gradient(90deg,#0000 20%,#000 42%); }
+  .z-w,.z-done .z-w{ left:7cqw; right:auto; width:34cqw; top:50%; transform:translateY(-50%); text-align:left; }
+  .z h1,.z-cover h1,.z-res h1{ font-size:clamp(44px,4.4cqw,70px); } .z h2{ font-size:clamp(38px,3.6cqw,58px); } .z-w > p,.z-list .z-w > p,.z-one .z-w > p{ font-size:clamp(18px,1.5cqw,23px); margin-top:20px; max-width:27em; }
+  .z-card{ inset:30px max(70px,calc(50cqw - 520px)) 116px; padding:30px 40px 24px; } .z-card > p,.z-first .z-card p,.z-more .z-card details p{ font-size:clamp(16px,1.3cqw,19px); } .z-four{ grid-template-columns:repeat(4,1fr); gap:24px; } .z-four b{ font-size:clamp(20px,1.7cqw,28px); }
+  .z-q .z-w{ top:12cqh; transform:none; width:44cqw; } .z-spot{ right:8cqw; top:50%; transform:translateY(-50%); width:min(30cqw,52cqh); } .z .qz-opts{ left:7cqw; right:auto; width:46cqw; top:auto; bottom:14cqh; grid-template-columns:1fr 1fr; gap:14px; } .z .qz-opts button{ font-size:clamp(17px,1.35cqw,20px); padding:18px 20px; }
+  .z-ready .z-spot{ left:auto; right:10cqw; bottom:auto; top:50%; transform:translateY(-50%); width:min(30cqw,56cqh); } .z-ready .z-w{ text-align:left; }
+  .z-list .z-foot,.z-done .z-foot{ left:7cqw; right:auto; width:30cqw; bottom:14%; } .z.z .z-list .z-foot .rl-fine,.z.z .z-done .z-foot .rl-fine{ text-align:left; background:none; padding:0; }
+  .z-one .z-w h1{ font-size:clamp(30px,2.7cqw,44px); } .z-one .rl-btns{ max-width:26cqw; } .z-done .nf-big{ font-size:clamp(26px,2.2cqw,36px) !important; } .z.z-say .tm-bubble{ font-size:max(15px,1.2cqw); }
+}
+/* a tablet held upright: the phone layout, bigger words */
+@media (min-width:701px) and (max-aspect-ratio:1/1){ .z h2{ font-size:6.6cqw; } .z-w > p{ font-size:2.8cqw; } .z-w{ left:7cqw; right:12cqw; top:5cqh; } .z h1{ font-size:7cqw; } .z-one .z-w h1{ font-size:5.4cqw; } .z-one .rl-btns{ max-width:60cqw; } .z .qz-opts button{ font-size:22px; } }
+@media (prefers-reduced-motion:reduce){ .z *{ animation:none !important; transition:none !important; } .z-four div{ opacity:1 !important; } }
+/* fixes after the first look (2026-12-02): short phones push the result and list pictures down off the words; a computer keeps the cover's words
+ * off the picture and sets the idea cards narrower with bigger words */
+@media (max-width:700px) and (max-height:740px){ .z-res .z-st,.z-list .z-st{ bottom:-120px; } }
+@media (min-width:701px) and (min-aspect-ratio:1/1){ .z-cover .z-w{ width:28cqw; } .z-first .z-card,.z-more .z-card{ left:max(70px,calc(50cqw - 400px)); right:max(70px,calc(50cqw - 400px)); padding:34px 44px 26px; }
+  .z-first .z-card p,.z-more .z-card details p{ font-size:18px; } .z-first h2,.z-more h2{ font-size:42px; } .z-acc summary{ font-size:24px; } .z-lab{ font-size:14px; } }
+@media (min-width:701px) and (min-aspect-ratio:1/1){ .z-cover .z-st{ left:14cqw; } }

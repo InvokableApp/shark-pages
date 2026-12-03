@@ -1,0 +1,17 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Figtree:wght@400..800&display=swap");
+/* _shared/reel/looks/seed-packet.css: LOOK "Seed packet print" (references/REEL-LOOKS.md; Jeff 2026-12-02, MLM What's Your Home Remedy Style?: "seed packet").
+ * An old American seed packet lithograph on warm cream paper: tomato red, leaf green, mustard and sky blue; Playfair Display headlines in dark brown on the paper. This file is
+ * the colours, type, buttons and the Done popup only: each funnel draws its own screens (its _screens.css). Use: @import after reel.css, <div class="rl rl-look-seed">. */
+.rl.rl-look-seed{ --paper:#EFD9AD; --tint:#F4E6C6; --night:#3a2a1c; --ink:#3a2a1c; --body:#4f3d2c; --grey:#6b5a45; --on-dark:#FFF6E4; --head:'Playfair Display',Georgia,serif; --head-w:700; --sans:Figtree,system-ui,sans-serif;
+  --eyebrow:#9C3A22; --eyebrow-dark:#F3C9A0; --cta:#B5452B; --cta-ink:#fff; --mark:#B5452B; --shade:58,42,28; --sk-accent:#B5452B; --pfn-accent:#B5452B; --pfn-ink:#fff; --dock-flip:#B5452B; --dock-flip-ink:#fff; }
+.rl-look-seed h1,.rl-look-seed h2,.rl-look-seed h3{ font-synthesis:none; letter-spacing:0; line-height:1.06; color:var(--ink); }
+.rl-look-seed .nf-tag{ display:inline-block; background:#B5452B; color:#fff; font:700 14px/1.2 Figtree,sans-serif; padding:7px 13px; border-radius:99px; }
+.rl-look-seed .rl-btn{ border-radius:12px; font-family:Figtree,sans-serif; font-weight:800; background:#B5452B; border-color:#B5452B; color:#fff; } .rl-look-seed .rl-btn-2{ background:transparent; border-color:#3a2a1c; color:#3a2a1c; }
+.cf-claim{ position:absolute; inset:0; z-index:30; display:grid; place-items:center; padding:20px; background:rgba(58,42,28,.55); opacity:0; transition:opacity .25s; } .cf-claim[hidden]{ display:none; } .cf-claim.is-open{ opacity:1; }
+.rl-look-seed .cf-claim-card{ position:relative; width:100%; max-width:440px; background:#FBF3E2; border:1.5px solid #C9B48E; border-radius:18px; padding:30px 28px 28px; box-shadow:0 24px 44px -18px rgba(58,42,28,.6); color:#3a2a1c; }
+.rl-look-seed .cf-claim-card p{ color:#4f3d2c; font-size:16px; } .rl-look-seed .nf-big{ font:700 25px/1.15 'Playfair Display',Georgia,serif !important; color:#3a2a1c !important; margin:14px 0 0; } .nf-big b,.cf-claim-card b{ color:inherit; font-weight:inherit; } .cf-claim-card p:not(.nf-big) b{ font-weight:700; }
+.cf-x{ position:absolute; right:14px; top:12px; width:40px; height:40px; border:0; background:none; font-size:26px; color:#3a2a1c; cursor:pointer; } .cf-ok{ width:100%; margin-top:16px; cursor:pointer; } .cf-num,.rl-look-seed a.cf-num{ color:#9C3A22; font-weight:700; } .cf-num-plain{ text-decoration:none; } .cf-claim-card > .rl-btn-2{ margin-top:16px !important; }
+.nf-sr{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); } .nf-one [hidden]{ display:none !important; }
+/* the form sheet takes the ink brown */
+html:has(.rl-look-seed) .pf-ov:not([data-light]) .pf-card:not([data-done]){ background:#3a2a1c; } html:has(.rl-look-seed) .pf-ov:not([data-light]) .pf-f input{ background:#2b1f14; border-color:#7d6648; color:#FBF3E2; }
+.rl-look-seed .cf-claim-card .rl-btn-2{ background:#FBF3E2; border-color:#3a2a1c; color:#3a2a1c; }
