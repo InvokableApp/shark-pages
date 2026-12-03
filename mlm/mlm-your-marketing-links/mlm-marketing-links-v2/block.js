@@ -121,7 +121,12 @@ var SYS = {
         name:"What's Your Home Remedy Style?",
         tease:"A 2 minute home remedy quiz, sells your oils",
         guides:[ { label:"The Shopping List, the bonus you send when they ask", path:"mlm-remedy-style-list" } ],
-        desc:"Six quick questions tell them where to start: a warm cup, a warm soak, a pot of herbs or the kitchen cupboard, with one thing to try this week and four more. They can ask you for the shopping list and you get an alert with your message written. More info on the oils you recommend, for how a room smells, comes later." } ]},
+        desc:"Six quick questions tell them where to start: a warm cup, a warm soak, a pot of herbs or the kitchen cupboard, with one thing to try this week and four more. They can ask you for the shopping list and you get an alert with your message written. More info on the oils you recommend, for how a room smells, comes later." },
+      { slug:"mlm-home-scent", icon:"quiz", platformOnly:true,
+        name:"What Should Your Home Smell Like?",
+        tease:"A 2 minute home scent quiz, sells your oils",
+        guides:[ { label:"Diffuser Blends for Every Room, the bonus you send when they ask", path:"mlm-home-scent-blends" } ],
+        desc:"Six quick questions tell them what their home should smell like: fresh and citrus, green and herbal, warm and spicy, or soft and floral, with one diffuser blend to try this week and four more ideas. They can ask you for the room blends and you get an alert with your message written. More info on the oils you use comes later." } ]},
     /* Only reps who gave a license number at setup (needs: platform 1122, rep-hub.mjs): the cards and the pages. */
     { label:"Life insurance", needs:"mlm_license_number", items:[
       { slug:"mlm-funeral-cost", icon:"quiz", platformOnly:true,
