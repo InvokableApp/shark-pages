@@ -32,7 +32,7 @@ const TR=[
  ['coffee-original','CLEAN ENERGY + FOCUS','Xcelerate',['A nootropic drink mix: just add a scoop to water','Coffee or fruit: Original, Lite, Watermelon Berry, Tropical Sunrise','Smooth, sustained energy and focus']],
  ['glutathione','DAILY HORMONE SUPPORT','Glutathione+',['Glutathione, DIM and Xanthohumol','Antioxidant and cellular support','Supports how you feel overall']],
  ['gut-advantage','GUT HEALTH','Gut Advantage',['Prebiotics, probiotics and postbiotics in one','Made with butyrate and colostrum','Supports a healthy gut environment']]];
-document.getElementById('trTrack').innerHTML=TR.map((t,n)=>`<div class="card top3"><div class="pimg"><img src="assets/${t[0]}.webp" alt="Beneve ${t[2]}" loading="lazy"><span class="badge">${n+1} OF THE TRIO</span></div><span class="role">${t[1]}</span><h3>${t[2]}</h3><ul>${t[3].map(l=>`<li><i>${ck}</i>${l}</li>`).join('')}</ul></div>`).join('');
+document.getElementById('trTrack').innerHTML=TR.map((t,n)=>`<div class="card top3"><div class="pimg"><img src="/_p/beneve/b-product-overview/b-product-overview-reel/assets/${t[0]}.webp" alt="Beneve ${t[2]}" loading="lazy"><span class="badge">${n+1} OF THE TRIO</span></div><span class="role">${t[1]}</span><h3>${t[2]}</h3><ul>${t[3].map(l=>`<li><i>${ck}</i>${l}</li>`).join('')}</ul></div>`).join('');
 
 // Full lineup
 const SW=[
@@ -51,7 +51,7 @@ const SW=[
  ['trim-core','Bundles','Trim Bundles','Metabolism and weight management bundles in Core, Advanced and Elite. Advanced and Elite add GlucoGuard.','','SAVE WITH A BUNDLE'],
  ['sculpt','Bundles','Sculpt Bundles','Muscle, strength and performance bundles with Creatine + HMB, in Core, Advanced and Elite.','',''],
  ['sampler','Try it first','4-Day Sampler','Try Beneve&rsquo;s top-selling drinks for four days before you commit.','','START HERE']];
-document.getElementById('swTrack').innerHTML=SW.map(s=>`<div class="card sw"><div class="pimg pw" style="position:relative"><img src="assets/${s[0]}.webp" alt="Beneve ${s[2]}" loading="lazy">${s[5]?`<span class="pbadge">${s[5]}</span>`:''}</div><span class="cat">${s[1]}</span><h3>${s[2]}</h3><p>${s[3]}</p><div class="sbtns"><a class="btn gbtn" href="${SHOP}" target="_blank" rel="noopener">Shop now →</a></div></div>`).join('');
+document.getElementById('swTrack').innerHTML=SW.map(s=>`<div class="card sw"><div class="pimg pw" style="position:relative"><img src="/_p/beneve/b-product-overview/b-product-overview-reel/assets/${s[0]}.webp" alt="Beneve ${s[2]}" loading="lazy">${s[5]?`<span class="pbadge">${s[5]}</span>`:''}</div><span class="cat">${s[1]}</span><h3>${s[2]}</h3><p>${s[3]}</p><div class="sbtns"><a class="btn gbtn" href="${SHOP}" target="_blank" rel="noopener">Shop now →</a></div></div>`).join('');
 
 // Shop by goal (matches Beneve's own goal categories)
 const IC={bolt:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>',
@@ -67,7 +67,7 @@ const GL=[
  ['leaf','Digestive + gut health','For a happier, more balanced gut.',[['gut-advantage','Gut Advantage','Butyrate and colostrum.'],['glucoguard','GlucoGuard','Support for cravings.']]],
  ['drop','Performance + hydration','For workouts and busy days.',[['creatine','Creatine + HMB','Lean muscle, strength and recovery.'],['amino-surge','Amino Surge','Complete essential amino acids.'],['electrolytes','Electrolytes','Daily hydration support.']]],
  ['moon','Rest + recovery','Help your body bounce back.',[['creatine','Creatine + HMB','Muscle and recovery support.'],['luxe','Luxe Collagen','Joint and skin support.'],['electrolytes','Electrolytes','Replenish what you lose.']]]];
-document.getElementById('glTrack').innerHTML=GL.map(g=>`<div class="card goal"><span class="gi">${IC[g[0]]}</span><h3>${g[1]}</h3><p>${g[2]}</p><div class="gp">${g[3].map(p=>`<span><img src="assets/${p[0]}.webp" alt="" loading="lazy"><span><b>${p[1]}</b><small>${p[2]}</small></span></span>`).join('')}</div><a class="btn gbtn" href="${SHOP}" target="_blank" rel="noopener">Shop now →</a></div>`).join('');
+document.getElementById('glTrack').innerHTML=GL.map(g=>`<div class="card goal"><span class="gi">${IC[g[0]]}</span><h3>${g[1]}</h3><p>${g[2]}</p><div class="gp">${g[3].map(p=>`<span><img src="/_p/beneve/b-product-overview/b-product-overview-reel/assets/${p[0]}.webp" alt="" loading="lazy"><span><b>${p[1]}</b><small>${p[2]}</small></span></span>`).join('')}</div><a class="btn gbtn" href="${SHOP}" target="_blank" rel="noopener">Shop now →</a></div>`).join('');
 
 // Reviews: real quotes first, then empty placeholder slots until more come in
 const REAL=[['JD','Joe Dickinson','New Jersey','I tried out the Trio combo and I texted Maria (who I grabbed it from) and told her I’ve never been more fired up to go to the gym in my life lol. I felt great and the energy lasted far beyond the gym. Love these products.','The Trio','Not a Beneve Influencer · works with Beneve teams']];
@@ -201,7 +201,7 @@ function render(){
   setTimeout(()=>{clearInterval(t);if(step===Q.length&&open){step++;render()}},1700);return}
  const L=plan(),names=L.map(r=>P[r.id][1]);
  const sms=`sms:${REP}?&body=`+encodeURIComponent(`Hi! I just built my custom Beneve product stack: ${names.join(', ')}. Can you help me get started?`);
- body.innerHTML=`<div class="rres"><p class="rq">YOUR CUSTOM PRODUCT STACK</p><h3>Here’s your <em>Beneve day.</em></h3><ul class="rlist${L.length>4?' five':''}">${L.map((r,n)=>`<li style="animation-delay:${.08+n*.12}s"><img src="assets/${P[r.id][0]}.webp" alt=""><span><small>${r.when}</small><b>${P[r.id][1]}</b><span class="why">${r.why}</span></span><a href="${SHOP}" target="_blank" rel="noopener" aria-label="Shop ${P[r.id][1]}">Shop</a></li>`).join('')}</ul><div class="racts"><a class="btn p" href="${SHOP}" target="_blank" rel="noopener">Shop my stack →</a><a class="btn s" href="${sms}">Text this to my rep</a></div><button class="rredo">Start over</button><p class="rfda">Suggestions are based on your daily habits, not health needs. Talk to your doctor before starting any supplement.</p></div>`;
+ body.innerHTML=`<div class="rres"><p class="rq">YOUR CUSTOM PRODUCT STACK</p><h3>Here’s your <em>Beneve day.</em></h3><ul class="rlist${L.length>4?' five':''}">${L.map((r,n)=>`<li style="animation-delay:${.08+n*.12}s"><img src="/_p/beneve/b-product-overview/b-product-overview-reel/assets/${P[r.id][0]}.webp" alt=""><span><small>${r.when}</small><b>${P[r.id][1]}</b><span class="why">${r.why}</span></span><a href="${SHOP}" target="_blank" rel="noopener" aria-label="Shop ${P[r.id][1]}">Shop</a></li>`).join('')}</ul><div class="racts"><a class="btn p" href="${SHOP}" target="_blank" rel="noopener">Shop my stack →</a><a class="btn s" href="${sms}">Text this to my rep</a></div><button class="rredo">Start over</button><p class="rfda">Suggestions are based on your daily habits, not health needs. Talk to your doctor before starting any supplement.</p></div>`;
  body.querySelector('.racts a')?.focus({preventScroll:true});
 }
 body.addEventListener('click',e=>{const o=e.target.closest('.ropt');
