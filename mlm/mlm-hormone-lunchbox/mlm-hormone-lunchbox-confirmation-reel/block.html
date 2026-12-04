@@ -1,0 +1,30 @@
+<!--
+  mlm/mlm-hormone-lunchbox/mlm-hormone-lunchbox-confirmation-reel
+  Marketing Shark | MLM (company-neutral): "The Hormone Lunchbox". Written by MLMSHARK/campaigns/hormone-lunchbox/build-pages.mjs from copy.json
+  and funnel.mjs: change the words there and rebuild, never here. THE CLAIM IS A TAP, NEVER A SWIPE: the claim button opens the Done popup and fetches the bonus step in the background (block.js), whose view is the rep's alert. Platform only: migration 1444.
+-->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Rubik+Dirt&amp;family=Rubik:wght@700;800&amp;family=Figtree:wght@400..800&amp;display=swap">
+<div class="rl rl-look-bag nf-confirm" data-pf-native data-pf-dock="Swipe up for your planner 🎁" data-cf-claim-url="/mlm-hormone-lunchbox-bonus" data-pf-arrive="#C9A27A">
+  <div class="rl-frame">
+    <div class="rl-track">
+
+      <section class="rl-p z z-mail" aria-label="Your guide is on its way"><div class="z-st"><picture><source media="(min-width:701px) and (min-aspect-ratio:1/1)" srcset="/_p/mlm/mlm-hormone-lunchbox/_img/mail-w.webp?v=1"><img fetchpriority="high" class="pic" src="/_p/mlm/mlm-hormone-lunchbox/_img/mail-p.webp?v=1" width="832" height="1792" alt="A stamped envelope tied with string and a sprig of parsley, on a doormat"></picture></div><div class="z-w"><h1>Your guide is on its way<span data-if-name>, {{contact.first_name}}</span></h1><p>Check your email in the next couple of minutes. If it isn't there, look in your spam folder.</p><div class="rl-btns"><a class="rl-btn" href="/mlm-hormone-lunchbox-read">Read it now</a><a class="rl-btn rl-btn-2" href="/_p/mlm/mlm-hormone-lunchbox/_guide/the-hormone-lunchbox.pdf" target="_blank" rel="noopener">Get the PDF</a></div></div></section>
+      <section class="rl-p z z-planner" aria-label="The Lunchbox Planner"><div class="z-st"><picture><source media="(min-width:701px) and (min-aspect-ratio:1/1)" data-hold data-srcset="/_p/mlm/mlm-hormone-lunchbox/_img/planner-w.webp?v=1"><img class="pic" data-hold data-src="/_p/mlm/mlm-hormone-lunchbox/_img/planner-p.webp?v=1" width="832" height="1792" alt="A blank weekly planner page with a pencil and a stamped lunch bag"></picture></div><div class="z-w"><span class="nf-tag">Free bonus</span><h2 data-in>The Lunchbox Planner</h2><p data-in style="--d:.15s">A printable week: which lunches to make, what to cook on Sunday, what goes in each day's box, and the shopping list to match. Print one each week.</p></div><div class="z-foot"><a class="rl-btn" data-cf-claim-open href="/mlm-hormone-lunchbox-bonus">🎁 YES! Message me the planner</a><p class="rl-fine mlm-ind">{{custom_values.mlm_independence_line}}</p></div></section>
+    </div>
+    <nav class="rl-dots" aria-label="Screens"></nav>
+    <div class="rl-arrows"><button type="button" data-go="-1" aria-label="Previous screen"><svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg></button><button type="button" data-go="1" aria-label="Next screen"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button></div>
+  </div>
+  <div class="cf-claim" data-cf-claim role="dialog" aria-modal="true" aria-labelledby="cf-claim-h" hidden>
+    <div class="cf-claim-card">
+      <button type="button" class="cf-x" data-cf-close aria-label="Close">×</button>
+      <span class="nf-tag">Done</span>
+      <p class="nf-big" id="cf-claim-h">I'll message you <b>the Lunchbox Planner</b> within 24 hours, usually much sooner.</p>
+      <p>Check your texts, including your <b>“Unknown Senders” folder</b>, so you don't miss it.</p>
+      <p data-cf-sms><b>Want to make sure it gets to you?</b> Text <b>“PLANNER”</b> to <a class="cf-num" data-cf-num data-word="PLANNER" href="sms:{{custom_values.mlm_rep_sms}}?&amp;body=PLANNER">{{custom_values.mlm_rep_sms}}</a> so it doesn't land in “Unknown Senders”.</p>
+      <button type="button" class="rl-btn cf-ok" data-cf-close>Got it</button>
+    </div>
+  </div>
+</div>
+<script src="/_p/_shared/reel/v1/reel.js?v=6" defer></script>
+<script>(function(){var f=document.querySelector(".rl img[fetchpriority]"),d;function go(){if(d)return;d=1;document.querySelectorAll(".rl [data-hold]").forEach(function(e){if(e.classList.contains("f2")&&getComputedStyle(e).display==="none")return;e.hasAttribute("data-srcset")?e.srcset=e.dataset.srcset:e.src=e.dataset.src;e.removeAttribute("data-hold")})}
+if(!f||f.complete&&f.naturalWidth)go();else{f.addEventListener("load",go);f.addEventListener("error",go)}addEventListener("load",go);["touchstart","wheel","keydown","pointerdown"].forEach(function(e){addEventListener(e,go,{passive:true,once:true})});setTimeout(go,6000)})();</script>

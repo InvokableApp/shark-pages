@@ -59,7 +59,12 @@ var SYS = {
         name:"12 Meals Kids Love",
         tease:"12 free kids' dinners that sell your kids' nutrition",
         guides:[ { label:"Read 12 Meals Kids Love online", path:"mlm-kids-meals-read" } ],
-        desc:"A free guide with 12 homemade versions of the food kids beg for, plus a grocery list and coloring pages. Parents can message you for more info on the kids' nutrition you recommend." } ]},
+        desc:"A free guide with 12 homemade versions of the food kids beg for, plus a grocery list and coloring pages. Parents can message you for more info on the kids' nutrition you recommend." },
+      { slug:"mlm-hormone-lunchbox", icon:"leaf", platformOnly:true,
+        name:"Hormone Lunchbox",
+        tease:"10 free packed lunches that sell your protein",
+        guides:[ { label:"The link for the Lunchbox Planner, the bonus you text on request", path:"mlm-hormone-lunchbox-planner" }, { label:"Read the Hormone Lunchbox online", path:"mlm-hormone-lunchbox-read" } ],
+        desc:"A free guide of 10 lunches you pack the night before, with a Sunday prep, a grocery list and a printable Lunchbox Planner by text. They can message you for more info on the protein you recommend." } ]},
     { label:"Weight and body", items:[
       { slug:"mlm-keep-the-muscle", icon:"leaf", platformOnly:true,
         name:"Lose the Fat, Keep the Muscle",

@@ -1,0 +1,18 @@
+@import url("https://fonts.googleapis.com/css2?family=Rubik+Dirt&family=Rubik:wght@700;800&family=Figtree:wght@400..800&display=swap");
+/* _shared/reel/looks/brown-bag.css: LOOK "Brown bag" (references/REEL-LOOKS.md; Jeff 2026-12-04, MLM The Hormone Lunchbox: "go with brown bag").
+ * Brown kraft paper with a fold and masking tape, rubber stamp drawings in forest green and tomato red; Rubik Dirt headlines in forest green on the paper,
+ * Rubik 800 where a heading is small. This file is the colours, type, buttons and the Done popup only: each funnel draws its own screens (its _screens.css).
+ * Use: @import after reel.css, <div class="rl rl-look-bag">. */
+.rl.rl-look-bag{ --paper:#C9A27A; --tint:#F6EFE2; --night:#1F4D2E; --ink:#1F4D2E; --body:#2B2116; --grey:#4a3a28; --on-dark:#F6EFE2; --head:'Rubik Dirt','Rubik',system-ui,sans-serif; --head-w:400; --sans:Figtree,system-ui,sans-serif;
+  --eyebrow:#1F4D2E; --eyebrow-dark:#F6EFE2; --cta:#C8412F; --cta-ink:#fff; --mark:#C8412F; --shade:43,33,22; --sk-accent:#C8412F; --pfn-accent:#C8412F; --pfn-ink:#fff; --dock-flip:#C8412F; --dock-flip-ink:#fff; }
+.rl-look-bag h1,.rl-look-bag h2,.rl-look-bag h3{ font-synthesis:none; letter-spacing:0; line-height:1.02; color:var(--ink); font-weight:400; }
+.rl-look-bag .nf-tag{ display:inline-block; background:#1F4D2E; color:#F6EFE2; font:700 14px/1.2 Figtree,sans-serif; padding:7px 13px; border-radius:99px; }
+.rl-look-bag .rl-btn{ border-radius:12px; font-family:Figtree,sans-serif; font-weight:800; background:#C8412F; border-color:#C8412F; color:#fff; } .rl-look-bag .rl-btn-2{ background:#F6EFE2; border-color:#1F4D2E; color:#1F4D2E; }
+.cf-claim{ position:absolute; inset:0; z-index:30; display:grid; place-items:center; padding:20px; background:rgba(43,33,22,.55); opacity:0; transition:opacity .25s; } .cf-claim[hidden]{ display:none; } .cf-claim.is-open{ opacity:1; }
+.rl-look-bag .cf-claim-card{ position:relative; width:100%; max-width:440px; background:#F6EFE2; border:1.5px solid #D9C3A0; border-radius:18px; padding:30px 28px 28px; box-shadow:0 24px 44px -18px rgba(43,33,22,.6); color:#1F4D2E; }
+.rl-look-bag .cf-claim-card p{ color:#2B2116; font-size:16px; } .rl-look-bag .nf-big{ font:800 24px/1.15 Rubik,system-ui,sans-serif !important; color:#1F4D2E !important; margin:14px 0 0; } .nf-big b,.cf-claim-card b{ color:inherit; font-weight:inherit; } .cf-claim-card p:not(.nf-big) b{ font-weight:700; }
+.cf-x{ position:absolute; right:14px; top:12px; width:40px; height:40px; border:0; background:none; font-size:26px; color:#1F4D2E; cursor:pointer; } .cf-ok{ width:100%; margin-top:16px; cursor:pointer; } .cf-num,.rl-look-bag a.cf-num{ color:#C8412F; font-weight:700; } .cf-num-plain{ text-decoration:none; } .cf-claim-card > .rl-btn-2{ margin-top:16px !important; }
+.nf-sr{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); } .nf-one [hidden]{ display:none !important; }
+/* the form sheet takes the forest green */
+html:has(.rl-look-bag) .pf-ov:not([data-light]) .pf-card:not([data-done]){ background:#1F4D2E; } html:has(.rl-look-bag) .pf-ov:not([data-light]) .pf-f input{ background:#173b23; border-color:#5f8a6c; color:#F6EFE2; }
+.rl-look-bag .cf-claim-card .rl-btn-2{ background:#F6EFE2; border-color:#1F4D2E; color:#1F4D2E; }
