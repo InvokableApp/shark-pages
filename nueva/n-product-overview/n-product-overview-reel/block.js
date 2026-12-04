@@ -111,7 +111,7 @@ document.addEventListener('keydown',e=>{if(e.target.closest('.track'))return;con
 
 
 {
-const SHOP='/n-product-overview-shop', REP=(document.querySelector('.sw[data-rep]')||{dataset:{}}).dataset.rep||'';
+const SHOP='/n-product-overview-shop', REP=(document.querySelector('.nvp[data-rep]')||{dataset:{}}).dataset.rep||'';
 const P={
  morning:['morning','Nueva Morning'], nitro:['nitro','Nueva Nitro'], revive:['revive','Nueva Revive'], alive:['alive','Nueva Alive'],
  boost:['boost','Nueva Boost'], elevate:['p-elevate','Nueva Elevate'], bodyplus:['p-bodyplus','Nueva Body+'], bears:['p-bears','Nueva Bears'],
