@@ -74,7 +74,12 @@ var SYS = {
       { slug:"mlm-glp1-plan", icon:"leaf", platformOnly:true,
         name:"Meals and Exercise on a GLP-1",
         tease:"A free 30 day plan for people on GLP-1s",
-        desc:"A free 30 day plan for people already on a prescribed GLP-1: two food choices per meal, two 15 minute workouts and a daily walk. It builds your list: its pages make no product ask." } ]},
+        desc:"A free 30 day plan for people already on a prescribed GLP-1: two food choices per meal, two 15 minute workouts and a daily walk. It builds your list: its pages make no product ask." },
+      { slug:"mlm-after-the-shot", icon:"leaf", platformOnly:true,
+        name:"90 Day After The Shots Plan",
+        tease:"A free 90 day plan for after the weight loss shots, sells your protein",
+        guides:[ { label:"Read the 90 Day After The Shots Plan online", path:"mlm-after-the-shot-read" }, { label:"The Full Plate Fridge List, the bonus you send when they ask", path:"mlm-after-the-shot-fridge-list" } ],
+        desc:"A free 90 day plan for someone who has stopped the weight loss shots, or is stopping with their doctor: 21 meals, 10 snacks, two 15 minute strength workouts and a weekly shopping list. They can ask you for the Full Plate Fridge List and you get an alert with your message written. More info on the protein you recommend comes later." } ]},
     { label:"Midlife, sleep and stress", items:[
       { slug:"mlm-calm-reset", icon:"leaf", platformOnly:true,
         name:"The Calm Reset",

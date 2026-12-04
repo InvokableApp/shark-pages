@@ -1,0 +1,46 @@
+/* mlm-after-the-shot: each screen's own layout. Written from MLMSHARK/campaigns/after-the-shot/_build/screens.css: change it there.
+ * A bright meal prep photo on a pale stone counter, the words on the counter. The picture is pinned to the bottom of a phone (right of a computer)
+ * and the stone colour runs on above it, so the words sit on stone at any size. */
+.p{ container:p / size; background:#ECE6DC; } .p.p{ justify-content:flex-start; }
+.p-st{ position:absolute; left:0; right:0; bottom:0; } .p-st img.pic{ display:block; width:100%; height:auto; -webkit-mask-image:linear-gradient(#0000,#000 8%); mask-image:linear-gradient(#0000,#000 8%); }
+.p-w{ position:absolute; z-index:3; left:24px; right:24px; top:calc(28px + env(safe-area-inset-top,0px)); }
+.p h1,.p h2{ text-wrap:balance; color:#1F2E27; font-family:'Plus Jakarta Sans',system-ui,sans-serif; font-weight:800; letter-spacing:-.015em; margin:0; } .p p{ margin:0; font-weight:500; color:#34443b; } .p .rl-fine{ max-width:none; }
+.p h1{ font-size:clamp(26px,7.6cqw,34px); line-height:1.06; margin-top:12px; } .p h2{ font-size:clamp(27px,8cqw,38px); line-height:1.04; } .p-w > p{ font-size:clamp(16px,4.3cqw,18px); line-height:1.45; margin-top:12px; }
+.p .rl-btn{ min-height:48px; padding:11px 10px; display:grid; place-items:center; font-size:16px; line-height:1.2; }
+.p-pills{ display:flex; flex-wrap:wrap; gap:7px; margin-top:14px; } .p-pills span{ background:#F7F3EC; border:1.5px solid #CFC5B4; color:#1F2E27; font:700 14px/1 Figtree,sans-serif; padding:8px 12px; border-radius:99px; }
+/* 2 the day: a card, four times */
+.p-card{ position:absolute; inset:calc(14px + env(safe-area-inset-top,0px)) 14px calc(var(--dock-room) + 2px) 14px; display:flex; flex-direction:column; padding:20px 16px 10px; background:#FAF7F1; border:1.5px solid #DDD5C7; border-radius:20px; box-shadow:0 14px 30px -18px #1F2E2766; }
+.p-hd h2{ font-size:clamp(27px,8cqw,36px); } .p-hd p{ font-size:clamp(15px,4.1cqw,17px); line-height:1.4; margin-top:8px; }
+.p-rows{ flex:1; min-height:0; display:grid; grid-template-rows:repeat(4,minmax(0,1fr)); margin-top:8px; } .p-row{ display:flex; align-items:center; gap:12px; min-height:0; border-top:1.5px solid #E7E0D3; }
+.p-row img{ height:86%; aspect-ratio:1; width:auto; object-fit:cover; border-radius:50%; } .p-row i{ display:block; font:800 clamp(24px,7cqw,32px)/1 'Plus Jakarta Sans',sans-serif; color:#3F6B4E; font-style:normal; } .p-row b{ display:block; font:700 clamp(15px,4.3cqw,18px)/1.2 Figtree,sans-serif; color:#1F2E27; margin-top:3px; }
+.p-day.is-on .p-row{ transition:opacity .6s,transform .6s; transition-delay:calc(var(--k) * .14s); } .p-day:not(.is-on) .p-row{ opacity:0; transform:translateX(14px); }
+/* 6 what's inside: a card over the counter */
+.p-box{ background:#FAF7F1ee; border:1.5px solid #DDD5C7; border-radius:18px; padding:18px 18px 14px; } .p-box h2{ font-size:clamp(24px,7cqw,32px); } .p-box ul{ margin:10px 0 0; padding-left:20px; font:500 clamp(14.5px,3.9cqw,16px)/1.4 Figtree,sans-serif; color:#1F2E27; } .p-box li{ margin:2px 0; }
+.p-box .p-who{ font-size:14.5px; line-height:1.4; margin-top:10px; font-weight:600; color:#1F2E27; } .p.p-close .rl-fine{ font-size:11px !important; line-height:1.35 !important; margin-top:8px !important; color:#5d6b62 !important; }
+.p-foot{ position:absolute; z-index:5; left:20px; right:20px; bottom:calc(14px + env(safe-area-inset-bottom,0px)); } .p-foot .rl-btn{ min-height:56px; font-size:17px; box-shadow:0 12px 26px -10px #1F2E2788; } .p.p .p-foot .rl-fine{ text-align:center; margin-top:7px !important; color:#1F2E27 !important; background:#ECE6DCcc; border-radius:8px; padding:2px 6px; font-size:11px !important; }
+.p-mail .rl-btns,.p-protein .rl-btns,.p-one .rl-btns{ margin-top:16px; gap:9px; flex-direction:column; } .p .rl-btns .rl-btn{ flex:none; } .p-protein .rl-fine,.p-one .rl-fine{ font-size:11.5px !important; line-height:1.4 !important; margin-top:10px !important; color:#5d6b62 !important; }
+/* the one-screen pages */
+.p-one .p-w h1{ font-size:clamp(23px,6.6cqw,30px); line-height:1.08; margin-top:0; } .p-one .p-w > p{ font-size:clamp(15px,4.1cqw,17px); margin-top:10px; }
+.p.p-say .tm-bubble{ margin-top:12px; background:#3F6B4E; color:#fff; border-radius:18px 18px 18px 4px; font-size:max(15px,4cqw); }
+.p-done .p-w{ text-align:center; top:calc(40px + env(safe-area-inset-top,0px)); } .p-done .nf-big{ font-size:clamp(23px,6.4cqw,29px) !important; margin-top:12px !important; } .p-done .p-w p{ font-size:clamp(14.5px,3.9cqw,16px); margin-top:10px; }
+@media (max-width:700px){ .p-say .p-w,.p-room .p-w{ left:0; right:0; top:0; padding:calc(28px + env(safe-area-inset-top,0px)) 24px 40px; background:linear-gradient(#ECE6DC,#ECE6DC calc(100% - 40px),#ECE6DC00); } }
+/* short phones */
+@media (max-width:700px) and (max-height:740px){ .p-w{ top:16px; } .p h1{ font-size:25px; } .p h2{ font-size:28px; } .p-w > p{ font-size:15px; margin-top:8px; } .p-pills span{ font-size:13px; padding:7px 10px; }
+  .p-hd p{ display:none; } .p-row b{ font-size:15px; } .p-box ul{ font-size:14px; } .p-box .p-who{ display:none; } .p-one .p-w h1{ font-size:23px; } .p-st{ bottom:-60px; } }
+/* a computer: the photo on the right, the words on the stone to its left */
+@media (min-width:701px) and (min-aspect-ratio:1/1){
+  .p-st{ inset:0; } .p-st picture{ position:absolute; inset:0; } .p-st img.pic{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:100% 50%; -webkit-mask-image:linear-gradient(90deg,#0000 18%,#000 40%); mask-image:linear-gradient(90deg,#0000 18%,#000 40%); }
+  .p-w,.p-done .p-w{ left:7cqw; right:auto; width:38cqw; top:50%; transform:translateY(-50%); text-align:left; }
+  .p h1{ font-size:clamp(34px,3.3cqw,54px); } .p h2{ font-size:clamp(38px,3.6cqw,58px); } .p-w > p,.p-one .p-w > p{ font-size:clamp(18px,1.45cqw,22px); margin-top:18px; max-width:30em; }
+  .p-card{ inset:30px 70px 116px 70px; padding:30px 40px 24px; } .p-hd{ text-align:center; } .p-hd p{ font-size:19px; } .p-rows{ grid-template:none; grid-template-columns:repeat(4,1fr); gap:22px; margin-top:16px; }
+  .p-row{ flex-direction:column; justify-content:center; text-align:center; border-top:0; gap:10px; } .p-row img{ height:auto; width:72%; } .p-row i{ font-size:clamp(30px,2.6cqw,42px); } .p-row b{ font-size:clamp(17px,1.4cqw,21px); }
+  .p-box{ width:40cqw; } .p-box ul{ font-size:clamp(15px,1.2cqw,18px); } .p-mail .rl-btns,.p-protein .rl-btns,.p-one .rl-btns{ max-width:26cqw; }
+  .p-fridge .p-foot,.p-done .p-foot{ left:7cqw; right:auto; width:30cqw; bottom:12%; } .p.p .p-foot .rl-fine{ text-align:left; background:none; padding:0; }
+  /* the protein photo fills more of its frame: start it further right so the words keep clear stone */
+  .p-protein .p-st img.pic,.p-room .p-st img.pic{ left:16%; width:84%; -webkit-mask-image:linear-gradient(90deg,#0000 6%,#000 26%); mask-image:linear-gradient(90deg,#0000 6%,#000 26%); }
+  .p-hd p{ margin-left:auto; margin-right:auto; max-width:40em; } .p-rows{ align-items:center; } .p-row img{ width:80%; max-width:260px; }
+  .p-one .p-w h1{ font-size:clamp(30px,2.7cqw,44px); } .p-done .nf-big{ font-size:clamp(26px,2.2cqw,36px) !important; } .p.p-say .tm-bubble{ font-size:max(15px,1.2cqw); }
+}
+/* a tablet held upright: the phone layout, bigger words */
+@media (min-width:701px) and (max-aspect-ratio:1/1){ .p h1{ font-size:5.6cqw; } .p h2{ font-size:6.2cqw; } .p-w > p{ font-size:2.8cqw; } .p-w{ left:7cqw; right:12cqw; top:5cqh; } .p-row b{ font-size:26px; } .p-row i{ font-size:40px; } }
+@media (prefers-reduced-motion:reduce){ .p *{ animation:none !important; transition:none !important; } .p-row{ opacity:1 !important; transform:none !important; } }

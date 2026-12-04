@@ -1,0 +1,31 @@
+<!--
+  mlm/mlm-after-the-shot/mlm-after-the-shot-confirmation-reel
+  Marketing Shark | MLM (company-neutral): "90 Day After The Shots Plan". Written by MLMSHARK/campaigns/after-the-shot/_build/pages.mjs from copy.json and
+  guide/guide-content.mjs: change the words there and rebuild, never here. THE CLAIM IS A TAP, NEVER A SWIPE: the claim button opens the Done popup and fetches the bonus step in the background (block.js), whose view is the rep's alert. Platform only: migration 1441.
+-->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&amp;family=Figtree:wght@400..800&amp;display=swap">
+<div class="rl rl-look-prep nf-confirm" data-pf-native data-pf-dock="Swipe up for a free bonus 🎁" data-cf-claim-url="/mlm-after-the-shot-bonus" data-pf-arrive="#ECE6DC">
+  <div class="rl-frame">
+    <div class="rl-track">
+
+      <section class="rl-p p p-mail" aria-label="Your plan is on its way"><div class="p-st"><picture><source media="(min-width:701px) and (min-aspect-ratio:1/1)" srcset="/_p/mlm/mlm-after-the-shot/_img/mail-w.webp?v=1"><img fetchpriority="high" class="pic" src="/_p/mlm/mlm-after-the-shot/_img/mail-p.webp?v=1" width="1024" height="1536" alt="A stack of glass meal prep containers and a folded sheet of paper tied with twine"></picture></div><div class="p-w"><span class="nf-tag" data-in>✅ You're in</span><h1>Hey<span data-if-name> {{contact.first_name}}</span>! Your 90 day plan is on its way to your inbox in about 2 minutes.</h1><p>Check your inbox. If you don't see it, look in your spam folder.</p><div class="rl-btns"><a class="rl-btn" href="/mlm-after-the-shot-read">Read it now</a><a class="rl-btn rl-btn-2" href="/_p/mlm/mlm-after-the-shot/_guide/90-day-after-the-shots-plan.pdf" target="_blank" rel="noopener">Get the PDF</a></div></div></section>
+      <section class="rl-p p p-fridge" aria-label="The Full Plate Fridge List"><div class="p-st"><picture><source media="(min-width:701px) and (min-aspect-ratio:1/1)" data-hold data-srcset="/_p/mlm/mlm-after-the-shot/_img/fridge-w.webp?v=1"><img class="pic" data-hold data-src="/_p/mlm/mlm-after-the-shot/_img/fridge-p.webp?v=1" width="1024" height="1536" alt="A sheet of paper with three pencil columns beside eggs, raspberries and half an avocado"></picture></div><div class="p-w"><span class="nf-tag" data-in>Free bonus</span><h2 data-in>The Full Plate Fridge List</h2><p data-in style="--d:.15s"><b>10 proteins, 10 fibers and 10 healthy fats, on one page for your fridge</b></p><p data-in style="--d:.2s">I'll message it to you, so you can build the plan's plate without thinking about it</p></div><div class="p-foot"><a class="rl-btn" data-cf-claim-open href="/mlm-after-the-shot-bonus">🎁 YES! Message me the fridge list</a><p class="rl-fine mlm-ind">{{custom_values.mlm_independence_line}}</p></div></section>
+      <section class="rl-p p p-protein" aria-label="More info"><div class="p-st"><picture><source media="(min-width:701px) and (min-aspect-ratio:1/1)" data-hold data-srcset="/_p/mlm/mlm-after-the-shot/_img/protein-w.webp?v=1"><img class="pic" data-hold data-src="/_p/mlm/mlm-after-the-shot/_img/protein-p.webp?v=1" width="1024" height="1536" alt="Plain Greek yogurt, peeled boiled eggs and cottage cheese in glass containers"></picture></div><div class="p-w"><h2 data-in>Want more info on the protein I recommend?</h2><p data-in style="--d:.15s">The plan puts protein on every plate. If you'd like to know what I use to make that easier, message me and I'll send you more info. No obligation.</p><div class="rl-btns" data-in style="--d:.25s"><a class="rl-btn" href="/mlm-after-the-shot-info">💬 Message me for more info</a></div><p class="rl-fine" data-in style="--d:.3s">Talk to your prescriber before you add anything new to how you eat.</p></div></section>
+    </div>
+    <nav class="rl-dots" aria-label="Screens"></nav>
+    <div class="rl-arrows"><button type="button" data-go="-1" aria-label="Previous screen"><svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg></button><button type="button" data-go="1" aria-label="Next screen"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button></div>
+  </div>
+  <div class="cf-claim" data-cf-claim role="dialog" aria-modal="true" aria-labelledby="cf-claim-h" hidden>
+    <div class="cf-claim-card">
+      <button type="button" class="cf-x" data-cf-close aria-label="Close">×</button>
+      <span class="nf-tag">Done</span>
+      <p class="nf-big" id="cf-claim-h">I'll message you <b>the fridge list</b> within 24 hours, usually much sooner.</p>
+      <p>Check your texts, including your <b>“Unknown Senders” folder</b>, so you don't miss it.</p>
+      <p data-cf-sms><b>Want to make sure it gets to you?</b> Text <b>“LIST”</b> to <a class="cf-num" data-cf-num data-word="LIST" href="sms:{{custom_values.mlm_rep_sms}}?&amp;body=LIST">{{custom_values.mlm_rep_sms}}</a> so it doesn't land in “Unknown Senders”.</p>
+      <button type="button" class="rl-btn cf-ok" data-cf-close>Got it</button>
+    </div>
+  </div>
+</div>
+<script src="/_p/_shared/reel/v1/reel.js?v=6" defer></script>
+<script>(function(){var f=document.querySelector(".rl img[fetchpriority]"),d;function go(){if(d)return;d=1;document.querySelectorAll(".rl [data-hold]").forEach(function(e){if(e.classList.contains("f2")&&getComputedStyle(e).display==="none")return;e.hasAttribute("data-srcset")?e.srcset=e.dataset.srcset:e.src=e.dataset.src;e.removeAttribute("data-hold")})}
+if(!f||f.complete&&f.naturalWidth)go();else{f.addEventListener("load",go);f.addEventListener("error",go)}addEventListener("load",go);["touchstart","wheel","keydown","pointerdown"].forEach(function(e){addEventListener(e,go,{passive:true,once:true})});setTimeout(go,6000)})();</script>
