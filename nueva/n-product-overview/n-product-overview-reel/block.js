@@ -34,6 +34,7 @@ const SW=[
  ['alive','Greens powders','Nueva Alive','Daily greens with spirulina and prebiotics. Raspberry pineapple.'],
  ['p-beyond-daily','Diet pills','Beyond Daily','A daily weight management formula to support cravings, mood, fat metabolism and energy.',1],
  ['p-beyond-adv','Fat burners','Beyond Advanced','An advanced thermogenic formula to support metabolism, energy and focus.',1],
+ ['p-body','Body composition supplements','Nueva Body','A stimulant-free daily tablet to support healthy metabolism, muscle tone and endurance as part of an active lifestyle.',1],
  ['p-bears','Kids\' gummy vitamins','Nueva Bears','Wellness immunity gummies with a friendly polar bear on every jar.',1],
  ['boost','Focus supplements','Nueva Boost','Functional mushroom gummies with Lion\'s Mane, Cordyceps and Ashwagandha.'],
  ['p-biotic','Vitamins / probiotics','Nueva Biotic','Pre-, pro- and post-biotics to support gut balance and digestive comfort.',1],
@@ -43,7 +44,7 @@ const SW=[
  ['p-elevate','Focus pills','Nueva Elevate','Supports smoother mental flow and steady energy for busy minds and full schedules.',1],
  ['p-bodyplus','Recovery supplements','Nueva Body+','A stimulant-free formula for body composition, performance and post-workout recovery.',1],
  ['p-travel','Booking sites','Nueva Travel','Five-star travel at up to 70% off with a global travel membership.',1]];
-const BG=['THE COFFEE SWAP','BEST SELLER','THE HYDRATION SWAP','1 SPOONFUL A DAY!','TASTES GOOD. FEEL GREAT.','DAILY METABOLISM SUPPORT','ADVANCED INTENSITY','KIDS LOVE THEM!','FOCUS IN A GUMMY','TASTES GREAT TOO','FAN FAVORITE','NEW RELEASE','BEAUTY FROM WITHIN','FOR BUSY MINDS','STIMULANT-FREE','UP TO 70% OFF TRAVEL'];
+const BG=['THE COFFEE SWAP','BEST SELLER','THE HYDRATION SWAP','1 SPOONFUL A DAY!','TASTES GOOD. FEEL GREAT.','DAILY METABOLISM SUPPORT','ADVANCED INTENSITY','DEFINE YOUR BODY','KIDS LOVE THEM!','FOCUS IN A GUMMY','TASTES GREAT TOO','FAN FAVORITE','NEW RELEASE','BEAUTY FROM WITHIN','FOR BUSY MINDS','STIMULANT-FREE','UP TO 70% OFF TRAVEL'];
 document.getElementById('swTrack').innerHTML=SW.map((s,n)=>`<div class="card sw"><div class="pimg${s[4]?' pw':''}" style="position:relative"><img src="/_p/nueva/n-product-overview/n-product-overview-reel/assets/${s[0]}.webp" alt="${s[2]}" loading="lazy">${BG[n]?`<span class="pbadge">${BG[n]}</span>`:''}</div><span class="was"><s>${s[1]}</s>${ar}</span><h3>${s[2]}</h3><p>${s[3]}</p><div class="sbtns"><a class="btn gbtn" href="/n-product-overview-shop" target="_blank" rel="noopener">Shop now →</a></div></div>`).join('');
 
 // Shop by goal
@@ -55,9 +56,9 @@ const IC={bolt:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok
  kid:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="4"/><circle cx="7" cy="5.5" r="1.8"/><circle cx="17" cy="5.5" r="1.8"/><path d="M6 21c1-3.5 3.3-5 6-5s5 1.5 6 5"/></svg>'};
 const GL=[
  ['bolt','Energy & focus','For steady energy without the jitters.',[['nitro','Nueva Nitro','Clean energy and focus in a stick pack.'],['morning','Nueva Morning','Nootropic coffee for clarity and calm.'],['boost','Nueva Boost','Functional mushroom gummies for focus.'],['p-elevate','Nueva Elevate','Supports smoother mental flow.']]],
- ['drop','Hydration & recovery','For workouts, busy days and hot afternoons.',[['revive','Nueva Revive','Electrolytes and trace minerals.'],['p-bodyplus','Nueva Body+','Stimulant-free performance and recovery.']]],
+ ['drop','Hydration & recovery','For workouts, busy days and hot afternoons.',[['revive','Nueva Revive','Electrolytes and trace minerals.']]],
  ['leaf','Gut health & nutrition','For the days your meals fall short.',[['p-biotic','Nueva Biotic','Pre-, pro- and post-biotics for gut balance.'],['alive','Nueva Alive','Daily greens with spirulina and prebiotics.']]],
- ['scale','Weight management','Support for a healthy routine.',[['slim','Nueva Snow Slim','A shake to support weight management.'],['p-beyond-daily','Beyond Daily','Everyday support for cravings and energy.'],['p-beyond-adv','Beyond Advanced','A higher-intensity thermogenic formula.']]],
+ ['scale','Weight management','Support for a healthy routine.',[['slim','Nueva Snow Slim','A shake to support weight management.'],['p-beyond-daily','Beyond Daily','Everyday support for cravings and energy.'],['p-beyond-adv','Beyond Advanced','A higher-intensity thermogenic formula.'],['p-body','Nueva Body','Supports healthy metabolism and muscle tone.'],['p-bodyplus','Nueva Body+','Stimulant-free performance and recovery.']]],
  ['spark','Skin & healthy aging','Support that starts from within.',[['p-collagen','Nueva Snow Collagen','Daily collagen for skin hydration.'],['p-youthagen','Nueva Youthagen','A peach-flavored collagen drink.'],['p-beauty','Nueva Beauty','Supports skin renewal and elasticity.']]],
  ['kid','For the kids','A gummy they actually want.',[['p-bears','Nueva Bears','Wellness immunity gummies for kids.']]]];
 document.getElementById('glTrack').innerHTML=GL.map(g=>`<div class="card goal"><span class="gi">${IC[g[0]]}</span><h3>${g[1]}</h3><p>${g[2]}</p><div class="gp">${g[3].map(p=>`<span><img src="/_p/nueva/n-product-overview/n-product-overview-reel/assets/${p[0]}.webp" alt="" loading="lazy"><span><b>${p[1]}</b><small>${p[2]}</small></span></span>`).join('')}</div><a class="btn gbtn" href="/n-product-overview-shop" target="_blank" rel="noopener">Shop now →</a></div>`).join('');
