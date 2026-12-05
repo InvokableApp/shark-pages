@@ -222,3 +222,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-vid]');if(
 vb.addEventListener('click',e=>{if(e.target===vb||e.target.closest('.vx'))vClose()});
 document.addEventListener('keydown',e=>{if(!vOpen)return;e.stopImmediatePropagation();if(e.key==='Escape')vClose()},true);
 }
+
+// The rep's own name in "Hi, I'm ...!": the headline was sized for a 14-letter name, so a longer one is shrunk to fit its line.
+(()=>{const e=document.querySelector('#hi h1.hix [data-fit]');if(!e)return;
+ const fit=()=>{e.style.removeProperty('font-size');const w=e.parentElement.clientWidth,n=e.scrollWidth;if(w&&n>w)e.style.setProperty('font-size',Math.floor(parseFloat(getComputedStyle(e).fontSize)*w/n*100)/100+'px','important')};
+ fit();addEventListener('resize',fit);document.fonts?.ready?.then(fit)})();
