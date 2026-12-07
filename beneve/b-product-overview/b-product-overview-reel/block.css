@@ -731,3 +731,8 @@ h2.cr .c1{display:block}h2.cr .c2{display:block;margin-top:clamp(8px,1.4svh,14px
 .vstill{position:absolute;inset:0;z-index:3;pointer-events:none;transition:opacity .25s;background:#000;border-radius:inherit;overflow:hidden}
 .vstill>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .vid.on .vstill{opacity:0;visibility:hidden}
+
+/* IN A FRAME (the app's See funnel and Preview page; Joe 2026-12-07: "the preview screen the scroll effect is broken"): an iPhone
+   won't touch-scroll a position:fixed scroller inside a frame, so there the same scroller sits absolute. Opened in a browser: unchanged. */
+html.in-frame,html.in-frame body{height:100%;overflow:hidden}
+html.in-frame main{position:absolute!important;inset:0}

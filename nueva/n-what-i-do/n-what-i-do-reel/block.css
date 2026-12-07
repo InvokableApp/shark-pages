@@ -752,3 +752,8 @@ main section:not(#hi){justify-content:flex-start!important;padding-top:clamp(66p
    at bottom"). It was printed into the picture at the bottom left; the still is now a copy with the bottom faded to the top's dark. */
 .nvp .vid.vthumb .vcap{position:absolute;left:6%;right:6%;bottom:6.5%;z-index:1;text-align:center;color:#fff;font:800 clamp(12px,4.7cqi,17px)/1.25 Archivo,sans-serif;letter-spacing:.04em;text-transform:uppercase;text-wrap:balance}
 .nvp .vid.vthumb .vcap small{display:block;margin-top:.5em;font:500 clamp(12px,4.4cqi,16px)/1.2 Inter,sans-serif;letter-spacing:0;text-transform:none;opacity:.85}
+
+/* IN A FRAME (the app's See funnel and Preview page; Joe 2026-12-07: "the preview screen the scroll effect is broken"): an iPhone
+   won't touch-scroll a position:fixed scroller inside a frame, so there the same scroller sits absolute. Opened in a browser: unchanged. */
+html.in-frame,html.in-frame body{height:100%;overflow:hidden}
+html.in-frame main{position:absolute!important;inset:0}

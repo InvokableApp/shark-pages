@@ -1,3 +1,5 @@
+/* In a frame (the app's preview): block.css lets the screens scroll on an iPhone there. */
+try{if(window.top!==window.self)document.documentElement.classList.add('in-frame')}catch(e){document.documentElement.classList.add('in-frame')}
 {
 /* A button whose value didn't come through leaves the page, or takes its data-alt-href when that one's value did.
    On a computer, where a text link may open nothing, Messenger comes first when the rep has it. */

@@ -259,3 +259,8 @@ section.act .rv>*:nth-child(2){transition-delay:.08s}section.act .rv>*:nth-child
 .sw main>section{height:100%;min-height:0}
 @media (prefers-reduced-motion:reduce){.sw main{scroll-behavior:auto}}
 #cmodal .av>svg{width:26px;height:26px;transform:translateX(-1px)}   /* the bubble's round part sits in the middle of the orange circle (Joe 2026-12-02: "Just center messsge icon here in orange circle"); it stretched to fill the circle, which pushed it up and right */
+
+/* IN A FRAME (the app's See funnel and Preview page; Joe 2026-12-07: "the preview screen the scroll effect is broken"): an iPhone
+   won't touch-scroll a position:fixed scroller inside a frame, so there the same scroller sits absolute. Opened in a browser: unchanged. */
+html.in-frame,html.in-frame body{height:100%;overflow:hidden}
+html.in-frame main{position:absolute!important;inset:0}

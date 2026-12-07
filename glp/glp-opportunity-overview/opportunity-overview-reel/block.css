@@ -477,3 +477,8 @@ section.act .feats li{animation:fdrop .5s cubic-bezier(.2,.8,.2,1) var(--d) forw
   body main #product .car .card{padding:14px 16px!important}body main #product .stats{margin-bottom:0!important}body main #product .ctl{margin-bottom:0!important}body main #product .car .track{padding-bottom:6px!important}body main #product .car .card p{font-size:clamp(12.5px,1.9svh,15px)!important}body main #product .pgrid{margin-bottom:6px!important}body main #product .car .card h3{margin:4px 0 6px!important}
   body main #product .st small{font-size:clamp(9.5px,1.4svh,11.5px)!important;line-height:1.2!important;display:block}
 }
+
+/* IN A FRAME (the app's See funnel and Preview page; Joe 2026-12-07: "the preview screen the scroll effect is broken"): an iPhone
+   won't touch-scroll a position:fixed scroller inside a frame, so there the same scroller sits absolute. Opened in a browser: unchanged. */
+html.in-frame,html.in-frame body{height:100%;overflow:hidden}
+html.in-frame main{position:absolute!important;inset:0}
