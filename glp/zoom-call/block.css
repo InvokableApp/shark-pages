@@ -33,6 +33,8 @@
    words on a line of their own (page.say["title-line"] = "em": "Team Update with Featured Guests" / "Dr. Mike + Joe"). */
 .sk-wb .tt-title[data-line="em"]{max-width:none}
 .sk-wb .tt-title[data-line="em"] em{display:block}
+/* fit-title.js sizes both lines to one width (Jeff 2026-12-10, the Power Hour: "a"); each stays on one line. */
+.sk-wb .tt-title.tt-fit .tt-lead,.sk-wb .tt-title.tt-fit em{display:block;width:max-content;max-width:none;white-space:nowrap}
 .sk-wb .tt-blurb{font-size:18.5px;color:var(--text2);max-width:560px}
 .sk-wb .tt-blurb b{color:var(--text);font-weight:600}
 .sk-wb .tt-when{display:flex;align-items:center;gap:18px;margin:32px 0 26px}
