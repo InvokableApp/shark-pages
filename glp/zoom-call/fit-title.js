@@ -28,4 +28,15 @@
   // Only a change of width refits (a phone's bar sliding away changes the height alone).
   var t0, w0 = window.innerWidth;
   window.addEventListener("resize", function () { if (window.innerWidth === w0) return; w0 = window.innerWidth; clearTimeout(t0); t0 = setTimeout(fit, 100); });
+  // **words** in the points heading light up, and a point whose title starts with "+" is an unnumbered extra (Joe's
+  // Power Hour page, 2026-12-11). Text nodes only: the words come from the call's settings.
+  var mt = 0;
+  (function marks() {
+    if (!document.querySelector(".sk-wb .tt-list li")) { if (mt++ < 40) setTimeout(marks, 100); return; }
+    var h = document.querySelector('.sk-wb [data-wb="points-title"]');
+    if (h && /\*\*/.test(h.textContent)) { var parts = h.textContent.split("**"); h.textContent = "";
+      parts.forEach(function (b, i) { if (!b) return; if (i % 2) { var e = document.createElement("em"); e.className = "tt-lit"; e.textContent = b; h.appendChild(e); } else h.appendChild(document.createTextNode(b)); }); }
+    [].slice.call(document.querySelectorAll(".sk-wb .tt-list li")).forEach(function (li) {
+      var b = li.querySelector("b"); if (b && /^\+\s*/.test(b.textContent)) { li.classList.add("tt-plus"); b.textContent = b.textContent.replace(/^\+\s*/, ""); } });
+  })();
 })();

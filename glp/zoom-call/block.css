@@ -58,6 +58,9 @@
 .sk-wb .tt-stage::before{content:"";position:absolute;inset:8% 4%;background:radial-gradient(closest-side,rgba(236,94,42,.45),transparent);filter:blur(30px);z-index:0}
 .sk-wb .wb-face{position:relative;z-index:1;margin:0;border-radius:22px;overflow:hidden;aspect-ratio:4/5;background:var(--card);border:1px solid var(--line2);box-shadow:0 24px 60px rgba(0,0,0,.55)}
 .sk-wb .wb-face:nth-child(even){transform:translateY(34px)}
+/* One host (Joe's Power Hour, 2026-12-11): one big face, not half a row. */
+.sk-wb .tt-stage:has(> .wb-face:only-child){grid-template-columns:1fr;max-width:440px;margin:0 auto}
+.sk-wb .tt-stage > .wb-face:only-child{transform:none}
 .sk-wb .wb-face img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
 .sk-wb .wb-face figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 14px 12px;background:linear-gradient(180deg,transparent,rgba(18,10,7,.92));font-family:var(--head);font-weight:700;font-size:15px;line-height:1.2}
 .sk-wb .wb-face figcaption span{display:block;font-family:var(--mono);font-weight:500;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-top:4px}
@@ -160,3 +163,9 @@
 .sk-wb.tt em{font-style:normal}
 .sk-wb .tt-pill{white-space:nowrap}
 @media (max-width:420px){.sk-wb .tt-pill{font-size:9px;letter-spacing:.06em;padding:6px 10px}.sk-wb .tt-top img{height:24px}}
+
+/* fit-title.js: **words** in the points heading light up; a point starting "+" is a closing extra, not numbered (Joe, 2026-12-11). */
+.sk-wb .tt-h2 .tt-lit{color:var(--accent);font-style:normal}
+.sk-wb .tt-list li.tt-plus{counter-increment:none;padding-top:18px;padding-bottom:18px}
+.sk-wb .tt-list li.tt-plus::before{content:"+";font-size:18px;top:16px}
+.sk-wb .tt-list li.tt-plus b{margin-bottom:0;font-size:17px}
