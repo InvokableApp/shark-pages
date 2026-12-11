@@ -4,6 +4,131 @@
      way weve done the last glp webinars". Nueva's sales-page palette (block.css). The words, date and hosts come from the
      call (Admin > Zoom calls) through the socket's data-wb-* attributes (_shared/webinar/v1/webinar.js). The Spanish twin
      (block.es.html) keeps the earlier look until it is translated. -->
+<!-- Joe's Power Hour design for Nueva (Joe's own page, 2026-12-11; Jeff: "have employee 2 do the nueva call", "yes to all
+     above"), his markup and pictures as he made them, shown only on a call whose page.say.look is "power"
+     (data-wb-say-look); every other Nueva call keeps the design below. Its words and date are his and are written here,
+     not filled from the call: change the call, change these. Register opens the platform's sign-up form, Copy copies the
+     call's link, the countdown runs from the call's start (power.js). -->
+<div class="pw">
+<div style="position: relative; min-height: 100vh; background: #061113; color: #F1FAF9; font-family: 'Instrument Sans', 'Helvetica Neue', Arial, sans-serif; font-size: 17px; line-height: 1.55; overflow: clip">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: radial-gradient(50% 55% at 70% 30%, rgba(10,186,181,.28), rgba(0,0,0,0) 70%), radial-gradient(40% 40% at 15% 20%, rgba(10,186,181,.12), rgba(0,0,0,0) 70%); pointer-events: none"></div>
+<div aria-hidden="true" style="position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px); background-size: 64px 64px; pointer-events: none"></div>
+
+<div style="position: relative; max-width: 1010px; margin: 0 auto; padding: 24px 24px 120px">
+
+<header style="display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap">
+<img src="/_p/nueva/zoom-call/power/logo.svg" alt="Marketing Shark AI Marketing System" style="display: block; height: 34px; width: auto">
+<span style="display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: rgba(14,38,40,.6); border: 1px solid rgba(10,186,181,.35); font-family: 'JetBrains Mono', monospace; font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; color: #C9F5F2"><i style="width: 6px; height: 6px; border-radius: 50%; background: #0ABAB5; box-shadow: 0 0 8px #0ABAB5"></i>Free live call on Zoom</span>
+</header>
+
+<section style="display: flex; flex-wrap: wrap; gap: 48px; align-items: center; padding: 48px 0 80px">
+<div style="flex: 1 1 560px; min-width: 0">
+<p style="display: inline-flex; align-items: center; gap: 8px; margin: 0 0 22px; padding: 7px 14px; border-radius: 999px; background: rgba(10,186,181,.16); border: 1px solid rgba(10,186,181,.35); font-family: 'JetBrains Mono', monospace; font-size: 12.5px; letter-spacing: .12em; text-transform: uppercase; color: #C9F5F2"><i style="width: 6px; height: 6px; border-radius: 50%; background: #0ABAB5"></i>Live training</p>
+<h1 style="margin: 0; font-family: Archivo, sans-serif; font-weight: 800; line-height: .95; letter-spacing: -0.03em"><span class="pw-t-ms" style="display: block; font-size: 32px; font-weight: 700; letter-spacing: .4em; line-height: 1.1; color: #C9F5F2">MARKETING SHARK</span><span class="pw-t-fn pw-em" style="display: block; font-size: 89px; padding-top: 6px">FOR NUEVA</span><span class="pw-t-ph" style="display: block; font-size: 75px; padding-top: 2px">POWER HOUR</span></h1>
+<p style="margin: 22px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: rgba(241,250,249,.6)">Live training with Joe Dickinson</p>
+<p style="margin: 20px 0 0; max-width: 500px; color: rgba(241,250,249,.86)">Come get trained on how to use the Shark marketing system for Nueva. <b style="font-weight: 700; color: #FFFFFF">This live training is good for both existing Shark users and folks who want to learn more about the system.</b></p>
+
+<div style="display: flex; align-items: center; gap: 16px; margin-top: 26px">
+<div aria-hidden="true" style="width: 64px; border-radius: 10px; overflow: hidden; background: #0F2324; border: 1px solid rgba(255,255,255,.14); text-align: center; flex: none">
+<div style="background: linear-gradient(135deg,#3FD9D3,#0ABAB5 55%,#087F7B); font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: .12em; padding: 3px 0">DEC</div>
+<div style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 26px; line-height: 1.1; padding-top: 4px">15</div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 8px; letter-spacing: .12em; text-transform: uppercase; color: rgba(241,250,249,.55); padding-bottom: 6px">Tuesday</div>
+</div>
+<p style="margin: 0; font-size: 17px"><b style="font-weight: 600">1pm EST</b> <span style="color: rgba(241,250,249,.6)">/ 12pm CST / 11am MST / 10am PST</span></p>
+</div>
+
+<div style="display: flex; gap: 10px; margin-top: 24px" class="wb-count" aria-label="Time until the call" data-pw-count>
+
+<div style="width: 60px; padding: 10px 0 8px; text-align: center; border-radius: 10px; background: rgba(39,23,17,.8); border: 1px solid rgba(255,255,255,.14)">
+<b data-u="d" style="display: block; font-family: Archivo, sans-serif; font-size: 22px; font-weight: 700; line-height: 1.1">00</b>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 8.5px; letter-spacing: .14em; text-transform: uppercase; color: rgba(241,250,249,.55)">days</span>
+</div>
+
+<div style="width: 60px; padding: 10px 0 8px; text-align: center; border-radius: 10px; background: rgba(39,23,17,.8); border: 1px solid rgba(255,255,255,.14)">
+<b data-u="h" style="display: block; font-family: Archivo, sans-serif; font-size: 22px; font-weight: 700; line-height: 1.1">00</b>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 8.5px; letter-spacing: .14em; text-transform: uppercase; color: rgba(241,250,249,.55)">hours</span>
+</div>
+
+<div style="width: 60px; padding: 10px 0 8px; text-align: center; border-radius: 10px; background: rgba(39,23,17,.8); border: 1px solid rgba(255,255,255,.14)">
+<b data-u="m" style="display: block; font-family: Archivo, sans-serif; font-size: 22px; font-weight: 700; line-height: 1.1">00</b>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 8.5px; letter-spacing: .14em; text-transform: uppercase; color: rgba(241,250,249,.55)">min</span>
+</div>
+
+<div style="width: 60px; padding: 10px 0 8px; text-align: center; border-radius: 10px; background: rgba(39,23,17,.8); border: 1px solid rgba(255,255,255,.14)">
+<b data-u="s" style="display: block; font-family: Archivo, sans-serif; font-size: 22px; font-weight: 700; line-height: 1.1">00</b>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 8.5px; letter-spacing: .14em; text-transform: uppercase; color: rgba(241,250,249,.55)">sec</span>
+</div>
+
+</div>
+
+<button type="button" class="pw-cta" data-pw-register style="margin-top: 30px; width: 100%; max-width: 380px; height: 60px; border: 0; border-radius: 999px; background: linear-gradient(135deg,#3FD9D3,#0ABAB5 55%,#087F7B); color: #03201F; font-family: 'Instrument Sans', sans-serif; font-weight: 600; font-size: 16px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer; box-shadow: 0 14px 40px rgba(10,186,181,.4)">Save my seat<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+</div>
+
+<div aria-label="Your host" style="flex: 0 1 320px; min-width: 0; display: flex; justify-content: center; align-items: flex-start">
+<figure style="position: relative; margin: 0; width: 300px; height: 374px; border-radius: 24px; overflow: hidden; background: #0F2324; border: 1px solid rgba(255,255,255,.14); box-shadow: 0 24px 60px rgba(0,0,0,.5)">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: radial-gradient(70% 60% at 50% 35%, rgba(10,186,181,.55), rgba(14,38,40,0) 75%), linear-gradient(#0F2C2E, #0A1A1C)"></div>
+<img src="/_p/nueva/zoom-call/power/joe.webp" alt="Joe Dickinson" style="position: absolute; left: 0; bottom: 0; width: 100%; height: 92%; object-fit: cover; object-position: top center">
+<figcaption style="position: absolute; left: 0; right: 0; bottom: 0; padding: 48px 18px 18px; background: linear-gradient(rgba(0,0,0,0), rgba(6,17,19,.92)); font-family: Archivo, sans-serif; font-weight: 700; font-size: 18px; line-height: 1.3">Joe Dickinson<span style="display: block; font-family: 'JetBrains Mono', monospace; font-weight: 400; font-size: 9px; letter-spacing: .14em; text-transform: uppercase; color: #6FE3DE">Creator of Marketing Shark</span></figcaption>
+</figure>
+</div>
+</section>
+
+<section style="padding: 40px 0 70px; text-align: center">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: #6FE3DE">On this call</p>
+<h2 class="pw-h2" style="margin: 10px 0 34px; font-family: Archivo, sans-serif; font-weight: 700; font-size: 46px; letter-spacing: -0.02em">YOUR HOST:</h2>
+<div style="max-width: 496px; margin: 0 auto; text-align: left">
+<div style="display: flex; gap: 20px; align-items: flex-start; padding: 22px; border-radius: 22px; background: linear-gradient(rgba(14,38,40,.85), rgba(10,26,28,.85)); border: 1px solid rgba(255,255,255,.14)">
+<img src="/_p/nueva/zoom-call/power/joe.webp" alt="Joe Dickinson" style="width: 100px; height: 100px; flex: none; border-radius: 14px; border: 1px solid rgba(10,186,181,.6); background: radial-gradient(80% 70% at 50% 35%, rgba(10,186,181,.5), #0C2123 80%); object-fit: cover; object-position: top center">
+<div><h3 style="margin: 4px 0 8px; font-family: Archivo, sans-serif; font-weight: 700; font-size: 18px">Joe Dickinson</h3><span style="display: inline-block; padding: 4px 10px; border-radius: 999px; background: rgba(10,186,181,.14); border: 1px solid rgba(10,186,181,.35); font-family: 'JetBrains Mono', monospace; font-size: 9.5px; letter-spacing: .12em; text-transform: uppercase; color: #C9F5F2">Creator of Marketing Shark</span></div>
+</div>
+</div>
+</section>
+
+<section style="padding: 20px 0 80px">
+<h2 class="pw-h2" style="margin: 0 auto; max-width: 760px; text-align: center; font-family: Archivo, sans-serif; font-weight: 700; font-size: 40px; line-height: 1.15; letter-spacing: -0.02em">Get trained live on the Shark system so you know exactly how to use it to grow your <span style="color: #6FE3DE">Nueva business</span>.</h2>
+
+<div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: center; margin-top: 56px">
+<div aria-hidden="true" style="position: relative; flex: 1 1 420px; min-width: 0; height: 600px">
+<div style="position: absolute; inset: 40px 60px; background: radial-gradient(closest-side, rgba(10,186,181,.25), rgba(0,0,0,0)); pointer-events: none"></div>
+<div style="position: absolute; left: 50%; top: 0; transform: translateX(-50%) rotate(-3deg); width: 270px; padding: 10px; box-sizing: border-box; border-radius: 44px; background: #030809; border: 1px solid rgba(255,255,255,.16); box-shadow: 0 40px 90px rgba(0,0,0,.6), 0 0 0 6px rgba(255,255,255,.04)"><video autoplay muted loop playsinline data-phone="1" src="https://pqvwaefppavydbrltdeo.supabase.co/storage/v1/object/public/social/zoom/nueva-power-hour-1215/phone.mp4" poster="/_p/nueva/zoom-call/power/poster.jpg" preload="auto" style="display: block; width: 100%; aspect-ratio: 884 / 1918; object-fit: cover; border-radius: 34px; background: #F1F6F6"></video></div>
+</div>
+
+<div style="flex: 1 1 420px; min-width: 0">
+<h3 class="pw-mob" style="margin: 0 auto 20px; max-width: 320px; text-align: center; font-family: Archivo, sans-serif; font-weight: 700; font-size: 32px; line-height: 1.15; letter-spacing: -0.02em; color: #F1FAF9">Things you'll learn on this training</h3>
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px">
+<li style="display: flex; gap: 18px; align-items: center; padding: 24px 22px; border-radius: 16px; background: linear-gradient(rgba(14,38,40,.85), rgba(10,26,28,.85)); border: 1px solid rgba(255,255,255,.1)"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #6FE3DE">01</span><b style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 18px; line-height: 1.35">Understand how to navigate the powerful Shark marketing platform</b></li>
+<li style="display: flex; gap: 18px; align-items: center; padding: 24px 22px; border-radius: 16px; background: linear-gradient(rgba(14,38,40,.85), rgba(10,26,28,.85)); border: 1px solid rgba(255,255,255,.1)"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #6FE3DE">02</span><b style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 18px; line-height: 1.35">Learn how to follow the daily action items</b></li>
+<li style="display: flex; gap: 18px; align-items: center; padding: 24px 22px; border-radius: 16px; background: linear-gradient(rgba(14,38,40,.85), rgba(10,26,28,.85)); border: 1px solid rgba(255,255,255,.1)"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #6FE3DE">03</span><b style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 18px; line-height: 1.35">Understand how to use the funnels</b></li>
+<li style="display: flex; gap: 18px; align-items: center; padding: 24px 22px; border-radius: 16px; background: linear-gradient(rgba(14,38,40,.85), rgba(10,26,28,.85)); border: 1px solid rgba(255,255,255,.1)"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #6FE3DE">04</span><div style="display: flex; flex-direction: column; gap: 12px"><b style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 18px; line-height: 1.35">Understand how to use your favorite AI to control your Shark account</b><div aria-label="Works with Claude, ChatGPT, Grok and Muse" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: #6FE3DE; flex-basis: 100%">Works with</span><span style="display: inline-flex; align-items: center; height: 30px; padding: 0 10px; border-radius: 999px; background: #FFFFFF"><img src="/_p/nueva/zoom-call/power/ai-claude.png" alt="Claude" style="display: block; height: 16px; width: auto"></span><span style="display: inline-flex; align-items: center; height: 30px; padding: 0 10px; border-radius: 999px; background: #FFFFFF"><img src="/_p/nueva/zoom-call/power/ai-chatgpt.png" alt="ChatGPT" style="display: block; height: 16px; width: auto"></span><span style="display: inline-flex; align-items: center; height: 30px; padding: 0 10px; border-radius: 999px; background: #FFFFFF"><img src="/_p/nueva/zoom-call/power/ai-grok.png" alt="Grok" style="display: block; height: 16px; width: auto"></span><span style="display: inline-flex; align-items: center; height: 30px; padding: 0 10px; border-radius: 999px; background: #FFFFFF"><img src="/_p/nueva/zoom-call/power/ai-muse.png" alt="Muse" style="display: block; height: 16px; width: auto"></span></div></div></li>
+<li style="display: flex; gap: 18px; align-items: center; padding: 24px 22px; border-radius: 16px; background: linear-gradient(rgba(14,38,40,.85), rgba(10,26,28,.85)); border: 1px solid rgba(255,255,255,.1)"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #6FE3DE">05</span><b style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 18px; line-height: 1.35">Learn how to use the Shark social engine</b></li>
+<li style="display: flex; gap: 18px; align-items: center; padding: 24px 22px; border-radius: 16px; background: linear-gradient(rgba(10,186,181,.22), rgba(14,38,40,.85)); border: 1px solid rgba(10,186,181,.55)"><span style="font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 500; color: #6FE3DE">+</span><b style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 18px; line-height: 1.35">Plus, get a live Q&amp;A with Joe</b></li>
+</ol>
+</div>
+</div>
+</section>
+
+<section style="position: relative; overflow: hidden; padding: 64px 24px 56px; border-radius: 28px; border: 1px solid rgba(255,255,255,.14); background: radial-gradient(60% 70% at 40% 0%, rgba(10,186,181,.35), rgba(0,0,0,0) 70%), linear-gradient(rgba(14,38,40,.7), rgba(8,20,22,.9)); text-align: center">
+<h2 style="margin: 0; font-family: Archivo, sans-serif; font-weight: 800; line-height: .95; letter-spacing: -0.03em"><span class="pw-t-ms" style="display: block; font-size: 44px; font-weight: 700; letter-spacing: .4em; line-height: 1.1; color: #C9F5F2">MARKETING SHARK</span><span class="pw-t-fn pw-em" style="display: block; font-size: 124px; padding-top: 6px">FOR NUEVA</span><span class="pw-t-ph" style="display: block; font-size: 104px; padding-top: 2px">POWER HOUR</span></h2>
+<p style="margin: 28px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: rgba(241,250,249,.6)">Live training with Joe Dickinson</p>
+<p style="margin: 10px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .14em; text-transform: uppercase">Tue, Dec 15, 1pm EST</p>
+<button type="button" class="pw-cta" data-pw-register style="margin-top: 26px; width: 100%; max-width: 380px; height: 60px; border: 0; border-radius: 999px; background: linear-gradient(135deg,#3FD9D3,#0ABAB5 55%,#087F7B); color: #03201F; font-family: 'Instrument Sans', sans-serif; font-weight: 600; font-size: 16px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer; box-shadow: 0 14px 40px rgba(10,186,181,.4)">Save my seat<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+<p style="margin: 26px 0 10px; font-size: 13px; color: rgba(241,250,249,.6)">Share it with your team</p>
+<button type="button" data-pw-copy style="display: inline-flex; align-items: center; gap: 10px; padding: 6px 6px 6px 16px; border-radius: 999px; background: rgba(6,17,19,.7); border: 1px solid rgba(255,255,255,.16); color: #F1FAF9; font-family: 'Instrument Sans', sans-serif; font-size: 14px; cursor: pointer"><span data-pw-share>Link to this page</span><em style="font-style: normal; font-weight: 600; font-size: 12px; padding: 6px 12px; border-radius: 999px; background: #0ABAB5; color: #03201F">Copy</em></button>
+</section>
+</div>
+
+<div class="pw-dockwrap" style="position: sticky; bottom: 18px; display: flex; justify-content: center; pointer-events: none; margin-top: -84px; padding-bottom: 18px">
+<div class="pw-dock-desk" style="pointer-events: auto; display: flex; align-items: center; gap: 14px; padding: 8px 8px 8px 18px; border-radius: 999px; background: rgba(8,22,24,.92); border: 1px solid rgba(255,255,255,.14); box-shadow: 0 16px 40px rgba(0,0,0,.5); backdrop-filter: blur(10px)">
+<span style="display: flex; flex-direction: column; line-height: 1.25"><b style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 14px">MARKETING SHARK <span style="color: #6FE3DE">POWER HOUR</span></b><small style="font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: .14em; text-transform: uppercase; color: rgba(241,250,249,.55)">Tue, Dec 15, 1pm EST</small></span>
+<button type="button" class="pw-cta" data-pw-register style="height: 44px; padding: 0 22px; border: 0; border-radius: 999px; background: linear-gradient(135deg,#3FD9D3,#0ABAB5 55%,#087F7B); color: #03201F; font-family: 'Instrument Sans', sans-serif; font-weight: 600; font-size: 14px; cursor: pointer">Register</button>
+</div>
+<div class="pw-dock-mob" style="pointer-events: auto; width: 100%; box-sizing: border-box; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(8,20,22,.96); border-top: 1px solid rgba(10,186,181,.45); box-shadow: 0 -12px 32px rgba(0,0,0,.5); backdrop-filter: blur(10px)">
+<span style="display: flex; flex-direction: column; line-height: 1.25; min-width: 0"><b style="font-family: Archivo, sans-serif; font-weight: 700; font-size: 14px">MARKETING SHARK <span style="color: #6FE3DE">POWER HOUR</span></b><small style="font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: .12em; text-transform: uppercase; color: rgba(241,250,249,.6)">Tue, Dec 15, 1pm EST</small></span>
+<button type="button" data-pw-register style="flex: none; height: 48px; padding: 0 20px; border: 0; border-radius: 999px; background: linear-gradient(135deg,#3FD9D3,#0ABAB5 55%,#087F7B); color: #03201F; font-family: 'Instrument Sans', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: .06em; cursor: pointer; box-shadow: 0 8px 24px rgba(10,186,181,.45)">REGISTER NOW</button>
+</div>
+</div>
+</div>
+</div>
 <div class="sk-wb tt">
   <div class="tt-spot" aria-hidden="true" data-wb-say="say-button" data-wb-say-attr="data-button"></div>
   <div class="tt-grid" aria-hidden="true"></div>
@@ -84,3 +209,4 @@
     <button type="button" data-wb-register>Register</button>
   </div>
 </div>
+<script src="/_p/nueva/zoom-call/power.js?v=1" defer></script>

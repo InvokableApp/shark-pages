@@ -203,3 +203,29 @@
 /* The sticky bar on a phone: a long title is cut short with "..." so Register always shows (2026-11-29). */
 .sk-wb .tt-dock>span{min-width:0}
 .sk-wb .tt-dock b{overflow:hidden;text-overflow:ellipsis}
+
+/* Joe's Power Hour design for Nueva (block.html .pw): his page's own rules, shown only on a call with page.say.look
+   "power". His boxes are sized as his browser sized them (content-box), not by the platform's border-box reset. */
+.pw{display:none}
+[data-wb-say-look="power"] .pw{display:block}
+[data-wb-say-look="power"] .sk-wb.tt{display:none}
+.pw *,.pw *::before,.pw *::after{box-sizing:content-box}
+.pw [hidden]{display:none!important}
+.pw a{color:#6FE3DE}.pw a:hover{color:#F1FAF9}
+.pw .pw-cta{transition:transform .15s,box-shadow .15s}
+.pw .pw-cta:hover{transform:translateY(-1px);box-shadow:0 18px 50px rgba(10,186,181,.55)}
+.pw .pw-em{background:linear-gradient(90deg,#9AF2EE,#0ABAB5);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pw .pw-dock-mob,.pw .pw-mob{display:none}
+@media (max-width:720px){
+  .pw .pw-t-ms{font-size:18px!important}.pw .pw-t-fn{font-size:49px!important}.pw .pw-t-ph{font-size:41px!important}.pw .pw-h2{font-size:32px!important}
+  .pw .pw-dock-desk{display:none!important}.pw .pw-dock-mob{display:flex!important}.pw .pw-mob{display:block!important}
+  .pw .pw-dockwrap{bottom:0!important;padding-bottom:0!important;margin-top:-80px!important}
+}
+/* The platform's sign-up popup, dressed as Joe's. */
+body:has([data-wb-say-look="power"]) dialog.wb-pop{width:min(400px,calc(100vw - 40px));padding:26px 22px 20px;border-radius:20px;background:#0A1A1C;border:1px solid rgba(255,255,255,.14);color:#F1FAF9}
+body:has([data-wb-say-look="power"]) .wb-pop-k{margin:0 52px 8px 0;font-size:10.5px;letter-spacing:.1em;line-height:1.5;color:#6FE3DE}
+body:has([data-wb-say-look="power"]) .wb-pop-h{font-family:Archivo,sans-serif;font-weight:700;font-size:26px;color:#F1FAF9}
+body:has([data-wb-say-look="power"]) .wb-pop-form label{font-size:13px;color:rgba(241,250,249,.8)}
+body:has([data-wb-say-look="power"]) .wb-pop-form input{height:44px;padding:0 12px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:#061113;color:#F1FAF9;font-size:15px}
+body:has([data-wb-say-look="power"]) .wb-pop-form input:focus{outline:none;border-color:#0ABAB5;box-shadow:0 0 0 3px rgba(10,186,181,.25)}
+body:has([data-wb-say-look="power"]) .wb-pop-go{height:50px;padding:0;background:linear-gradient(135deg,#3FD9D3,#0ABAB5 55%,#087F7B);color:#03201F;font-family:"Instrument Sans",sans-serif;font-weight:600;font-size:15px}
