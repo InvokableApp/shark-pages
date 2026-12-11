@@ -170,3 +170,29 @@
 .sk-wb .tt-list li.tt-plus{counter-increment:none;padding-top:18px;padding-bottom:18px}
 .sk-wb .tt-list li.tt-plus::before{content:"+";font-size:18px;top:16px}
 .sk-wb .tt-list li.tt-plus b{margin-bottom:0;font-size:17px}
+
+/* Joe's Power Hour design (block.html .pw): his page's own rules, shown only on a call with page.say.look "power". The
+   page's own boxes are sized as his browser sized them (content-box), not by the platform's border-box reset. */
+.pw{display:none}
+[data-wb-say-look="power"] .pw{display:block}
+[data-wb-say-look="power"] .sk-wb.tt{display:none}
+.pw *,.pw *::before,.pw *::after{box-sizing:content-box}
+.pw [hidden]{display:none!important}
+.pw a{color:#FFA47D}.pw a:hover{color:#FAF6F4}
+.pw .pw-cta{transition:transform .15s,box-shadow .15s}
+.pw .pw-cta:hover{transform:translateY(-1px);box-shadow:0 18px 50px rgba(236,94,42,.55)}
+.pw .pw-em{background:linear-gradient(90deg,#FFB48E,#EC5E2A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pw .pw-dock-mob,.pw .pw-mob{display:none}
+@media (max-width:720px){
+  .pw .pw-t1{font-size:56px!important}.pw .pw-t2{font-size:46px!important}.pw .pw-h2{font-size:32px!important}
+  .pw .pw-dock-desk{display:none!important}.pw .pw-dock-mob{display:flex!important}.pw .pw-mob{display:block!important}
+  .pw .pw-dockwrap{bottom:0!important;padding-bottom:0!important;margin-top:-80px!important}
+}
+/* The platform's sign-up popup, dressed as Joe's. */
+body:has([data-wb-say-look="power"]) dialog.wb-pop{width:min(400px,calc(100vw - 40px));padding:26px 22px 20px;border-radius:20px;background:#1E110C;border:1px solid rgba(255,255,255,.14)}
+body:has([data-wb-say-look="power"]) .wb-pop-k{margin:0 52px 8px 0;font-size:10.5px;letter-spacing:.1em;line-height:1.5;color:#FFA47D}
+body:has([data-wb-say-look="power"]) .wb-pop-h{font-family:Archivo,sans-serif;font-weight:700;font-size:26px}
+body:has([data-wb-say-look="power"]) .wb-pop-form label{font-size:13px;color:rgba(250,246,244,.8)}
+body:has([data-wb-say-look="power"]) .wb-pop-form input{height:44px;padding:0 12px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:#140A07;color:#FAF6F4;font-size:15px}
+body:has([data-wb-say-look="power"]) .wb-pop-form input:focus{outline:none;border-color:#EC5E2A;box-shadow:0 0 0 3px rgba(236,94,42,.25)}
+body:has([data-wb-say-look="power"]) .wb-pop-go{height:50px;padding:0;background:linear-gradient(180deg,#F47A45,#E2521F);color:#1A0D08;font-family:"Instrument Sans",sans-serif;font-weight:600;font-size:15px}

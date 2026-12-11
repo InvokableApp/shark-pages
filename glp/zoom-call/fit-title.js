@@ -7,6 +7,7 @@
     var ts = [].slice.call(document.querySelectorAll('.sk-wb .tt-title[data-line="em"]'));
     if (!ts.length || !ts[0].querySelector("em")) return false;
     var hero = ts[0].clientWidth;
+    if (!hero) return true;   // hidden (Joe's Power Hour design shows instead)
     ts.forEach(function (t) {
       var em = t.querySelector("em"), lead = t.querySelector(".tt-lead");
       if (!em) return;
@@ -39,4 +40,27 @@
     [].slice.call(document.querySelectorAll(".sk-wb .tt-list li")).forEach(function (li) {
       var b = li.querySelector("b"); if (b && /^\+\s*/.test(b.textContent)) { li.classList.add("tt-plus"); b.textContent = b.textContent.replace(/^\+\s*/, ""); } });
   })();
+  // Joe's Power Hour design (.pw): its countdown, from the call's start on the socket (data-wb-start).
+  (function pwCount() {
+    var box = document.querySelector("[data-pw-count]"), host = box && box.closest("[data-wb-start]");
+    var st = host && Date.parse(host.getAttribute("data-wb-start"));
+    if (!st) return;
+    var c = {}; [].forEach.call(box.querySelectorAll("[data-u]"), function (n) { c[n.getAttribute("data-u")] = n; });
+    function p(n) { return (n < 10 ? "0" : "") + n; }
+    function t() { var s = Math.max(0, Math.floor((st - Date.now()) / 1000));
+      c.d.textContent = p(Math.floor(s / 86400)); c.h.textContent = p(Math.floor(s % 86400 / 3600)); c.m.textContent = p(Math.floor(s % 3600 / 60)); c.s.textContent = p(s % 60); }
+    t(); setInterval(t, 1000);
+  })();
+  // Joe's Power Hour design (.pw) sits outside the shared script's root, so its Register and Copy are bound here: Register
+  // opens the platform's sign-up form (the same window event the shared script sends), Copy copies the call's link.
+  [].forEach.call(document.querySelectorAll(".pw [data-pw-register]"), function (btn) {
+    btn.addEventListener("click", function () { window.dispatchEvent(new Event("customWidgetOpenPopup")); });
+  });
+  [].forEach.call(document.querySelectorAll(".pw [data-pw-copy]"), function (btn) {
+    btn.addEventListener("click", function () {
+      var host = btn.closest("[data-wb-share]"), link = (host && host.getAttribute("data-wb-share")) || location.href, em = btn.querySelector("em");
+      var done = function () { if (em) { em.textContent = "Copied"; setTimeout(function () { em.textContent = "Copy"; }, 1600); } };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(link).then(done, done); else done();
+    });
+  });
 })();
