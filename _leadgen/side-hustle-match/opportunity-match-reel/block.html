@@ -33,6 +33,10 @@
   them as they are. The dock stays hidden until the last screen, so nobody skips the questions.
 -->
 <div class="rl rl-match rl-opp" data-pf-native>
+  <!-- THE SHARE PICTURE (Jeff 2026-12-14: "lets get share image on page"): the platform's link preview (og:image) is the
+       block's first picture (render.mjs deriveMeta), so this one is first and never shown. Made from the cover's own words
+       and colours, 1200x630, from _src/share-card.html (headless Chrome). A capture page's card sells the quiz, never a product. -->
+  <img src="share.jpg" alt="" width="1200" height="630" hidden loading="lazy">
   <div class="rl-frame">
     <div class="rl-track">
 
