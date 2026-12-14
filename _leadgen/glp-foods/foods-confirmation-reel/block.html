@@ -1,0 +1,60 @@
+<!--
+  _leadgen/glp-foods/foods-confirmation-reel
+  JOE'S GLP FOODS "YOU'RE IN" SWIPE (Joe's design "GLP foods confirmation swipe", 2026-12-14). ONLY on the lead router
+  page "Natural GLP Foods Guide (glp)" (Joe: "This will be only for the page I am running traffic to - do not change anything
+  for the user yet"; Jeff: "for the leadgen account, the admin page we sell leads through"). Every rep's own
+  /glp-food-guide-confirmation is untouched (glp-food-guide-bonus-reel).
+  HOW IT IS REACHED: the lead router campaign's route_by.stay sends the visitor here after the opt-in, on the same address
+  (platform migration 1556). The name is the one they just typed (pf_name). The button is the page the rep who got the lead
+  has at route_by.next (/real-results), signed for them ({{custom_values.next_url}}, server.mjs NEXT_COOKIE); nobody got
+  the lead: the page row's own saved next_url.
+  Two screens: 1. you are in (the rep confirmation's words, "in the next few minutes": Jeff 2026-12-14 "few minutes is
+  fine"); 2. the drops and the drink (Joe's words as he wrote them), his button, his small print.
+  The look is the opt-in reel's (glp-food-guide-reel) with Joe's colours on screen 2.
+-->
+<img src="share.jpg" alt="" width="1200" height="630" hidden loading="lazy">
+<div class="rl rl-nf rlc gfc" data-pf-native data-pf-arrive="#f6f3ec">
+  <div class="rl-frame">
+    <div class="rl-track">
+
+      <!-- 1. PAPER: you are in -->
+      <section class="rl-p rl-paper rlc-top">
+        <div class="rl-in">
+          <svg class="rlc-env" data-in viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="11" width="36" height="26" rx="4"/><path d="m8 14 16 12 16-12"/></svg>
+          <span class="rl-eyebrow" data-in style="--d:.05s">✅ You are in</span>
+          <h1 class="rl-type">Hey<span data-if-name> {{contact.first_name}}</span>! Your GLP foods guide is on its way to your inbox in the next few minutes.</h1>
+          <p data-in style="--d:.3s">Check your email inbox. If you do not see your guide there, check your SPAM folder.</p>
+          <div class="rl-hint rl-gift"><span class="rl-gift-word">Swipe up for one more thing</span><span class="rl-gift-ar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg><svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg></span></div>
+        </div>
+      </section>
+
+      <!-- 2. GREEN: the drops and the drink (Joe's card 2) -->
+      <section class="rl-p rl-night rl-plain gfc-two" aria-label="The drops and the drink">
+        <div class="rl-in">
+          <span class="gfc-badge" data-in>While your guide is on its way</span>
+          <h2 data-in style="--d:.1s">The foods are step 1. Did you know there's an all-natural drop and drink that supports your body's own GLP?</h2>
+          <p class="gfc-sub" data-in style="--d:.2s">Same goal as your guide: support your body's natural GLP hormones. Just easier.</p>
+          <div class="gfc-two-up" data-in style="--d:.3s">
+            <div class="gfc-box">
+              <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M13 4h6v5h-6z"/><path d="M12 9h8v4h-8z"/><path d="M14 13v8l2 3 2-3v-8"/><path d="M16 27.5v.5"/></svg>
+              <b>The drops</b>
+              <span>A few drops under your tongue</span>
+            </div>
+            <div class="gfc-box">
+              <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 6h16l-2 21H10z"/><path d="M9 13c3 1.5 5-1.5 7 0s4 1.5 7 0"/></svg>
+              <b>The drink</b>
+              <span>A powder you mix into water</span>
+            </div>
+          </div>
+          <a class="gfc-btn" data-in style="--d:.4s" href="{{custom_values.next_url}}">See the drops &amp; drink and how they work →</a>
+          <p class="gfc-fine">Dietary supplements, not medications. If you take a GLP-1 or any medication, talk to your doctor first. These statements have not been evaluated by the FDA. This product is not intended to diagnose, treat, cure, or prevent any disease.</p>
+        </div>
+      </section>
+
+    </div>
+
+    <nav class="rl-dots" aria-label="Screens"></nav>
+    <div class="rl-arrows"><button type="button" data-go="-1" aria-label="Previous screen"><svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg></button><button type="button" data-go="1" aria-label="Next screen"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button></div>
+  </div>
+</div>
+<script src="/_p/_shared/reel/v1/reel.js?v=4" defer></script>
