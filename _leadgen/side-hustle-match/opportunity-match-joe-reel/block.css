@@ -228,3 +228,10 @@ body:has(.rl-match) .pfn-dock{ transition:opacity .4s,transform .4s; }
 .rl-match .qz-f input{ background:#faf7f4; border:1.5px solid #ddd5ce; }
 .rl-match .qz-consent-t{ color:#5b6272; }
 .rl-match .qz-mail{ background:var(--tint); }
+
+/* A question taller than the phone (question 8 with its three paths) scrolls inside its own screen. The reel fixes every
+   screen at the phone's height and centres it with the overflow hidden, so the top ("Question 8 of 8", the bar) and the
+   bottom of the last card were cut off and could not be reached (live too, 2026-12-14). margin:auto still centres a
+   short question; a tall one starts at its top. */
+.rl-p[data-qz]{ overflow-y:auto; justify-content:flex-start; -webkit-overflow-scrolling:touch; }
+.rl-p[data-qz] > .rl-in{ margin-top:auto; margin-bottom:auto; flex-shrink:0; }
