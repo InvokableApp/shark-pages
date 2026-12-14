@@ -216,7 +216,7 @@ body:has(.rl-match) .pfn-dock{ transition:opacity .4s,transform .4s; }
   .rl-match .qz-opts:not(.qz-chips),.rl-match .qz-text,.rl-match .qz-note,.rl-match .qz-paths{ max-width:760px; }
   .rl-match .qz-opts button{ padding:20px 22px; gap:18px; }
   .rl-match .qz-ico{ width:44px; height:44px; padding:10px; border-radius:12px; }
-  .rl-match .rl-paper h2{ font-size:44px; } .rl-match .rl-paper h2.qz-h-sm{ font-size:40px; }
+  .rl-match .rl-paper h2{ font-size:40px; } .rl-match .rl-paper h2.qz-h-sm{ font-size:36px; }
 }
 @media (max-height:620px){ .rl-match .qz-ico{ width:34px; height:34px; padding:7px; } .qz-prog{ margin-bottom:16px; } }
 /* the match screen: his navy glow, no accent line */
@@ -235,3 +235,6 @@ body:has(.rl-match) .pfn-dock{ transition:opacity .4s,transform .4s; }
    short question; a tall one starts at its top. */
 .rl-p[data-qz]{ overflow-y:auto; justify-content:flex-start; -webkit-overflow-scrolling:touch; }
 .rl-p[data-qz] > .rl-in{ margin-top:auto; margin-bottom:auto; flex-shrink:0; }
+/* On a computer a question's heading runs the width of its cards, as in Joe's artifact (the reel balances headings,
+   which pulled question 8's to four short lines). */
+@media (min-width:900px){ .rl-p[data-qz] h2{ text-wrap:wrap; } }
