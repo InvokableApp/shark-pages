@@ -1,0 +1,236 @@
+<!--
+  _leadgen/side-hustle-match/opportunity-match-joe-reel
+  JOE'S LOOK (Jeff 2026-12-14: "joe said it doesnt look like his artifact, can we fix that? with the wording etc", then
+  "3 - yea" restyle questions 1 to 7 to match question 8, "4 no keep those" the swipe dots, SCROLL and arrows): the same
+  quiz, words and routing as opportunity-match-reel, in Joe's "Funnel question 8 redesign" look: every question light,
+  with his progress bar (n/N) and white answer cards with a tick circle; the match screen on his navy glow; his white form
+  card. The cover keeps the quiz's dark landing look (his design starts at question 8).
+  Copied from opportunity-match-reel:
+  JOE'S OPPORTUNITY MATCH (Joe and Jeff, 2026-12-14): the side hustle match quiz with Joe's new ending, from his design
+  "Funnel question 8 redesign" and his screen recording #485. Every question needs an answer before the next (recording
+  0:09: "we have to make these required"); the interests are replaced by "Which path interests you most?" (GLP-1 / Weight
+  Loss, Health & Wellness, Financial Services), whose answer decides the system (routing_campaigns.route_by "Opportunity
+  path", platform migration 1554); then his "Building your custom match", his form that shows one box at a time, and his
+  typed thank-you with the button to the opportunity page the platform answers with.
+  ⚠️ THE PATH TITLES ARE THE ROUTING: rename one here and in route_by together.
+  ⚠️ THE CONSENT LINE IS THE PAGE'S OWN (window.__PF__.consent: "Marketing Shark and the independent distributor it matches
+  me with"), never Joe's mock's "Joe Dickinson": the lead goes to whichever rep gets it.
+  Below: the side hustle match quiz this was copied from.
+
+  The lead-gen SIDE HUSTLE MATCH QUIZ as a reel (Jeff, 2026-10-14): one quiz for every system, on the lead-gen domain,
+  that asks what they're into and hands the lead to the rep owed one next on a system that fits ("it asks the users
+  interests and sorts leads into optimized accounts ... a glp user, a beneve user, a nueva user"; "make it a swipe
+  funnel ... yes, from the start").
+
+  ⚠️ JOE'S QUESTIONS ARE VERBATIM AND ALL OF THEM STAY (Jeff: "make sure all joes questions stay in dont cut his qs
+  theyre important data points"), in his order and with his branching, from the Side Hustle Quiz survey
+  (NUEVASHARK/_install/backups/side-hustle-quiz/survey-rewired.json): single skips the spouse answer, employed asks the
+  job, the hours question words itself by employment, over $100k skips "ready to invest". The one new question,
+  "What interests you personally?", comes after the household income (Jeff: first "lets move q2 to after q6", then
+  "lets move interests screen to after this question").
+  ⚠️ NO COMPANY OR PRODUCT NAMES: the lead is matched to a system after the form, so nothing here names one.
+  ⚠️ THE ANSWER WORDS ARE THE ROUTING. quiz.js sends the interests as picked; the platform's routing campaign maps each
+  interest to the systems that fit (routing_campaigns.route_by, platform migration 0266). Rename an interest there and
+  here together.
+  ⚠️ EACH ICON CARRIES ITS OWN SIZE AND STROKE (width, height, fill="none"): a browser can keep an older block.css for a
+  while after a change (max-age 300, stale-while-revalidate a day), and an icon left to the sheet drew page-wide and
+  black (Jeff, 2026-10-14: "uh oh lol"). The sheet only colours them.
+  The answers ride with the form (window.__pfExtra, platform form.js) under readable names, so a rep's lead page shows
+  them as they are. The dock stays hidden until the last screen, so nobody skips the questions.
+-->
+<div class="rl rl-match rl-opp" data-pf-native>
+  <!-- THE SHARE PICTURE (Jeff 2026-12-14: "lets get share image on page"): the platform's link preview (og:image) is the
+       block's first picture (render.mjs deriveMeta), so this one is first and never shown. Made from the cover's own words
+       and colours, 1200x630, from _src/share-card.html (headless Chrome). A capture page's card sells the quiz, never a product. -->
+  <img src="share.jpg" alt="" width="1200" height="630" hidden loading="lazy">
+  <div class="rl-frame">
+    <div class="rl-track">
+
+      <!-- 1. the cover: Joe's quiz landing page, verbatim (Jeff: "lets also keep joes copy. \"for folks already employed\" etc";
+           NUEVASHARK/_install/backups/side-hustle-quiz/page-src-n-match-quiz.json). The disclaimer is the value every
+           Nueva rep's nueva_income_disclaimer holds, written in: this page has no rep to fill it from. -->
+      <section class="rl-p rl-night rl-cover rl-wide" aria-label="Side hustle quiz">
+        <div class="rl-in">
+          <span class="rl-eyebrow" data-in>For folks already employed, but...</span>
+          <h1 data-in style="--d:.1s">Looking For A Side Hustle Opportunity?</h1>
+          <p data-in style="--d:.25s">Take this quick 60-second quiz and we'll match you with the opportunity that best fits your schedule and income goals. 💸</p>
+          <ul class="rl-pills" data-in style="--d:.4s"><li>60 seconds</li><li>no experience needed</li><li>free and no pressure</li></ul>
+          <div class="qz-go" data-in style="--d:.55s"><button type="button" class="rl-btn" data-qz-next>Start the quiz</button></div>
+          <p class="rl-fine" data-in style="--d:.65s">Helping you find the best way to earn from home. Results vary. The income and product results described are not typical and are not a guarantee of your results.</p>
+          <div class="rl-hint" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg><svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg></div>
+        </div>
+      </section>
+
+      <!-- 2. Joe: Parent Status -->
+      <section class="rl-p rl-paper rl-wide" data-qz="Which best describes you">
+        <div class="rl-in">
+          <span class="rl-eyebrow" data-in data-qz-count></span>
+          <h2 data-in style="--d:.1s">To start, which best describes you?</h2>
+          <div class="qz-opts" data-in style="--d:.25s">
+            <button type="button"><svg class="qz-ico" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>I'm a husband, looking for more time &amp; financial freedom.</span></button>
+            <button type="button"><svg class="qz-ico" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg><span>I'm a wife, looking for more time &amp; financial freedom.</span></button>
+            <button type="button" data-qz-single><svg class="qz-ico" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg><span>I'm single, looking for more time &amp; financial freedom.</span></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Joe: Employment (single: no spouse answer) -->
+      <section class="rl-p rl-paper rl-wide" data-qz="Currently employed">
+        <div class="rl-in">
+          <span class="rl-eyebrow" data-in data-qz-count></span>
+          <h2 data-in style="--d:.1s">Are you currently employed?</h2>
+          <div class="qz-opts" data-in style="--d:.25s">
+            <button type="button" data-qz-employed><svg class="qz-ico" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg><span>Yes, I am</span></button>
+            <button type="button"><svg class="qz-ico" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>No, I am not</span></button>
+            <button type="button" data-qz-spouse><svg class="qz-ico" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg><span>Not me, but my spouse is</span></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Joe: Occupation (employed only) -->
+      <section class="rl-p rl-paper rl-wide" data-qz="What they do for work" data-qz-if="employed">
+        <div class="rl-in">
+          <span class="rl-eyebrow" data-in data-qz-count></span>
+          <h2 data-in style="--d:.1s">What do you currently do for work?</h2>
+          <div class="qz-text" data-in style="--d:.25s">
+            <input type="text" placeholder="Your job or industry" autocomplete="organization-title" enterkeyhint="next">
+            <button type="button" class="rl-btn" data-qz-next disabled>Next</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Joe: Time Per Week (worded by employment) -->
+      <section class="rl-p rl-paper rl-wide" data-qz="Hours a week">
+        <div class="rl-in">
+          <span class="rl-eyebrow" data-in data-qz-count></span>
+          <h2 data-in style="--d:.1s" data-qz-hours-employed="With your current job, how much time could you put toward building a side hustle each week? (rough estimate)">How much time could you put toward building a business each week? (rough estimate)</h2>
+          <div class="qz-opts" data-in style="--d:.25s">
+            <button type="button"><svg class="qz-ico" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>1 to 5 hours</span></button>
+            <button type="button"><svg class="qz-ico" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>5 to 10 hours</span></button>
+            <button type="button"><svg class="qz-ico" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/></svg><span>10 to 15 hours</span></button>
+            <button type="button"><svg class="qz-ico" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg><span>15 to 20 hours</span></button>
+            <button type="button"><svg class="qz-ico" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span>20 or more hours</span></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Joe: Income Goal -->
+      <section class="rl-p rl-paper rl-wide" data-qz="Main goal">
+        <div class="rl-in">
+          <span class="rl-eyebrow" data-in data-qz-count></span>
+          <h2 data-in style="--d:.1s">What is your main goal right now?</h2>
+          <div class="qz-opts" data-in style="--d:.25s">
+            <button type="button"><svg class="qz-ico" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg><span>I'm mostly focused on making more money...</span></button>
+            <button type="button"><svg class="qz-ico" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>I'm mostly focused on creating more time freedom...</span></button>
+            <button type="button"><svg class="qz-ico" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg><span>I want both, more time &amp; financial freedom...</span></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Joe: Target Income -->
+      <section class="rl-p rl-paper rl-wide" data-qz="Target income in 90 days">
+        <div class="rl-in">
+          <span class="rl-eyebrow" data-in data-qz-count></span>
+          <h2 data-in style="--d:.1s">What is your target income in the next 90 days?</h2>
+          <div class="qz-opts" data-in style="--d:.25s">
+            <button type="button"><svg class="qz-ico" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2V5z"/><path d="M2 9v1c0 1.1.9 2 2 2h1"/><path d="M16 11h.01"/></svg><span>I'd be happy with an extra $500 - $1k/month</span></button>
+            <button type="button"><svg class="qz-ico" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></svg><span>I really need to be earning an extra $1k - $3k/month</span></button>
+            <button type="button"><svg class="qz-ico" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg><span>$3k - $5k per month would give me some real freedom</span></button>
+            <button type="button"><svg class="qz-ico" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg><span>I want this to become my full-time income, $5k/month+</span></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. Joe: Household Income -->
+      <section class="rl-p rl-paper rl-wide" data-qz="Current income">
+        <div class="rl-in">
+          <span class="rl-eyebrow" data-in data-qz-count></span>
+          <h2 data-in style="--d:.1s">Got your financial goal, but where are you at currently?</h2>
+          <div class="qz-opts" data-in style="--d:.25s">
+            <button type="button"><svg class="qz-ico" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></svg><span>I earn less than $30,000 / year</span></button>
+            <button type="button"><svg class="qz-ico" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg><span>I earn $30,000 - $50,000 / year</span></button>
+            <button type="button"><svg class="qz-ico" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2V6"/></svg><span>I earn $50,000 - $100,000 / year</span></button>
+            <button type="button" data-qz-high><svg class="qz-ico" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg><span>I earn more than $100,000 / year</span></button>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- 10. Joe: Investment Ready (skipped over $100k) -->
+      <section class="rl-p rl-paper rl-wide" data-qz="Ready to invest" data-qz-if="not-high">
+        <div class="rl-in">
+          <span class="rl-eyebrow" data-in data-qz-count></span>
+          <h2 class="qz-h-sm" data-in style="--d:.1s">Based on your answers, we have an opportunity that could be a strong fit.</h2>
+          <p data-in style="--d:.2s">This is a legitimate business with real income potential, and like any business, it requires an initial investment. Startup costs typically range from $99 to $599+.</p>
+          <p data-in style="--d:.28s"><strong>IF (and only IF) this opportunity felt right for you, is this something you’d be able to invest both the time and money needed to give it a real shot?</strong></p>
+          <div class="qz-opts" data-in style="--d:.36s">
+            <button type="button"><svg class="qz-ico" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg><span>Yes, absolutely I'd be willing to invest time &amp; money into something that makes sense for me.</span></button>
+            <button type="button"><svg class="qz-ico" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg><span>Not sure yet, but I still want to see the recommendation.</span></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 11. JOE'S PATH (his "Question 8" design): the last question, and the routing (route_by "Opportunity path", 1554).
+           A tap keeps it and goes straight to the match screen. -->
+      <section class="rl-p rl-paper rl-wide" data-qz="Opportunity path">
+        <div class="rl-in">
+          <span class="rl-eyebrow" data-in data-qz-count></span>
+          <h2 class="qz-h-sm" data-in style="--d:.1s">Based on your answers, we have a few strong brand opportunities that could be a fit for you.</h2>
+          <div class="qz-note" data-in style="--d:.18s"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg><p>These brands use a social marketing model: you get paid for the sales you make. Most include a complete marketing system, so you just follow the steps.</p></div>
+          <p class="qz-ask" data-in style="--d:.24s">Which path interests you most?</p>
+          <div class="qz-opts qz-paths" data-in style="--d:.3s">
+            <button type="button" class="qz-path"><svg class="qz-ico" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M7.5 9a6 6 0 0 1 9 0l-2.5 2.5a2.5 2.5 0 0 0-4 0z"/></svg><span class="qz-path-t"><span class="qz-path-h"><b>GLP-1 / Weight Loss</b><em><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16l5-5 4 3 7-7"/><path d="M15 7h5v5"/></svg>$60B+ industry</em></span><small>Get paid to help people reach their weight-loss goals with GLP-1 support and alternative products, a fast-growing space beyond big pharma.</small></span></button>
+            <button type="button" class="qz-path"><svg class="qz-ico" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 12.6 12 20l-7.5-7.4A4.8 4.8 0 0 1 12 6a4.8 4.8 0 0 1 7.5 6.6z"/><path d="M3 12h4l2-3 3 6 2-3h7"/></svg><span class="qz-path-t"><span class="qz-path-h"><b>Health &amp; Wellness</b><em><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16l5-5 4 3 7-7"/><path d="M15 7h5v5"/></svg>$7.5T industry</em></span><small>Get paid to help people get in shape and feel better with high-impact health products they likely already buy.</small></span></button>
+            <button type="button" class="qz-path"><svg class="qz-ico" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18"/><path d="M4 16l5-5 4 3 7-7"/><path d="M15 7h5v5"/></svg><span class="qz-path-t"><span class="qz-path-h"><b>Financial Services</b><em><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16l5-5 4 3 7-7"/><path d="M15 7h5v5"/></svg>$30T+ industry</em></span><small>Help people get smarter with money and put it to work through practical tools and training.</small></span></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 12. JOE'S MATCH SCREEN: the ring fills as three steps tick, then "See my match" opens his form. -->
+      <section class="rl-p rl-night rl-wide qz-proc qz-match" aria-label="Your match">
+        <div class="rl-in">
+          <div class="qz-ring" aria-hidden="true"><svg viewBox="0 0 112 112" width="112" height="112"><circle cx="56" cy="56" r="44"/><circle class="qz-ring-on" cx="56" cy="56" r="44"/></svg><i class="qz-ring-spin"></i><b class="qz-ring-done"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></b></div>
+          <h2 class="qz-proc-h">Building your custom match…</h2>
+          <ol class="qz-ticks">
+            <li>Analyzing your answers</li>
+            <li>Matching you with a reputable brand</li>
+            <li>Fetching brand opportunity info</li>
+          </ol>
+          <div class="qz-ready-box">
+            <p>Your match is ready. Click below to have it sent to you.</p>
+            <button type="button" class="rl-btn qz-see" data-qz-see>See my match <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <nav class="rl-dots" aria-label="Screens"></nav>
+    <!-- The arrows live in the frame on a computer. Joe's form is quiz.js's own (the platform form never opens here). -->
+    <div class="rl-arrows"><button type="button" data-go="-1" aria-label="Previous screen"><svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg></button><button type="button" data-go="1" aria-label="Next screen"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button></div>
+  </div>
+  <!-- JOE'S FORM: one box at a time (name, then email, then phone, then the consent and the button), a sheet on a phone
+       and a card on a computer. quiz.js fills the consent line from the page's own and sends it to /_submit. -->
+  <div class="qz-ov" hidden>
+    <div class="qz-card" role="dialog" aria-modal="true" aria-labelledby="qz-form-title">
+      <button type="button" class="qz-x" aria-label="Close" data-qz-close><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <form class="qz-form" novalidate>
+        <h2 id="qz-form-title">Where are we sending the information on this opportunity?</h2>
+        <label class="qz-f"><span>What's your first name?</span><input name="first_name" type="text" placeholder="First name" autocomplete="given-name" required></label>
+        <label class="qz-f" data-qz-step="email" hidden><span>Best email to send the information to?</span><input name="email" type="email" placeholder="you@email.com" autocomplete="email" inputmode="email" required></label>
+        <label class="qz-f" data-qz-step="phone" hidden><span>Best phone number to text over the information?</span><input name="phone" type="tel" placeholder="(555) 555-5555" autocomplete="tel" inputmode="tel" required></label>
+        <label class="qz-consent" data-qz-step="consent" hidden><input type="checkbox" name="consent_sms"><span class="qz-consent-t"></span></label>
+        <p class="qz-err" role="alert"></p>
+        <button type="submit" class="rl-btn qz-go-btn" data-qz-step="consent" hidden>Show me my opportunity</button>
+      </form>
+      <div class="qz-sent" hidden>
+        <span class="qz-mail" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+        <p class="qz-typed" aria-live="polite"></p>
+        <a class="rl-btn qz-view" href="#" hidden>View the opportunity page <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- The reel's moves, then the quiz's (both deferred, so in this order, before the platform builds the dock). -->
+<script src="/_p/_shared/reel/v1/reel.js?v=5" defer></script>
+<script src="/_p/_leadgen/side-hustle-match/opportunity-match-joe-reel/quiz.js?v=1" defer></script>
