@@ -1,0 +1,123 @@
+<!--
+  beneve/b-what-is-beneve-overview/what-is-beneve-reel: Joe's What Is Beneve page (Joe's "What Is Beneve One Pager", as served 2026-12-14 at
+  beneve-pages-production.up.railway.app/what-i-do/). It becomes the page of every Beneve rep's /b-what-is-beneve (same address).
+  PLATFORM ONLY. Words, pictures and layout are Joe's. Changed for the platform:
+  - Joe's name is the rep's: "Hi, I'm [beneve_rep_full_name]!" (no name: "Hi!"), "Let [beneve_rep_first_name] know what
+    interests you most!" (no name: "Let me know..."). data-needs / data-needs-not in block.js.
+  - Product buttons open the rep's /b-product-overview (Build my custom product stack: /b-product-overview#build); every
+    Shop now opens /b-product-overview-shop; opportunity buttons open /b-opportunity-overview; the early jumps stay jumps.
+  - Message me: /b-what-is-beneve-text (the rep's number), or /b-what-is-beneve-message (Messenger) when there is no number,
+    and first on a computer (as GLP's pages). No number and no Messenger: the card goes.
+  - The Vimeo players are the platform's (.qv[data-video], watching is reported to the rep), under Joe's still.
+  - Shop by goal's last card (Rest + recovery) had no icon on Joe's page (IC.moon was missing): the moon from the Product Overview Page.
+  - Share image: share.jpg, from _src/share-card.html.
+-->
+<img src="share.jpg" alt="" width="1200" height="630" hidden loading="lazy">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<div class="nvp" data-pf-native>
+<nav class="top" aria-label="Sections">
+  <a class="wm" href="#hi"><img src="assets/logo-white.png" alt="Beneve" width="98" height="28" style="height:24px;width:auto"></a>
+  <a class="l" href="#videos"><span class="dk">What is Beneve?</span><span class="mb">Video</span></a>
+  <a class="l" href="#start"><span class="dk">Product Suite</span><span class="mb">Products</span></a>
+  <a class="l" href="#opp"><span class="dk">Business Opportunity</span><span class="mb">Business</span></a>
+  <a class="l gms" href="#go"><span class="dk">Next steps</span><span class="mb">Next steps</span></a>
+</nav>
+<div class="rail" id="rail" aria-hidden="true"><span>SWIPE</span></div>
+<main>
+<section class="d hero wid" id="hi" data-c="#EEF2F8">
+  <div class="wrap rv">
+    <span class="oppill"><i></i>WHAT I DO</span>
+    <h1 class="h1x hix" data-label="What Is Beneve"><span class="ln">Hi<span class="rn" data-needs="{{custom_values.beneve_rep_full_name}}">, I&rsquo;m</span><span class="rn" data-needs-not="{{custom_values.beneve_rep_full_name}}">!</span></span><em class="ln" data-needs="{{custom_values.beneve_rep_full_name}}">{{custom_values.beneve_rep_full_name}}!</em></h1>
+    <p class="hsub hsm">I get paid to help people <b>discover premium wellness products for more energy, focus and healthy aging.</b></p>
+    <div class="pic"><div class="fan" aria-label="Beneve products as swaps for everyday purchases">
+      <figure class="f1"><img src="assets/coffee-original.webp" alt="Beneve Xcelerate Original Coffee"><figcaption><s>Regular coffee</s><b>Xcelerate</b></figcaption></figure>
+      <figure class="f2"><img src="assets/luxe.webp" alt="Beneve Luxe Liquid Collagen Peptides"><figcaption><s>Collagen powders</s><b>Luxe Collagen</b></figcaption></figure>
+      <figure class="f3"><img src="assets/electrolytes.webp" alt="Beneve Electrolytes"><figcaption><s>Sports drinks</s><b>Electrolytes</b></figcaption></figure>
+      <figure class="f4 dko"><img src="assets/gut-advantage.webp" alt="Beneve Gut Advantage"><figcaption><s>Probiotics</s><b>Gut Advantage</b></figcaption></figure>
+      <figure class="f5 dko"><img src="assets/creatine.webp" alt="Beneve Creatine + HMB"><figcaption><s>Creatine tubs</s><b>Creatine + HMB</b></figcaption></figure>
+    </div>
+    <div class="fb trav"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></i><div class="fbt"><b>The Trio</b><small>Most popular stack</small></div></div>
+    <div class="fb mny"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></i><div class="fbt"><b>Get paid</b><small>to share them</small></div></div>
+    <p class="more"><span class="av"><img src="assets/glutathione.webp" alt=""><img src="assets/watermelon.webp" alt=""><img src="assets/renew.webp" alt=""></span><span><b>+10 more</b> premium products<span class="lg"> to choose from</span></span></p></div>
+    <div class="hcta"><p class="hsub"><span class="hmain">I get paid to help people <b>discover premium wellness products for more energy, focus and healthy aging.</b></span><span class="hnext hnd">Scroll down to view the products, learn more about the business opportunity, or both. Let <span class="rn" data-needs="{{custom_values.beneve_rep_first_name}}">{{custom_values.beneve_rep_first_name}}</span><span class="rn" data-needs-not="{{custom_values.beneve_rep_first_name}}">me</span> know what interests you most!</span><span class="hnext hnm">Swipe up to view the products, learn more about the business opportunity, or both. Let <span class="rn" data-needs="{{custom_values.beneve_rep_first_name}}">{{custom_values.beneve_rep_first_name}}</span><span class="rn" data-needs-not="{{custom_values.beneve_rep_first_name}}">me</span> know what interests you most!</span></p></div>
+  </div>
+  <a class="up" href="#videos"><svg width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2 12l7-7 7 7M2 7l7-6 7 6"/></svg>SWIPE UP</a>
+</section>
+<section class="l" id="videos" data-c="#14213D">
+  <div class="wrap rv">
+    <h2 class="h2l"><span class="ln big">What is Beneve?</span><em class="ln">Explained in 60 seconds.</em></h2>
+    <div class="vid"><div class="qv" data-video="https://vimeo.com/1255207175" data-name="the What is Beneve video"></div><div class="vstill" aria-hidden="true"><img src="assets/what-is-thumb.jpg" alt=""><div class="play"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg><span>Watch this first</span><small>60 seconds</small></div></div></div>
+    <div class="duo"><a class="btn dk2" href="#start">Show me the products</a><a class="btn ol" href="#opp">Get opportunity info</a></div>
+  </div>
+  <a class="up" href="#start"><svg width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2 12l7-7 7 7M2 7l7-6 7 6"/></svg>SWIPE UP TO SEE THE PRODUCTS</a>
+</section>
+<section class="l" id="start" data-c="#14213D">
+  <div class="wrap rv">
+    <p class="eye oppill sp"><i></i>THE PRODUCTS</p>
+    <h2 class="st2"><span class="de"><span class="ln">The premium wellness</span><em class="ln">products Beneve offers.</em></span><span class="mo"><span class="ln">The premium</span><span class="ln">wellness products</span><em class="ln">Beneve offers.</em></span></h2>
+    <div class="car"><div class="track" id="swTrack"></div><div class="ctl"><button data-dir="-1" aria-label="Previous"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 3L5 8l5 5"/></svg></button><span class="count" style="letter-spacing:.6px;white-space:nowrap;font-size:min(11px,calc((100vw - 120px) / 26))" data-first="SWIPE TO SEE PRODUCT SWAPS · 1 OF 12">SWIPE TO SEE PRODUCT SWAPS · 1 OF 12</span><button data-dir="1" aria-label="Next"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 3l5 5-5 5"/></svg></button></div></div>
+    <a class="btn rbx" href="/b-product-overview#build"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Build my custom product stack</a>
+  </div>
+  <a class="up" href="#goals"><svg width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2 12l7-7 7 7M2 7l7-6 7 6"/></svg>SWIPE UP TO SHOP BY GOAL</a>
+</section>
+<section class="l" id="goals" data-c="#14213D">
+  <div class="wrap rv">
+    <p class="eye oppill sp"><i></i>SHOP BY GOAL</p>
+    <h2>Where are you <em>looking to level up?</em></h2>
+    <div class="car"><div class="track" id="glTrack"></div><div class="ctl"><button data-dir="-1" aria-label="Previous"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 3L5 8l5 5"/></svg></button><span class="count" style="letter-spacing:.6px;white-space:nowrap;font-size:min(11px,calc((100vw - 120px) / 26))" data-first="SWIPE TO FIND YOUR FIT · 1 OF 6">SWIPE TO FIND YOUR FIT · 1 OF 6</span><button data-dir="1" aria-label="Next"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 3l5 5-5 5"/></svg></button></div></div>
+    <a class="btn rbx" href="/b-product-overview">Get more info on the products</a>
+  </div>
+  <a class="up" href="#opp"><svg width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2 12l7-7 7 7M2 7l7-6 7 6"/></svg>SWIPE UP TO SEE THE OPPORTUNITY</a>
+</section>
+
+<section class="d" id="opp" data-c="#EEF2F8">
+  <div class="wrap rv">
+    <p class="eye oppill sp"><i></i>THIS COMPANY PAYS YOU!</p>
+    <h2 class="h2l"><span class="ln big2">The opportunity&hellip;</span><em class="ln">Explained in about 3 minutes.</em></h2>
+    <div class="vid vthumb bare"><div class="qv" data-video="https://vimeo.com/1246244129" data-name="the opportunity video"></div></div>
+  </div>
+  <a class="up" href="#model"><svg width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2 12l7-7 7 7M2 7l7-6 7 6"/></svg>SWIPE UP TO SEE BENEVE&rsquo;S BUSINESS MODEL</a>
+</section>
+<section class="d mdl" id="model" data-c="#EEF2F8">
+  <div class="wrap rv">
+    <span class="oppill sp"><i></i>BENEVE&rsquo;S BUSINESS MODEL EXPLAINED</span>
+    <h2>Social marketing over <em>traditional advertising.</em></h2>
+    <p class="lede">Most companies pay for TV, radio, billboard and social media ads. <b class="hl blu">Beneve decided to pay the people who use and love its products to share them instead.</b></p>
+    <div class="flow" aria-label="Where the marketing money goes">
+      <div class="lane old"><span class="vd no" aria-label="Not this"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M3 3l6 6M9 3l-6 6"/></svg></span>
+        <span class="ltag">Traditional advertising</span>
+        <div class="row"><span class="nd"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-5h6v5M9 10h.01M15 10h.01"/></svg></i><b>Company</b></span><span class="ar"></span><span class="nd mid"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="12" rx="2"/><path d="M8 3l4 4 4-4"/></svg></i><b>Ads</b><small>TV, radio, billboard, social</small></span><span class="ar"></span><span class="nd"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.6L21 8H6"/></svg></i><b>Customer</b></span></div>
+        <p class="note">Marketing money goes to media companies.</p>
+      </div>
+      <div class="lane new"><span class="vd ok" aria-label="This"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.5l3 3 6-7"/></svg></span>
+        <span class="ltag">Social marketing model <span class="lsub">(Beneve's model)</span></span>
+        <div class="row"><span class="nd"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-5h6v5M9 10h.01M15 10h.01"/></svg></i><b>Beneve</b></span><span class="ar"><em></em></span><span class="nd mid"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span class="cash" aria-label="getting paid">$</span></i><b>You</b></span><span class="ar"><em></em></span><span class="nd"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.6L21 8H6"/></svg></i><b>Customer</b></span></div>
+        <p class="note">Marketing money goes to <strong>people</strong>, paid on real product sales. It's just a different, more effective form of advertising.</p>
+      </div>
+    </div>
+  <a class="up" href="#reasons"><svg width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2 12l7-7 7 7M2 7l7-6 7 6"/></svg>SWIPE UP TO SEE WHY IT MAKES SENSE</a>
+</div>
+</section>
+<section class="l" id="reasons" data-c="#14213D">
+  <div class="wrap rv">
+    <p class="eye oppill sp"><i></i>WHAT SETS THIS APART</p>
+    <h2 class="rsh"><span class="ln">6 reasons building with</span><span class="ln">Beneve <em>makes sense.</em></span></h2>
+    <div class="car"><div class="track" id="rsTrack"></div><div class="ctl"><button data-dir="-1" aria-label="Previous"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 3L5 8l5 5"/></svg></button><span class="count">1 OF 6</span><button data-dir="1" aria-label="Next"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 3l5 5-5 5"/></svg></button></div></div>
+    <a class="btn lmo" href="/b-opportunity-overview">Learn more about the opportunity</a>
+  </div>
+  <a class="up" href="#go"><svg width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2 12l7-7 7 7M2 7l7-6 7 6"/></svg>SWIPE UP FOR YOUR NEXT MOVE</a>
+</section>
+<section class="l" id="go" data-c="#14213D">
+  <div class="wrap rv">
+    <p class="eye oppill sp"><i></i>YOUR CHOICE</p>
+    <h2>What&rsquo;s your <em>next move?</em></h2>
+    <div class="paths">
+      <div class="path"><span class="tag">THE PRODUCTS</span><h3>Want more product info?</h3><p>See every product, shop by goal, and build your custom stack.</p><a class="btn" href="/b-product-overview">See more product info →</a></div>
+      <div class="path"><span class="tag">THE OPPORTUNITY</span><h3>Curious about the business?</h3><p>See how people get paid to share products they love.</p><a class="btn" href="/b-opportunity-overview">Get more opportunity info →</a></div>
+      <div class="path" data-needs="{{custom_values.beneve_rep_phone}}" data-alt-needs="{{custom_values.beneve_rep_messenger}}" data-alt-href="/b-what-is-beneve-message"><span class="tag">CONTACT</span><h3>I&rsquo;ve got some questions.</h3><p>Message the person who shared this page with you.</p><a class="btn" href="/b-what-is-beneve-text">Message me →</a></div>
+    </div>
+    <p class="fda">This page is presented by an independent Beneve Influencer and is not official Beneve material. Individual results vary. Earnings are not typical or guaranteed and depend on effort, time, skill, expenses and market conditions; commissions are subject to qualification under the Beneve compensation plan. These statements have not been evaluated by the Food and Drug Administration. These products are not intended to diagnose, treat, cure or prevent any disease. Consult your doctor before starting any supplement, especially if you are pregnant, nursing, taking medication or have a medical condition.</p>
+  </div>
+</section>
+</main>
+</div>
