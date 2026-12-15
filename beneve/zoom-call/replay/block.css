@@ -1,0 +1,31 @@
+/* Beneve's live Zoom call: Legacy Shark's blue and olive (platform src/sales-pages/beneve.html, Joe's Power Hour page 2026-12-15) on a
+ * dark navy, because the shared webinar template is built dark; the sales page itself is light. */
+@import url("../../../_shared/webinar/v1/webinar.css");
+
+.sk-wb {
+  --wb-brand: #4F80D4;
+  --wb-brand-hi: #7FA6EA;
+  --wb-deep: #2E5AA8;
+  --wb-brand-rgb: 79, 128, 212;
+  --wb-glow-rgb: 150, 185, 245;
+  --wb-accent: #B5C97A;
+  --wb-accent-pale: #D6E2F7;
+  --wb-ink: #0A1020;
+  --wb-ink-2: #101A2E;
+  --wb-card: #16223A;
+  --wb-glass-rgb: 22, 34, 58;
+  --wb-text: #F4F6FB;
+  --wb-text-2: #DFE5F1;
+  --wb-soft: #AAB4C8;
+  --wb-faint: #7F8AA1;
+}
+
+/* The replay page: the recording wide (16:9, not the confirmation page's phone-shaped player), the buttons under it. */
+.sk-wb .wb-rp { padding-bottom: 20px; }
+.sk-wb .wb-rp-soon { font-size: 18px; color: var(--wb-soft); margin-top: 6px; }
+.sk-wb .wb-rp-video { max-width: 980px; margin: 0 auto; padding: 8px 24px 0; }
+.sk-wb .wb-rp-player { aspect-ratio: 16 / 9; }
+.sk-wb .wb-rp-go { display: grid; justify-items: center; gap: 14px; padding: 32px 24px 0; }
+.sk-wb .wb-rp-go .wb-cta { text-decoration: none; }
+.sk-wb .wb-rp-end { height: 88px; }
+@media (max-width: 720px) { .sk-wb .wb-rp-video { padding: 4px 12px 0; } .sk-wb .wb-rp-go { padding: 24px 16px 0; } .sk-wb .wb-rp-end { height: 56px; } }

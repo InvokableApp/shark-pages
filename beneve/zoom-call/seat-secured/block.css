@@ -1,0 +1,28 @@
+/* Beneve's live Zoom call: Legacy Shark's blue and olive (platform src/sales-pages/beneve.html, Joe's Power Hour page 2026-12-15) on a
+ * dark navy, because the shared webinar template is built dark; the sales page itself is light. */
+@import url("../../../_shared/webinar/v1/webinar.css");
+
+.sk-wb {
+  --wb-brand: #4F80D4;
+  --wb-brand-hi: #7FA6EA;
+  --wb-deep: #2E5AA8;
+  --wb-brand-rgb: 79, 128, 212;
+  --wb-glow-rgb: 150, 185, 245;
+  --wb-accent: #B5C97A;
+  --wb-accent-pale: #D6E2F7;
+  --wb-ink: #0A1020;
+  --wb-ink-2: #101A2E;
+  --wb-card: #16223A;
+  --wb-glass-rgb: 22, 34, 58;
+  --wb-text: #F4F6FB;
+  --wb-text-2: #DFE5F1;
+  --wb-soft: #AAB4C8;
+  --wb-faint: #7F8AA1;
+}
+
+/* Jeff, 2026-11-03: "center the confirmation page". With no video (data-wb-has-video hidden) the steps are one
+ * column in the middle, and they count from 1: a hidden step doesn't count. */
+.sk-wb .wb-steps { counter-reset: wb-step; }
+.sk-wb .wb-step:not([hidden]) { counter-increment: wb-step; }
+.sk-wb .wb-step-n::before { content: "Step " counter(wb-step); }
+.sk-wb .wb-steps:has(> .wb-step-video[hidden]) { grid-template-columns: minmax(0, 620px); justify-content: center; }
