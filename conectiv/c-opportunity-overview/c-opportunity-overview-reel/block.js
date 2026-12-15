@@ -1,3 +1,15 @@
+/* PLATFORM, A STRANGER'S BUTTONS (Joe, 2026-12-15): the server says who is looking (data-pf-known on <main>, server.mjs).
+   A known visitor (a quiz lead, a sign-up first visitor, a personal or email link) keeps the popup, and the tap alerts the
+   rep. Anyone else would get a promise nobody can keep, so Start the business and Message me open the rep's own messages
+   instead, the way Nueva's opportunity page does: a text on a phone when the rep has a number, else Messenger, else a text.
+   With neither set, or no word from the server (GHL), the popup stays. Runs first, before the popup is wired. */
+(()=>{const m=document.querySelector('main[data-pf-known]');if(!m||m.dataset.pfKnown!=='0')return;
+ const box=document.querySelector('[data-has-text]'),has=k=>{const v=(box&&box.getAttribute(k)||'').trim();return !!v&&!/\{\{/.test(v)};
+ const phone=matchMedia('(pointer:coarse)').matches,t=has('data-has-text'),d=has('data-has-dm');
+ const pick=b=>phone&&t?b.dataset.text:d?b.dataset.dm:t?b.dataset.text:null;
+ document.querySelectorAll('[data-pop][data-text]').forEach(b=>{const go=pick(b);if(!go)return;
+  b.removeAttribute('data-pop');b.removeAttribute('data-tap');b.addEventListener('click',()=>{location.href=go})});})();
+
 /* conectiv/c-opportunity-overview/c-opportunity-overview-reel: Joe's page's own script, as he sent it (2026-12-15), plus the platform lines at the end. */
 {
 const candles=(n,seed)=>{let s='',y=56,r=seed;const rnd=()=>{r=(r*9301+49297)%233280;return r/233280};const w=120/n;
