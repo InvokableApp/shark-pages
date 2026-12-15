@@ -64,3 +64,27 @@
     });
   });
 })();
+/* Joe's Power Hour design (.pw): its date, times and link are the call's own, from the socket (data-wb-start,
+   data-wb-share), in his format ("DEC" / "15" / "Tuesday", "8:30pm EST / 7:30pm CST / ...", "Tue, Dec 15, 8:30pm EST"),
+   so one design serves every Power Hour call (Joe 2026-12-15: Friday's call on sharkcalls.com/live-training). */
+(function () {
+  var host = document.querySelector(".pw") && document.querySelector("[data-wb-start]");
+  var st = host && new Date(host.getAttribute("data-wb-start"));
+  if (!st || isNaN(st)) return;
+  var zones = [["America/New_York", "E"], ["America/Chicago", "C"], ["America/Denver", "M"], ["America/Los_Angeles", "P"]];
+  function part(tz, o) { return new Intl.DateTimeFormat("en-US", Object.assign({ timeZone: tz }, o)).format(st); }
+  function time(z) {
+    var t = part(z[0], { hour: "numeric", minute: "2-digit", hour12: true }).replace(":00", "").replace(" ", "").toLowerCase();
+    var dst = /D/.test(part(z[0], { timeZoneName: "short" }));
+    return t + " " + z[1] + (dst ? "D" : "S") + "T";
+  }
+  var ny = "America/New_York", v = {
+    mon: part(ny, { month: "short" }).toUpperCase(), day: part(ny, { day: "numeric" }), wd: part(ny, { weekday: "long" }),
+    et: time(zones[0]), zones: "/ " + zones.slice(1).map(time).join(" / "),
+    short: part(ny, { weekday: "short" }) + ", " + part(ny, { month: "short" }) + " " + part(ny, { day: "numeric" }) + ", " + time(zones[0])
+  };
+  [].forEach.call(document.querySelectorAll(".pw [data-pw-date]"), function (n) { var k = n.getAttribute("data-pw-date"); if (v[k]) n.textContent = v[k]; });
+  var link = (document.querySelector("[data-wb-share]") || {}).getAttribute;
+  var share = link && document.querySelector("[data-wb-share]").getAttribute("data-wb-share");
+  if (share) [].forEach.call(document.querySelectorAll(".pw [data-pw-link]"), function (n) { n.textContent = share.replace(/^https?:\/\//, "").replace(/\/$/, ""); });
+})();
