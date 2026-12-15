@@ -105,12 +105,10 @@
       { icon: 'sign', cvKey: 'side_hustle_quiz_funnel_link', slug: 'match-quiz',
         name: 'Which side hustle fits you?',
         tease: 'Find the work from home model that matches how you live.' }
-    ]},
-    { label: 'Test drive the product', items: [
-      { icon: 'gift', cvKey: 'ignyt_sample_funnel_link', slug: 'sample',
-        name: 'Test drive IGNYT',
-        tease: 'Try it for yourself. I\u2019ll show you how.' }
     ]}
+    /* No "Test drive IGNYT" here (Jeff, 2026-12-15: "yea we should take it off the links page i guess"): the free
+       sample showed on every GLP rep's public links page, so strangers asked for samples a rep never offered (Amanda
+       Wright). The funnel and its link are unchanged; a rep still shares it, or switches it to info, on its own screen. */
   ];
 
   /* Buy links are their own group and their own treatment. A visitor who has
