@@ -13,6 +13,12 @@
 <img src="share.jpg" alt="" width="1200" height="630" hidden loading="lazy">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <i hidden id="pfv" data-base="/c-what-is-conectiv" data-phone="{{custom_values.conectiv__your_phone}}" data-dm="{{custom_values.conectiv__your_messenger}}"></i>
+<!-- Buttons to pages a free plan doesn't include open "Reach back out to the person who shared this with you to get more
+     info on ..." instead (platform lib/plan-gate.mjs; Joe 2026-12-16). Checked against each rep's plan when served; a paid
+     rep's buttons work as always. -->
+<i hidden data-pf-gate="/c-what-is-conectiv-mylife /c-mylife-wellness-info-shop" data-pf-gate-say="the MyLife Wellness products"></i>
+<i hidden data-pf-gate="/c-what-is-conectiv-coneqtx /c-coneqtx-info-shop" data-pf-gate-say="Coneqtx"></i>
+<i hidden data-pf-gate="/c-what-is-conectiv-opportunity /c-opportunity-overview" data-pf-gate-say="the opportunity"></i>
 <nav class="top" aria-label="Sections">
   <a class="wm" href="#hi"><img src="assets/logo-white.png" alt="Conectiv" width="1094" height="139" style="height:22px;width:auto"></a>
   <a class="l" href="#videos"><span class="dk">What is Conectiv?</span><span class="mb">Video</span></a>
