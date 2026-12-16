@@ -16,9 +16,11 @@
   var flags = { employed: false, single: false, high: false };
   var cfg = window.__PF__ || {};
 
-  function shown(s) { return !s.hidden; }
+  // shown: hidden by a branch (data-qz-if), not by the floor below.
+  function shown(s) { return !s.hidden || s.hasAttribute("data-qz-wait"); }
   function apply() {
     screens.forEach(function (s) {
+      if (s.hasAttribute("data-qz-wait")) { s.removeAttribute("data-qz-wait"); s.hidden = false; }
       var c = s.getAttribute("data-qz-if");
       if (c === "employed") s.hidden = !flags.employed;
       if (c === "not-high") s.hidden = flags.high;
@@ -35,6 +37,14 @@
         bar.innerHTML = "<span class=\"qz-prog-t\"><i></i></span><b></b>"; s.querySelector(".rl-in").insertBefore(bar, s.querySelector(".rl-in").firstChild); }
       bar.querySelector("i").style.width = Math.round((i + 1) / qs.length * 100) + "%";
       bar.querySelector("b").textContent = (i + 1) + "/" + qs.length;
+    });
+    /* NOTHING PAST AN OPEN QUESTION (Joe, 2026-12-16 doc: "users can scroll past this page ... they need to click and make
+     * a selection"): the screens after the first question still open are hidden until it is answered, so there is nothing
+     * to scroll to; before, the reel let the next screen show and then pulled it back. */
+    var g = gate(), past = false;
+    screens.forEach(function (s) {
+      if (past && !s.hidden) { s.hidden = true; s.setAttribute("data-qz-wait", ""); }
+      if (s === g) past = true;
     });
     var dots = [].slice.call(root.querySelectorAll(".rl-dots button"));
     dots.forEach(function (d, i) { if (screens[i]) d.hidden = screens[i].hidden; });
@@ -78,7 +88,7 @@
       var t = sec.querySelector(".qz-text input");
       if (t && t.value.trim()) answers[sec.getAttribute("data-qz")] = t.value.trim().slice(0, 200);
       if (t && !t.value.trim()) return;
-      next(sec); return;
+      apply(); next(sec); return;
     }
     if (!b.closest(".qz-opts")) return;
     var key = sec.getAttribute("data-qz");
@@ -168,7 +178,7 @@
     try {
       var token = window.__pfGuard ? await window.__pfGuard.token(btn.parentNode) : "";
       var box = form.elements.consent_sms;
-      var data = { first_name: f.first_name.value.trim(), email: f.email.value.trim(), phone: f.phone.value.trim(),
+      var data = { full_name: f.first_name.value.trim(), email: f.email.value.trim(), phone: f.phone.value.trim(),
         consent_sms: box && box.checked ? "on" : "", path: location.pathname, tz: tz() };
       if (token) data.cf_token = token;
       var r = await fetch("/_submit", { method: "POST", headers: { "content-type": "application/json" },
@@ -180,7 +190,7 @@
       try { if (px.meta && window.fbq) window.fbq("track", "Lead", {}, j.meta_event_id ? { eventID: j.meta_event_id } : undefined); } catch (e) {}
       try { if (px.tiktok && window.ttq) window.ttq.track("SubmitForm"); } catch (e) {}
       try { if (window.gtag && (px.ga4 || px.google_ads)) window.gtag("event", "generate_lead"); } catch (e) {}
-      thanks(data.first_name, j.go, !!j.emailed);
+      thanks(data.full_name, j.go, !!j.emailed);
     } catch (e) {
       err.textContent = e.message || "Something went wrong. Please try again.";
       btn.disabled = false; btn.textContent = label;
@@ -199,7 +209,7 @@
     ];
     if (page) {
       parts.push([(emailed ? "You can also view" : "You can view") + " a one-pager with short videos that explain the opportunity we recommend.", true]);
-      parts.push(["\nJust click below to view it now. 👇", false]);
+      parts.push(["\n\nJust click below to view it now. 👇", false]);
     } else parts.push(["Someone will reach out to you about the opportunity we recommend.", true]);
     form.hidden = true; sent.hidden = false;
     var p = sent.querySelector(".qz-typed"), view = sent.querySelector(".qz-view");

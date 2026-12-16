@@ -143,10 +143,10 @@ body:has(.rl-match) .pfn-dock{ transition:opacity .4s,transform .4s; }
 @media (max-height:700px){ .qz-ring{ transform:scale(.8); margin:-10px auto; } .qz-match .qz-proc-h{ margin-top:16px; } .qz-ticks{ margin-top:12px; gap:4px; } .qz-ready-box{ margin-top:16px; } }
 
 /* Joe's form: a sheet on a phone, a card on a computer; each box rises in when the one before is filled */
-.qz-ov{ position:fixed; inset:0; z-index:60; background:rgba(10,13,20,.72); display:flex; align-items:flex-end; justify-content:center; opacity:0; transition:opacity .25s ease; }
+.qz-ov{ position:fixed; inset:0; z-index:60; background:rgba(10,13,20,.72); display:flex; align-items:center; justify-content:center; padding:16px; box-sizing:border-box; opacity:0; transition:opacity .25s ease; }
 .qz-ov[hidden]{ display:none; }   /* display:flex above beats the hidden attribute: hidden, it still covered the page and took every tap */
 .qz-ov.is-open{ opacity:1; }
-.qz-card{ position:relative; width:100%; max-height:100%; overflow-y:auto; box-sizing:border-box; background:var(--paper); color:var(--ink); border-radius:22px 22px 0 0; padding:28px 24px calc(28px + env(safe-area-inset-bottom)); transform:translateY(24px); transition:transform .35s ease; font-family:var(--sans); }
+.qz-card{ position:relative; width:100%; max-height:100%; overflow-y:auto; box-sizing:border-box; background:var(--paper); color:var(--ink); border-radius:22px; padding:28px 24px; box-shadow:0 30px 80px rgba(0,0,0,.45); transform:translateY(24px); transition:transform .35s ease; font-family:var(--sans); }
 .qz-ov.is-open .qz-card{ transform:none; }
 @media (min-width:700px){ .qz-ov{ align-items:center; padding:24px; } .qz-card{ width:560px; border-radius:22px; padding:36px; box-shadow:0 30px 80px rgba(0,0,0,.45); } }
 .qz-x{ position:absolute; top:14px; right:14px; width:44px; height:44px; border:0; border-radius:50%; background:transparent; color:var(--grey); cursor:pointer; display:flex; align-items:center; justify-content:center; }
