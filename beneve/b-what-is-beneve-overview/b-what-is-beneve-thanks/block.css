@@ -1,0 +1,21 @@
+/* beneve/b-what-is-beneve-overview/b-what-is-beneve-thanks
+ * The What Is page's look (its palette and the shared product component, through the products page's block.css),
+ * plus the few rules this short page needs. Modeled on nueva/.../n-what-is-nueva-thanks/block.css. */
+@import url("https://invokableapp.github.io/shark-pages/_shared/product/v1/product.css");
+@import url("../b-what-is-beneve-products/block.css");
+
+/* The visitor's first name: the platform fills <span data-if-name> (as .pf-lead-name) or drops it; anything that
+   never fills it (GHL) keeps it hidden. */
+[data-if-name]{ display:none; }
+
+.sk-prod-bnv-what.sk-bnv-thanks .sk-bnv-thanks-hero{ min-height:auto; padding:clamp(4rem,12vw,8rem) 0 clamp(4rem,10vw,7rem); }
+.sk-prod-bnv-what .sk-bnv-thanks-in{ position:relative; max-width:720px; text-align:center; }
+.sk-prod-bnv-what .sk-bnv-thanks-in .sk-prod-lede{ margin-left:auto; margin-right:auto; }
+.sk-prod-bnv-what .sk-bnv-thanks-in .sk-prod-cta-row{ justify-content:center; }
+.sk-prod-bnv-what .sk-bnv-thanks-in .sk-prod-h1{ margin-bottom:1rem; }
+.sk-prod-bnv-what .sk-bnv-thanks-sign{
+  margin:1.4rem 0 1.8rem; font-family:var(--sk-serif); font-size:1.3rem; font-weight:600; color:var(--sk-teal-d);
+}
+/* The page is short: it fills the screen in its own colour, never the shell's black under it. */
+.sk-prod-bnv-what.sk-bnv-thanks{ min-height:100vh; min-height:100svh; display:flex; flex-direction:column; background:var(--sk-cream,#fffdfb); }
+.sk-prod-bnv-what.sk-bnv-thanks .sk-bnv-thanks-hero{ flex:1; display:flex; align-items:center; }

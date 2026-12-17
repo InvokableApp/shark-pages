@@ -1,0 +1,262 @@
+<!--
+  beneve/b-what-is-beneve-overview/b-what-is-beneve-products
+  PRODUCT ONLY: b-what-is-beneve with the recruiting side taken out (the rep intro's pay line,
+  the hero's pay line and "both sides" line, the second half of the page with its nav link and button, the
+  Influencer card and the fine print about money) and with the one product card the carriers would read as a
+  diet-drug claim taken out. Built 2026-12-17 for the texting registration: the carriers refuse a filing when the
+  page the opt-in sits on also recruits or makes drug or diet claims, and our claim check (platform
+  src/lib/a2p.mjs claimsIn) held b-what-is-beneve. Same cut as Nueva's n-what-is-nueva-products (2026-11-12). Adds
+  the "Want to know more?" section (data-pf-inline), where the platform draws the sign-up form; it stays hidden
+  until the form loads (block.css, data-pf-ready), so GHL shows nothing new. After the form:
+  b-what-is-beneve-thanks. Everything else is the original's. Do not merge this back into b-what-is-beneve.
+  This comment avoids the words the check looks for on purpose, so a reviewer reading the source sees none either.
+-->
+<div class="sk-prod sk-prod-bnv-what sk-what"
+     data-cv-beneve_rep_full_name="{{custom_values.beneve_rep_full_name}}"
+     data-cv-beneve_rep_first_name="{{custom_values.beneve_rep_first_name}}">
+
+  <div class="sk-prod-prog" aria-hidden="true"><i></i></div>
+
+  <!-- ============================ REP INTRO ============================
+       A page a rep SENDS should say who sent it before it says anything else,
+       and Jess asked for an introduction rather than a byline, so this carries
+       the rep's own opening line as well as their name (2026-09-26).
+
+       ⚠️ HIDDEN UNTIL THERE IS A NAME. On the snapshot both custom values are
+       empty by design, and an unsubstituted merge field renders as literal
+       braces. The ORYGN page this was modelled on currently shows "Enter Your
+       Full Name Here" to every visitor, which is exactly the outcome being
+       avoided here: block.js reveals this only once a real name is present, so
+       an un-onboarded account shows the page as it was before, not a placeholder.
+
+       ⚠️ THE SOCKET MUST DECLARE BOTH BRIDGES. The two data-cv-* attributes above
+       are only half of it: shark-embed fills merge fields from the SOCKET's
+       attributes, and a value the socket does not declare resolves to the empty
+       string with no error. Re-run push-block after editing, never hand-edit the
+       socket. This is the failure that made a links page read "Not set up yet".
+
+       The paragraph is one piece of copy for every rep on the system, so it
+       claims nothing about the products that Beneve does not already claim. -->
+  <div class="sk-what-rep" data-rep-intro hidden>
+    <div class="sk-what-rep-in">
+      <p class="sk-what-rep-by">Presented by <span data-rep-full>{{custom_values.beneve_rep_full_name}}</span></p>
+      <p class="sk-what-rep-hi">Hi, I&rsquo;m <span data-rep-first>{{custom_values.beneve_rep_first_name}}</span>.</p>
+      <p class="sk-what-rep-copy">I share Beneve because the products are built to work together rather than pile up on a shelf. Have a look at what they are, and see whether any of it fits what you are working on.</p>
+      <ul class="sk-what-rep-nav">
+        <li><a href="#sk-what-difference">The difference</a></li>
+        <li><a href="#sk-what-products">Products</a></li>
+        <li><a href="#sk-what-next">What next</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sk-prod-bar" hidden>
+    <span class="sk-prod-bar-name">What is Beneve</span>
+    <a class="sk-prod-btn sk-prod-bar-btn" href="#sk-what-next">See your options</a>
+  </div>
+
+  <!-- ============================== HERO ============================== -->
+  <section class="sk-prod-hero">
+    <div class="sk-prod-orb sk-prod-orb-a" aria-hidden="true"></div>
+    <div class="sk-prod-orb sk-prod-orb-b" aria-hidden="true"></div>
+
+    <div class="sk-prod-wrap sk-prod-hero-grid">
+      <div class="sk-prod-hero-copy">
+        <p class="sk-prod-eyebrow" data-rise>Meet Beneve</p>
+        <h1 class="sk-prod-h1" data-rise data-delay="1">
+          What is <span class="sk-prod-accent">Beneve</span>?
+        </h1>
+        <p class="sk-prod-lede" data-rise data-delay="2">
+          Beneve makes science backed wellness products designed to work together instead of piling up
+          in your cabinet.
+        </p>
+
+        <ul class="sk-prod-hero-tags" data-rise data-delay="3">
+          <li>Simplicity</li>
+          <li>Synergy</li>
+          <li>Science</li>
+          <li>Standards</li>
+        </ul>
+
+        <div class="sk-prod-cta-row" data-rise data-delay="4">
+          <a class="sk-prod-btn" data-hero-cta href="#sk-what-products">
+            See the products
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="sk-what-video sk-what-video-hero" data-video="954476127" data-video-h="8a6c0df985" data-rise data-delay="2">
+        <div class="sk-what-video-in">
+          <span class="sk-what-video-play" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>
+          </span>
+          <p class="sk-what-video-cap">Under two minutes on what Beneve is</p>
+        </div>
+      </div>
+    </div>
+
+    <button class="sk-prod-scroll" type="button" data-scroll-to="#sk-what-difference" aria-label="Scroll to read more">
+      <span></span>
+    </button>
+  </section>
+
+  <!-- ============================== THE BENEVE DIFFERENCE ============================== -->
+  <section class="sk-prod-claim" id="sk-what-difference">
+    <div class="sk-prod-wrap">
+      <h2 class="sk-prod-h2 sk-prod-center" data-rise>The Beneve Difference</h2>
+      <p class="sk-prod-sub sk-prod-center" data-rise data-delay="1">
+        Four principles decide what gets formulated, what gets left out, and how the company runs.
+      </p>
+
+      <div class="sk-prod-pillars">
+        <article class="sk-prod-pillar" data-rise data-delay="1">
+          <span class="sk-prod-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16"/><path d="M4 7h10M4 17h7"/></svg>
+          </span>
+          <h3>Simplicity</h3>
+          <p>Wellness has to fit a real day. Streamlined routines and fewer decisions, because consistency is where the change actually happens.</p>
+        </article>
+
+        <article class="sk-prod-pillar" data-rise data-delay="2">
+          <span class="sk-prod-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/></svg>
+          </span>
+          <h3>Synergy</h3>
+          <p>Your body does not work in silos, so the products do not either. Each one is built to support the others rather than sit beside them.</p>
+        </article>
+
+        <article class="sk-prod-pillar" data-rise data-delay="3">
+          <span class="sk-prod-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6.2L5.6 17A2 2 0 0 0 7.3 20h9.4a2 2 0 0 0 1.7-3L14 9.2V3"/><path d="M7.5 15h9"/></svg>
+          </span>
+          <h3>Science</h3>
+          <p>No fairy dusted ingredients added to make a label look impressive. Every formula is built on research and ingredients chosen for what they do.</p>
+        </article>
+
+        <article class="sk-prod-pillar" data-rise data-delay="4">
+          <span class="sk-prod-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.2l5.9-.9L12 3Z"/></svg>
+          </span>
+          <h3>Standards</h3>
+          <p>Sourcing, formulation, manufacturing and education all held to a higher benchmark, on the view that excellence should be the expectation.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== PRODUCTS ============================== -->
+  <section class="sk-prod-formula" id="sk-what-products">
+    <div class="sk-prod-wrap">
+      <p class="sk-prod-kicker sk-prod-center" data-rise>The products</p>
+      <h2 class="sk-prod-h2 sk-prod-center" data-rise data-delay="1">A short list, made to work together</h2>
+      <p class="sk-prod-sub sk-prod-center" data-rise data-delay="2">
+        There is no wall of options here. Each formula covers one job, and they are designed to be
+        stacked without stepping on each other.
+      </p>
+
+      <div class="sk-what-grid">
+        <article class="sk-what-card" data-rise data-delay="1">
+          <span class="sk-what-flag">Bestseller</span>
+          <figure class="sk-what-shot"><img src="assets/renew.webp" alt="Beneve Renew" loading="lazy" decoding="async"></figure>
+          <h3>Renew</h3>
+          <p class="sk-what-sub">Quad Peptide Formula</p>
+          <p>Four peptide technologies in one topical formula, selected to support skin hydration, texture and overall appearance.</p>
+        </article>
+
+        <article class="sk-what-card" data-rise data-delay="2">
+          <span class="sk-what-flag">Bestseller</span>
+          <figure class="sk-what-shot"><img src="assets/luxe.webp" alt="Beneve Luxe Liquid Collagen Peptides" loading="lazy" decoding="async"></figure>
+          <h3>Luxe Liquid Collagen Peptides</h3>
+          <p class="sk-what-sub">Hair, Skin + Joint Support</p>
+          <p>A liquid collagen powered by Yüth Spermidine, made to support healthy hair, skin, nails and joints.</p>
+        </article>
+
+        <article class="sk-what-card" data-rise data-delay="3">
+          <span class="sk-what-flag">Bestseller</span>
+          <figure class="sk-what-shot"><img src="assets/coffee-tub.webp" alt="Beneve Original Coffee" loading="lazy" decoding="async"></figure>
+          <h3>Original Coffee</h3>
+          <p class="sk-what-sub">Clean Energy + Focus</p>
+          <p>A full strength nootropic coffee, premium Arabica plus cognitive support ingredients, for smooth energy instead of a spike.</p>
+        </article>
+
+        <article class="sk-what-card" data-rise data-delay="1">
+          <figure class="sk-what-shot"><img src="assets/glutathione.webp" alt="Beneve Glutathione Plus" loading="lazy" decoding="async"></figure>
+          <h3>Glutathione +</h3>
+          <p class="sk-what-sub">Daily Hormone Support</p>
+          <p>An antioxidant blend of Glutathione, DIM and Xanthohumol, formulated to support cellular health and hormone support.</p>
+        </article>
+
+        <article class="sk-what-card" data-rise data-delay="2">
+          <figure class="sk-what-shot"><img src="assets/gut.webp" alt="Beneve Gut Advantage Capsules" loading="lazy" decoding="async"></figure>
+          <h3>Gut Advantage Capsules</h3>
+          <p class="sk-what-sub">Digestive Balance Support</p>
+          <p>A true pre, pro and postbiotic formula with butyrate and colostrum, to nourish the gut environment.</p>
+        </article>
+      </div>
+
+      <div class="sk-prod-center sk-what-shop" data-rise>
+        <a class="sk-prod-btn sk-prod-btn-lg" href="https://{{custom_values.beneve_buy_link}}" target="_blank" rel="noopener">
+          See the full range
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <p class="sk-what-shop-note">Prices, ingredients and the full lineup live on the Beneve site.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== THE APP ============================== -->
+  <section class="sk-what-app">
+    <div class="sk-prod-wrap sk-what-app-grid">
+      <figure class="sk-what-app-img" data-slide="left">
+        <img src="assets/laptop.webp" alt="A woman checking her plan for the day" loading="lazy" decoding="async">
+      </figure>
+      <div class="sk-what-app-copy" data-slide="right">
+        <p class="sk-prod-kicker">The Beneve 4 Life app</p>
+        <h2 class="sk-prod-h2">The missing piece between intention and consistency</h2>
+        <p>
+          Track your daily habits, follow the programs, and stay connected to the people doing it with
+          you. The app is free, and it is where most people find the routine actually sticks.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== WANT TO KNOW MORE ==============================
+       The page's one opt-in for the texting registration, as on Nueva's n-what-is-nueva-products. form.js draws the
+       form (name, mobile, the separate texting box) into [data-pf-slot] and marks the section data-pf-ready. Hidden
+       until then (block.css), so GHL and an account whose step names no form show nothing. -->
+  <section class="sk-what-more" id="sk-what-more" data-pf-inline>
+    <div class="sk-prod-wrap sk-what-more-in">
+      <div class="sk-what-more-copy">
+        <p class="sk-prod-kicker">Questions?</p>
+        <h2 class="sk-prod-h2">Want to know more?</h2>
+        <p class="sk-prod-lede">Leave your name and number and I'll get back to you about the products.</p>
+      </div>
+      <div class="sk-what-more-form" data-pf-slot></div>
+    </div>
+  </section>
+
+  <!-- ============================== YOUR NEXT MOVE ============================== -->
+  <section class="sk-prod-close" id="sk-what-next">
+    <div class="sk-prod-wrap">
+      <h2 class="sk-prod-h2 sk-prod-close-h sk-prod-center" data-rise>What is your next move?</h2>
+
+      <div class="sk-what-move sk-what-move-one">
+        <article class="sk-what-move-card" data-rise data-delay="1">
+          <figure class="sk-what-move-img"><img src="assets/belong.webp" alt="Morning routine at home" loading="lazy" decoding="async"></figure>
+          <div class="sk-what-move-body">
+            <h3>Shop as a customer</h3>
+            <p>Start with one product and see how you feel. Subscribe and Save adds automatic savings and flexible deliveries on the ones you keep reaching for.</p>
+            <a class="sk-prod-btn" href="https://{{custom_values.beneve_buy_link}}" target="_blank" rel="noopener">Browse the products</a>
+          </div>
+        </article>
+      </div>
+
+      <p class="sk-prod-fine sk-prod-center" data-rise data-delay="3">
+        These statements have not been evaluated by the Food and Drug Administration. These products
+        are not intended to diagnose, treat, cure or prevent any disease.
+      </p>
+    </div>
+  </section>
+</div>
