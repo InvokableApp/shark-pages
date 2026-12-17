@@ -4,8 +4,8 @@
   migration 1592 points at (staging until Jeff's go):
   - "SWIPE UP TO SEE OPTIONS" at the bottom of the first screen;
   - bigger words on every screen ("the font size is really small", block.css -2 section);
-  - the other approaches show under the best fit without a click (no "See how the other approaches compare"), and no card
-    has a Learn more button;
+  - the other approaches show under the best fit on the same screen, a sideways row, without a click (no "See how the other
+    approaches compare"), and no card has a Learn more button;
   - the Educational insights screen is gone;
   - the last screen is Joe's: ConeqtX, and its button "Learn more about ConeqtX" opens the rep's own ConeqtX Product Info
     Page through the step /c-investment-coneqtx-info (1592), which alerts the rep that the lead clicked out to it.
@@ -59,15 +59,9 @@
           <span class="rl-eyebrow" data-in data-best-label="Your best fit">Best-fit investment categories</span>
           <p class="cir-sub" data-in style="--d:.1s">Every investment type carries its own risks. There is no universally “best” investment, these are simply
             approaches that could align with your responses.</p>
-          <!-- the visitor's best fit, picked from all their answers by block.js; the rest are on the next screen -->
+          <!-- the visitor's best fit, picked from all their answers by block.js; the other eleven right under it, a sideways row (Joe 2026-12-17, his screenshot: "show the other approaches below") -->
           <div class="cir-best" data-in style="--d:.2s" hidden></div>
-        </div>
-      </section>
-
-      <!-- 2b. PAPER: the other approaches, right under the best fit, no click (Joe, 2026-12-17) -->
-      <section class="rl-p rl-paper rl-wide cir-cats-s cir-others-s">
-        <div class="rl-in">
-          <span class="rl-eyebrow cir-others" data-in>How the other approaches compare</span>
+          <span class="rl-eyebrow cir-others" data-in style="--d:.3s">How the other approaches compare</span>
           <div class="rl-cards cir-cats" data-in style="--d:.2s">
             <div class="cir-cat" data-risk="4" data-time="2"><h3>Cryptocurrency</h3>
               <dl><div><dt>Risk</dt><dd>Very High</dd></div><div><dt>Time</dt><dd>Moderate</dd></div><div><dt>Horizon</dt><dd>Variable</dd></div></dl>
