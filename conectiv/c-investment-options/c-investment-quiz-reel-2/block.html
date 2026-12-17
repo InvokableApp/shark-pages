@@ -1,0 +1,260 @@
+<!--
+  conectiv/c-investment-options/c-investment-quiz-reel-2
+  JOE'S "CONECTIV UPDATES" (Google Doc, 2026-12-17), a copy of c-investment-quiz-reel (which live serves, untouched) that only the
+  steps migration 1592 points at (staging until Jeff's go):
+  - every question needs an answer: the screens after the first one still open are hidden until it is answered (quiz.js), as
+    the side hustle quiz (Joe: "user cannot swipe through until something is selected");
+  - the form is the page's own, one box at a time (full name, then email, then phone, then the consent box and the button)
+    under Joe's heading, posted to the platform's /_submit with the answers (quiz.js), as Joe's side hustle quiz. The
+    platform's dock form ("Your details") is no longer opened here.
+  Below, the notes of the page it was copied from.
+  CONECTIV'S INVESTMENT OPTIONS QUIZ ("Investment Style Explorer") as a REEL, in the look Jeff picked (D, Clinical calm,
+  2026-10-16) in Conectiv's teal. PLATFORM ONLY: the platform's /c-investment-options step points here (migration 0349);
+  it had no page (the platform drew the survey from the form). Built the way the side hustle quiz reel is.
+  ⚠️ EVERY WORD IS THE SURVEY'S ("Conectiv - Investment Options Quiz - Survey", schema.survey after 0349): the cover is its
+     host page (the eyebrow, "Educational tool, not financial advice", the headline, the line, the closing disclaimer);
+     the eight questions and their answers are word for word, in order (the survey has no branching); the processing
+     screen is its "Analyzing" slide. Left off: the host page's "Meridian" logo, a brand that is neither Conectiv nor
+     the rep (raised for the campaign review).
+  ⚠️ THE ANSWER KEYS ARE THE SURVEY'S FIELD NAMES: the answers ride with the form as window.__pfExtra into
+     contacts.custom, as the survey's did, and are kept in this browser (sessionStorage "c-invest") for the results reel,
+     which shows the visitor their own answers.
+  ⚠️ THE DOCK OPENS THE FUNNEL'S OWN FORM, "Conectiv - Investment Options Quiz - Survey", which 0349 turns into the
+     survey's contact slide alone: automations trigger on that name.
+-->
+<div class="rl rl-look-calm rl-match csq ciq" data-pf-native data-pf-handoff="#F7FAFC">
+  <div class="rl-frame">
+    <div class="rl-track">
+
+      <!-- 1. the cover: the host page's words -->
+      <section class="rl-p rl-paper rl-cover ciq-cover" aria-label="Investment style explorer">
+        <div class="rl-in">
+          <span class="lk-tag" data-in>Investment style explorer</span>
+          <p class="ciq-note" data-in style="--d:.05s">Educational tool, not financial advice</p>
+          <h1 data-in style="--d:.12s">Explore investment options that <em>match your goals</em></h1>
+          <p class="csq-lede" data-in style="--d:.22s">Answer a few quick questions and we'll show you how different investment approaches compare based on your preferences.</p>
+          <div class="qz-go" data-in style="--d:.32s"><button type="button" class="rl-btn" data-qz-next>Start</button></div>
+          <p class="rl-fine" data-in style="--d:.4s">Educational purposes only. This tool does not provide financial, legal, or tax advice.</p>
+          <!-- The cover's picture (Jeff, 2026-10-16: "we need something in this hero ... svg animated ... kinda complex and
+               corporate looking"): an explorer dashboard drawn from the quiz's own ideas, no numbers and no returns: a
+               line drawing in over a grid, an allocation ring filling, risk bars rising, and the results page's categories
+               cycling with their risk, time and horizon (c-investment-results-reel). Motion is CSS (block.css .ciq-viz);
+               it holds still for prefers-reduced-motion. -->
+          <svg class="ciq-viz rl-art" data-in style="--d:.2s" viewBox="0 0 560 460" role="img" aria-label="An investment style dashboard: a chart, an allocation ring and risk bars">
+            <defs>
+              <linearGradient id="ciqFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1E8A83" stop-opacity=".28"/><stop offset="1" stop-color="#1E8A83" stop-opacity="0"/></linearGradient>
+              <linearGradient id="ciqLine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5FB8AF"/><stop offset="1" stop-color="#1E8A83"/></linearGradient>
+              <filter id="ciqShadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#0f2a33" flood-opacity=".12"/></filter>
+            </defs>
+            <!-- the main card -->
+            <g filter="url(#ciqShadow)"><rect x="20" y="24" width="420" height="300" rx="18" fill="#fff"/></g>
+            <rect x="20" y="24" width="420" height="300" rx="18" fill="none" stroke="#E3EBEF"/>
+            <g class="ciq-viz-head">
+              <circle cx="46" cy="52" r="4" fill="#1E8A83"/><rect x="58" y="47" width="108" height="10" rx="5" fill="#DCE6EA"/>
+              <rect x="300" y="44" width="38" height="16" rx="8" fill="#E3F2F0"/><rect x="344" y="44" width="38" height="16" rx="8" fill="#1E8A83"/><rect x="388" y="44" width="34" height="16" rx="8" fill="#E3F2F0"/>
+            </g>
+            <g stroke="#EEF3F5" stroke-width="1">
+              <path d="M44 110H418M44 150H418M44 190H418M44 230H418M44 270H418"/>
+              <path d="M104 92V286M168 92V286M232 92V286M296 92V286M360 92V286" stroke-dasharray="2 5"/>
+            </g>
+            <path class="ciq-viz-area" d="M44 262 C80 254 96 236 128 238 S180 214 208 220 S256 190 284 186 S334 168 360 150 S400 126 418 112 L418 286 L44 286Z" fill="url(#ciqFill)"/>
+            <path class="ciq-viz-line" d="M44 262 C80 254 96 236 128 238 S180 214 208 220 S256 190 284 186 S334 168 360 150 S400 126 418 112" fill="none" stroke="url(#ciqLine)" stroke-width="3.5" stroke-linecap="round" pathLength="1"/>
+            <path class="ciq-viz-line2" d="M44 270 C90 266 120 258 160 256 S230 246 270 240 S340 226 418 214" fill="none" stroke="#C7D5DB" stroke-width="2" stroke-dasharray="5 6"/>
+            <g class="ciq-viz-dot"><circle cx="418" cy="112" r="14" fill="#1E8A83" opacity=".16" class="ciq-viz-pulse"/><circle cx="418" cy="112" r="6" fill="#fff" stroke="#1E8A83" stroke-width="3"/></g>
+            <g class="ciq-viz-ticks" fill="#B4C3CA"><rect x="44" y="300" width="22" height="6" rx="3"/><rect x="157" y="300" width="22" height="6" rx="3"/><rect x="285" y="300" width="22" height="6" rx="3"/><rect x="396" y="300" width="22" height="6" rx="3"/></g>
+            <!-- the allocation ring -->
+            <g filter="url(#ciqShadow)"><rect x="372" y="196" width="168" height="168" rx="18" fill="#fff"/></g>
+            <rect x="372" y="196" width="168" height="168" rx="18" fill="none" stroke="#E3EBEF"/>
+            <g transform="translate(456 280) rotate(-90)">
+              <circle r="46" fill="none" stroke="#EEF3F5" stroke-width="14"/>
+              <circle class="ciq-viz-seg ciq-viz-seg1" r="46" fill="none" stroke="#1E8A83" stroke-width="14" pathLength="100" stroke-dasharray="42 100"/>
+              <circle class="ciq-viz-seg ciq-viz-seg2" r="46" fill="none" stroke="#5FB8AF" stroke-width="14" pathLength="100" stroke-dasharray="26 100" stroke-dashoffset="-43"/>
+              <circle class="ciq-viz-seg ciq-viz-seg3" r="46" fill="none" stroke="#A9DCD6" stroke-width="14" pathLength="100" stroke-dasharray="18 100" stroke-dashoffset="-70"/>
+              <circle class="ciq-viz-seg ciq-viz-seg4" r="46" fill="none" stroke="#C9A227" stroke-width="14" pathLength="100" stroke-dasharray="10 100" stroke-dashoffset="-89"/>
+            </g>
+            <g class="ciq-viz-spin" style="transform-origin:456px 280px"><circle cx="456" cy="280" r="28" fill="none" stroke="#DCE6EA" stroke-dasharray="3 7"/></g>
+            <!-- the risk bars -->
+            <g filter="url(#ciqShadow)"><rect x="40" y="344" width="300" height="100" rx="18" fill="#fff"/></g>
+            <rect x="40" y="344" width="300" height="100" rx="18" fill="none" stroke="#E3EBEF"/>
+            <rect x="60" y="362" width="70" height="8" rx="4" fill="#DCE6EA"/>
+            <g class="ciq-viz-bars">
+              <rect x="64" y="384" width="22" height="44" rx="5" fill="#A9DCD6"/>
+              <rect x="96" y="384" width="22" height="44" rx="5" fill="#A9DCD6"/>
+              <rect x="128" y="384" width="22" height="44" rx="5" fill="#5FB8AF"/>
+              <rect x="160" y="384" width="22" height="44" rx="5" fill="#5FB8AF"/>
+              <rect x="192" y="384" width="22" height="44" rx="5" fill="#1E8A83"/>
+              <rect x="224" y="384" width="22" height="44" rx="5" fill="#1E8A83"/>
+              <rect x="256" y="384" width="22" height="44" rx="5" fill="#13474A"/>
+              <rect x="288" y="384" width="22" height="44" rx="5" fill="#13474A"/>
+            </g>
+            <!-- the categories, cycling (the results page's own) -->
+            <g class="ciq-viz-chips" font-family="Inter, system-ui, sans-serif">
+              <g class="ciq-viz-chip"><rect x="56" y="84" width="236" height="64" rx="12" fill="#13212B"/><text x="72" y="110" fill="#fff" font-size="14" font-weight="600">Index Funds &amp; ETFs</text><text x="72" y="132" fill="#A9DCD6" font-size="11" letter-spacing=".06em">RISK MEDIUM · TIME VERY LOW</text></g>
+              <g class="ciq-viz-chip"><rect x="56" y="84" width="236" height="64" rx="12" fill="#13212B"/><text x="72" y="110" fill="#fff" font-size="14" font-weight="600">Dividend Investing</text><text x="72" y="132" fill="#A9DCD6" font-size="11" letter-spacing=".06em">RISK MEDIUM · HORIZON LONG</text></g>
+              <g class="ciq-viz-chip"><rect x="56" y="84" width="236" height="64" rx="12" fill="#13212B"/><text x="72" y="110" fill="#fff" font-size="14" font-weight="600">Real Estate Investing</text><text x="72" y="132" fill="#A9DCD6" font-size="11" letter-spacing=".06em">RISK MEDIUM · TIME HIGH</text></g>
+              <g class="ciq-viz-chip"><rect x="56" y="84" width="236" height="64" rx="12" fill="#13212B"/><text x="72" y="110" fill="#fff" font-size="14" font-weight="600">Your Own Skills</text><text x="72" y="132" fill="#A9DCD6" font-size="11" letter-spacing=".06em">RISK LOW–MED · HORIZON LONG</text></g>
+            </g>
+          </svg>
+          <div class="rl-hint" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg><svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg></div>
+        </div>
+      </section>
+
+      <!-- 2. How old are you? -->
+      <section class="rl-p rl-tint rl-wide" data-qz="how_old_are_you">
+        <div class="rl-in">
+          <span class="rl-eyebrow" data-in data-qz-count></span>
+          <div class="lk-bar qz-prog" data-in aria-hidden="true"><i></i></div>
+          <h2 data-in style="--d:.1s">How old are you?</h2>
+          <div class="qz-opts" data-in style="--d:.25s">
+            <button type="button"><span>Under 25</span></button>
+            <button type="button"><span>25–34</span></button>
+            <button type="button"><span>35-44</span></button>
+            <button type="button"><span>45-54</span></button>
+            <button type="button"><span>55+</span></button>
+          </div>
+        </div>
+      </section>
+      <!-- 3. How much disposable income could you realistically invest each month? -->
+      <section class="rl-p rl-paper rl-wide" data-qz="how_much_disposable_income_could_you_realistically_invest_each_month">
+        <div class="rl-in">
+          <span class="rl-eyebrow" data-in data-qz-count></span>
+          <div class="lk-bar qz-prog" data-in aria-hidden="true"><i></i></div>
+          <h2 class="qz-h-sm" data-in style="--d:.1s">How much disposable income could you realistically invest each month?</h2>
+          <div class="qz-opts" data-in style="--d:.25s">
+            <button type="button"><span>Under $100/month</span></button>
+            <button type="button"><span>$100–$500/month</span></button>
+            <button type="button"><span>$500–$1,500/month</span></button>
+            <button type="button"><span>$1,500–$5,000/month</span></button>
+            <button type="button"><span>$5,000+/month</span></button>
+          </div>
+        </div>
+      </section>
+      <!-- 4. How comfortable are you with investment risk? -->
+      <section class="rl-p rl-night rl-wide" data-qz="how_comfortable_are_you_with_investment_risk">
+        <div class="rl-in">
+          <span class="rl-eyebrow" data-in data-qz-count></span>
+          <div class="lk-bar qz-prog" data-in aria-hidden="true"><i></i></div>
+          <h2 data-in style="--d:.1s">How comfortable are you with investment risk?</h2>
+          <div class="qz-opts" data-in style="--d:.25s">
+            <button type="button"><span>Very Conservative</span></button>
+            <button type="button"><span>Somewhat Conservative</span></button>
+            <button type="button"><span>Moderate</span></button>
+            <button type="button"><span>Aggressive</span></button>
+            <button type="button"><span>Very Aggressive</span></button>
+          </div>
+        </div>
+      </section>
+      <!-- 5. How soon would you like your investments to begin producing meaningful returns? -->
+      <section class="rl-p rl-tint rl-wide" data-qz="how_soon_would_you_like_your_investments_to_begin_producing_meaningful_returns">
+        <div class="rl-in">
+          <span class="rl-eyebrow" data-in data-qz-count></span>
+          <div class="lk-bar qz-prog" data-in aria-hidden="true"><i></i></div>
+          <h2 class="qz-h-sm" data-in style="--d:.1s">How soon would you like your investments to begin producing meaningful returns?</h2>
+          <div class="qz-opts" data-in style="--d:.25s">
+            <button type="button"><span>Long-term (10+ years)</span></button>
+            <button type="button"><span>5–10 years</span></button>
+            <button type="button"><span>3–5 years</span></button>
+            <button type="button"><span>1–3 years</span></button>
+            <button type="button"><span>As quickly as reasonably possible</span></button>
+          </div>
+        </div>
+      </section>
+      <!-- 6. How much time can you realistically dedicate each week? Some strategies are more hands-on than others. -->
+      <section class="rl-p rl-paper rl-wide" data-qz="how_much_time_can_you_realistically_dedicate_each_week_some_strategies_are_more_handson_than_others">
+        <div class="rl-in">
+          <span class="rl-eyebrow" data-in data-qz-count></span>
+          <div class="lk-bar qz-prog" data-in aria-hidden="true"><i></i></div>
+          <h2 class="qz-h-sm" data-in style="--d:.1s">How much time can you realistically dedicate each week? Some strategies are more hands-on than others.</h2>
+          <div class="qz-opts" data-in style="--d:.25s">
+            <button type="button"><span>Less than 1 hour</span></button>
+            <button type="button"><span>1–3 hours</span></button>
+            <button type="button"><span>3–5 hours</span></button>
+            <button type="button"><span>5–10 hours</span></button>
+            <button type="button"><span>10+ hours</span></button>
+          </div>
+        </div>
+      </section>
+      <!-- 7. Which statement best describes you? -->
+      <section class="rl-p rl-tint rl-wide" data-qz="which_statement_best_describes_you">
+        <div class="rl-in">
+          <span class="rl-eyebrow" data-in data-qz-count></span>
+          <div class="lk-bar qz-prog" data-in aria-hidden="true"><i></i></div>
+          <h2 data-in style="--d:.1s">Which statement best describes you?</h2>
+          <div class="qz-opts" data-in style="--d:.25s">
+            <button type="button"><span>I prefer passive investing</span></button>
+            <button type="button"><span>I don&#x27;t mind learning</span></button>
+            <button type="button"><span>I enjoy analyzing opportunities</span></button>
+            <button type="button"><span>I like active involvement</span></button>
+            <button type="button"><span>I&#x27;m open to almost anything</span></button>
+          </div>
+        </div>
+      </section>
+      <!-- 8. What is your primary financial goal? -->
+      <section class="rl-p rl-paper rl-wide" data-qz="what_is_your_primary_financial_goal">
+        <div class="rl-in">
+          <span class="rl-eyebrow" data-in data-qz-count></span>
+          <div class="lk-bar qz-prog" data-in aria-hidden="true"><i></i></div>
+          <h2 data-in style="--d:.1s">What is your primary financial goal?</h2>
+          <div class="qz-opts" data-in style="--d:.25s">
+            <button type="button"><span>Build long-term wealth</span></button>
+            <button type="button"><span>Generate passive income</span></button>
+            <button type="button"><span>Learn a high-income skill</span></button>
+            <button type="button"><span>Diversify my investments</span></button>
+            <button type="button"><span>Retire earlier</span></button>
+            <button type="button"><span>Protect against inflation</span></button>
+          </div>
+        </div>
+      </section>
+      <!-- 9. Have you invested before? -->
+      <section class="rl-p rl-night rl-wide" data-qz="have_you_invested_before">
+        <div class="rl-in">
+          <span class="rl-eyebrow" data-in data-qz-count></span>
+          <div class="lk-bar qz-prog" data-in aria-hidden="true"><i></i></div>
+          <h2 data-in style="--d:.1s">Have you invested before?</h2>
+          <div class="qz-opts" data-in style="--d:.25s">
+            <button type="button"><span>Never</span></button>
+            <button type="button"><span>A little</span></button>
+            <button type="button"><span>Some experience</span></button>
+            <button type="button"><span>Experienced</span></button>
+            <button type="button"><span>Very experienced</span></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. Analyzing, then the form (the dock) -->
+      <section class="rl-p rl-night rl-wide qz-proc" aria-label="Your results">
+        <div class="rl-in">
+          <div class="qz-spin" aria-hidden="true"></div>
+          <h2 class="qz-proc-h">Analyzing your responses...</h2>
+          <p class="ciq-proc-p">Comparing your goals, timeline, available capital, experience, and preferred style to match your next step.</p>
+          <div class="qz-bar" aria-hidden="true"><i></i></div>
+          <p class="qz-ready">Your results are ready.</p>
+          <div class="qz-go ciq-see"><button type="button" class="rl-btn" data-qz-see>See my results</button></div>
+        </div>
+      </section>
+
+    </div>
+
+    <nav class="rl-dots" aria-label="Screens"></nav>
+    <button type="button" class="rl-cta" data-qz-see>See my results</button>
+    <div class="rl-arrows"><button type="button" data-go="-1" aria-label="Previous screen"><svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg></button><button type="button" data-go="1" aria-label="Next screen"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button></div>
+  </div>
+  <!-- JOE'S FORM: one box at a time (full name, then email, then phone, then the consent and the button). quiz.js fills the
+       consent line from the page's own and sends it, with the answers, to /_submit; then the results page. -->
+  <div class="qz-ov" hidden>
+    <div class="qz-card" role="dialog" aria-modal="true" aria-labelledby="qz-form-title">
+      <button type="button" class="qz-x" aria-label="Close" data-qz-close><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <form class="qz-form" novalidate>
+        <h2 id="qz-form-title">Where should we send your free customized investment options report?</h2>
+        <label class="qz-f"><span>Full name</span><input name="full_name" type="text" placeholder="First Last" autocomplete="name" required></label>
+        <label class="qz-f" data-qz-step="email" hidden><span>Email</span><input name="email" type="email" placeholder="you@email.com" autocomplete="email" inputmode="email" required></label>
+        <label class="qz-f" data-qz-step="phone" hidden><span>Phone</span><input name="phone" type="tel" placeholder="(555) 555-5555" autocomplete="tel" inputmode="tel" required></label>
+        <label class="qz-consent" data-qz-step="consent" hidden><input type="checkbox" name="consent_sms"><span class="qz-consent-t"></span></label>
+        <p class="qz-err" role="alert"></p>
+        <button type="submit" class="rl-btn qz-go-btn" data-qz-step="consent" hidden>See my results</button>
+      </form>
+    </div>
+  </div>
+</div>
+<script src="/_p/_shared/reel/v1/reel.js?v=5" defer></script>
+<script src="/_p/conectiv/c-investment-options/c-investment-quiz-reel-2/quiz.js?v=1" defer></script>

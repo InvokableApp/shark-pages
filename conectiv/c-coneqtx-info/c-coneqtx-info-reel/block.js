@@ -60,7 +60,7 @@ const GL=[
  ['card','Take control of your money','Budget, tackle debt and build credit.',[['mindset','Financial Navigator','Debt payoff + retirement plan.'],['mindset','Bill cutters','Bills negotiated down.'],['mindset','Credit tools','Restoration + monitoring.']]],
  ['plane','Travel more for less','More access. More travel. More life.',[['ocean','Travel portal','Flights, cruises, hotels (Pro).'],['ocean','Getaways','50 destinations for two (Pro).'],['ocean','Signature stay','7 nights, up to 4 people (Pro).']]],
  ['tag','Save every day','Cash back and deals on what you already buy.',[['vineyard','Card Link','Cash back at 80,000 merchants.'],['vineyard','Save Pro','Local deals app (Pro).']]]];
-document.getElementById('glTrack').innerHTML=GL.map(g=>`<div class="card goal"><span class="gi">${IC[g[0]]}</span><h3>${g[1]}</h3><p>${g[2]}</p><div class="gp">${g[3].map(p=>`<span><img class="ph" src="/_p/conectiv/c-coneqtx-info/c-coneqtx-info-reel/assets/${p[0]}.webp" alt="" loading="lazy"><span><b>${p[1]}</b><small>${p[2]}</small></span></span>`).join('')}</div><a class="btn gbtn" href="${SHOP}" target="_blank" rel="noopener">Explore Coneqtx →</a></div>`).join('');
+document.getElementById('glTrack').innerHTML=GL.map(g=>`<div class="card goal"><span class="gi">${IC[g[0]]}</span><h3>${g[1]}</h3><p>${g[2]}</p><div class="gp">${g[3].map(p=>`<span><img class="ph" src="/_p/conectiv/c-coneqtx-info/c-coneqtx-info-reel/assets/${p[0]}.webp" alt="" loading="lazy"><span><b>${p[1]}</b><small>${p[2]}</small></span></span>`).join('')}</div><a class="btn gbtn" href="${SHOP}" target="_blank" rel="noopener">Explore ConeqtX →</a></div>`).join('');
 
 
 // Trio video: plays the Vimeo player in place (falls back to a Vimeo link where outside players are blocked)
@@ -68,10 +68,10 @@ const FRAMED0=(()=>{try{return window.self!==window.top}catch(e){return true}})(
 const vmsg=(box,html)=>{if(box.querySelector('.vfb'))return;const d=document.createElement('div');d.className='vfb';d.innerHTML=html;box.appendChild(d)};
 const loadV=v=>{const id=v.dataset.vimeo;if(!id){vmsg(v,'Video coming soon');return}
   if(FRAMED){vmsg(v,'<p>Videos play on the live page. This preview blocks outside players.</p><a class="btn" href="https://vimeo.com/'+id+'" target="_blank" rel="noopener">Watch on Vimeo →</a>');return}
-  {const o=v.querySelector('iframe');if(o){if(v.classList.contains('live'))return;o.remove()}}v.classList.add('on');const f=document.createElement('iframe');f.src='https://player.vimeo.com/video/'+id+'?autoplay=1&title=0&byline=0&portrait=0';f.allow='autoplay; fullscreen; picture-in-picture';f.allowFullscreen=true;f.title='Coneqtx video';f.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0;z-index:4';v.appendChild(f)};
+  {const o=v.querySelector('iframe');if(o){if(v.classList.contains('live'))return;o.remove()}}v.classList.add('on');const f=document.createElement('iframe');f.src='https://player.vimeo.com/video/'+id+'?autoplay=1&title=0&byline=0&portrait=0';f.allow='autoplay; fullscreen; picture-in-picture';f.allowFullscreen=true;f.title='ConeqtX video';f.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0;z-index:4';v.appendChild(f)};
 /* v17: preload the Vimeo player under the thumbnail so the viewer's own tap starts it, which phones allow with sound */
 const vLive=v=>{if(FRAMED)return;const id=v.dataset.vimeo;if(!id||v.querySelector('iframe'))return;
-  const f=document.createElement('iframe');f.src='https://player.vimeo.com/video/'+id+'?title=0&byline=0&portrait=0&playsinline=1';f.allow='autoplay; fullscreen; picture-in-picture';f.allowFullscreen=true;f.title='Coneqtx video';f.className='vf';
+  const f=document.createElement('iframe');f.src='https://player.vimeo.com/video/'+id+'?title=0&byline=0&portrait=0&playsinline=1';f.allow='autoplay; fullscreen; picture-in-picture';f.allowFullscreen=true;f.title='ConeqtX video';f.className='vf';
   v.insertBefore(f,v.firstChild);let ok=false;const on=()=>v.classList.add('on');
   addEventListener('message',e=>{if(e.source!==f.contentWindow)return;let d=e.data;try{if(typeof d==='string')d=JSON.parse(d)}catch(_){return}
     if(d&&d.event==='ready'){ok=true;v.classList.add('live');f.contentWindow.postMessage(JSON.stringify({method:'addEventListener',value:'play'}),'*')}
@@ -86,7 +86,7 @@ const FRAMED=(()=>{try{return window.self!==window.top}catch(e){return true}})()
 document.querySelectorAll('.vid[data-src]').forEach(v=>{const go=()=>{if(v.classList.contains('on'))return;const el=document.createElement('video');el.src=v.dataset.src;el.controls=true;el.setAttribute('playsinline','');v.appendChild(el);v.classList.add('on');const p=el.play();p&&p.catch(()=>{})};v.addEventListener('click',go);v.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
 const candles=(n,seed)=>{let s='',y=56,r=seed;const rnd=()=>{r=(r*9301+49297)%233280;return r/233280};const w=120/n;for(let i=0;i<n;i++){const d=(rnd()-.56)*11,o=y,c=Math.max(8,Math.min(62,y+d)),up=c<o,hi=Math.min(o,c)-2-rnd()*5,lo=Math.max(o,c)+2+rnd()*5,x=w*i+w/2,col=up?'#1EC8D8':'#5B648F';s+=`<line x1="${x}" x2="${x}" y1="${hi.toFixed(1)}" y2="${lo.toFixed(1)}" stroke="${col}" stroke-width=".8"/><rect x="${(x-w*.3).toFixed(1)}" y="${Math.min(o,c).toFixed(1)}" width="${(w*.6).toFixed(1)}" height="${Math.max(1.5,Math.abs(c-o)).toFixed(1)}" rx=".6" fill="${col}"/>`;y=c}return s};
 document.querySelectorAll('svg.cdl').forEach((e,i)=>e.innerHTML=candles(18,7+i*13));
-document.querySelectorAll('.ytv[data-yt]').forEach(a=>a.addEventListener('click',e=>{if(FRAMED||a.classList.contains('on'))return;e.preventDefault();a.classList.add('on');const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+a.dataset.yt+'?autoplay=1&rel=0&playsinline=1';f.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';f.allowFullscreen=true;f.title='Coneqtx full overview';a.appendChild(f)}));
+document.querySelectorAll('.ytv[data-yt]').forEach(a=>a.addEventListener('click',e=>{if(FRAMED||a.classList.contains('on'))return;e.preventDefault();a.classList.add('on');const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+a.dataset.yt+'?autoplay=1&rel=0&playsinline=1';f.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';f.allowFullscreen=true;f.title='ConeqtX full overview';a.appendChild(f)}));
 for(const car of document.querySelectorAll('.car')){
   const tr=car.querySelector('.track'),cnt=car.querySelector('.count'),bs=car.querySelectorAll('.ctl button'),cards=[...tr.children];
   const idx=()=>{const w=(cards[0].offsetWidth||1)+14;return Math.min(cards.length-1,Math.round(tr.scrollLeft/w))};
@@ -160,7 +160,7 @@ const Q=[
  {k:'time',t:'How much time could you give it each week?',o:[['few','⏱️','A few minutes'],['hour','🕐','An hour or two'],['more','📅','A few hours'],['daily','🔥','Some every day']]},
  {k:'xtra',t:'What else sounds good?',h:'Pick any, or skip.',m:1,o:[['trip','🏝️','A getaway for two'],['deals','🍽️','Dining and shopping deals'],['credit','🧾','Better credit'],['scan','🔎','Advanced scanning tools']]}];
 const A={};let step=0,open=false,lastFocus=null;
-const rb=document.createElement('div');rb.className='rb';rb.setAttribute('role','dialog');rb.setAttribute('aria-modal','true');rb.setAttribute('aria-label','Build my Coneqtx plan');
+const rb=document.createElement('div');rb.className='rb';rb.setAttribute('role','dialog');rb.setAttribute('aria-modal','true');rb.setAttribute('aria-label','Build my ConeqtX plan');
 const back='<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 3L5 8l5 5"/></svg>',x='<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg>';
 rb.innerHTML=`<div class="rtop"><button class="ric" data-b aria-label="Back">${back}</button><div class="rbar"><i></i></div><button class="ric" data-x aria-label="Close">${x}</button></div><div class="rbody"></div>`;
 document.body.appendChild(rb);
@@ -185,19 +185,19 @@ function prog(){bar.style.width=(step>=Q.length?100:(step/Q.length)*100+6)+'%';b
 function render(){
  prog();
  if(step<Q.length){const q=Q[step],sel=q.m?(A[q.k]||[]):[A[q.k]];
-  body.innerHTML=`<div class="rstep"><p class="rq">QUESTION ${step+1} OF ${Q.length}</p><h3>${q.t}</h3>${q.h?`<p class="rhint">${q.h}</p>`:''}<div class="ropts">${q.o.map(o=>`<button class="ropt${sel.includes(o[0])?' sel':''}" data-v="${o[0]}" aria-pressed="${sel.includes(o[0])}"><span class="em" aria-hidden="true">${o[1]}</span>${o[2]}</button>`).join('')}</div>${q.m?`<button class="btn rnext">${(A[q.k]||[]).length?'Build my Coneqtx plan →':'Skip and build my plan →'}</button>`:''}</div>`;
+  body.innerHTML=`<div class="rstep"><p class="rq">QUESTION ${step+1} OF ${Q.length}</p><h3>${q.t}</h3>${q.h?`<p class="rhint">${q.h}</p>`:''}<div class="ropts">${q.o.map(o=>`<button class="ropt${sel.includes(o[0])?' sel':''}" data-v="${o[0]}" aria-pressed="${sel.includes(o[0])}"><span class="em" aria-hidden="true">${o[1]}</span>${o[2]}</button>`).join('')}</div>${q.m?`<button class="btn rnext">${(A[q.k]||[]).length?'Build my ConeqtX plan →':'Skip and build my plan →'}</button>`:''}</div>`;
   body.querySelector('.ropt')?.focus({preventScroll:true});return}
- if(step===Q.length){body.innerHTML='<div class="rload"><div class="rspin"></div><p>Building your Coneqtx plan…</p><small></small></div>';
+ if(step===Q.length){body.innerHTML='<div class="rload"><div class="rspin"></div><p>Building your ConeqtX plan…</p><small></small></div>';
   const m=['Matching your goals…','Checking your experience…','Building your plan…'],s=body.querySelector('small');let i=0;s.textContent=m[0];
   const t=setInterval(()=>{i++;if(i<m.length&&s.isConnected)s.textContent=m[i]},550);
   setTimeout(()=>{clearInterval(t);if(step===Q.length&&open){step++;render()}},1700);return}
  const L=plan(),names=L.map(r=>P[r.id][1]);
-  body.innerHTML=`<div class="rres"><p class="rq">YOUR CONEQTX PLAN</p><h3>Here’s your <em>Coneqtx plan.</em></h3><ul class="rlist${L.length>4?' five':''}">${L.map((r,n)=>`<li style="animation-delay:${.08+n*.12}s"><img class="ph" style="object-fit:cover" src="/_p/conectiv/c-coneqtx-info/c-coneqtx-info-reel/assets/${P[r.id][0]}.webp" alt=""><span><small>${r.when}</small><b>${P[r.id][1]}</b><span class="why">${r.why}</span></span><a href="${SHOP}" target="_blank" rel="noopener" aria-label="Explore ${P[r.id][1]}">Explore</a></li>`).join('')}</ul><div class="racts"><a class="btn p" href="${SHOP}" target="_blank" rel="noopener">Explore Coneqtx →</a><button class="btn s" type="button" data-msg>Send this to my team leader</button></div><button class="rredo">Start over</button><p class="rfda">Educational only, not financial advice. Items marked Pro need the Pro membership.</p></div>`;
+  body.innerHTML=`<div class="rres"><p class="rq">YOUR CONEQTX PLAN</p><h3>Here’s your <em>ConeqtX plan.</em></h3><ul class="rlist${L.length>4?' five':''}">${L.map((r,n)=>`<li style="animation-delay:${.08+n*.12}s"><img class="ph" style="object-fit:cover" src="/_p/conectiv/c-coneqtx-info/c-coneqtx-info-reel/assets/${P[r.id][0]}.webp" alt=""><span><small>${r.when}</small><b>${P[r.id][1]}</b><span class="why">${r.why}</span></span><a href="${SHOP}" target="_blank" rel="noopener" aria-label="Explore ${P[r.id][1]}">Explore</a></li>`).join('')}</ul><div class="racts"><a class="btn p" href="${SHOP}" target="_blank" rel="noopener">Explore ConeqtX →</a><button class="btn s" type="button" data-msg>Send this to my team leader</button></div><button class="rredo">Start over</button><p class="rfda">Educational only, not financial advice. Items marked Pro need the Pro membership.</p></div>`;
  body.querySelector('.racts a')?.focus({preventScroll:true});
 }
 body.addEventListener('click',e=>{const o=e.target.closest('.ropt');
  if(o){const q=Q[step],v=o.dataset.v;
-  if(q.m){const a=A[q.k]=A[q.k]||[],i=a.indexOf(v);i<0?a.push(v):a.splice(i,1);o.classList.toggle('sel');o.setAttribute('aria-pressed',o.classList.contains('sel'));body.querySelector('.rnext').textContent=a.length?'Build my Coneqtx plan →':'Skip and build my plan →'}
+  if(q.m){const a=A[q.k]=A[q.k]||[],i=a.indexOf(v);i<0?a.push(v):a.splice(i,1);o.classList.toggle('sel');o.setAttribute('aria-pressed',o.classList.contains('sel'));body.querySelector('.rnext').textContent=a.length?'Build my ConeqtX plan →':'Skip and build my plan →'}
   else{A[q.k]=v;body.querySelectorAll('.ropt').forEach(b=>b.classList.toggle('sel',b===o));setTimeout(()=>{step++;render()},220)}
   return}
  if(e.target.closest('.rnext')){step++;render();return}
@@ -213,7 +213,7 @@ document.addEventListener('keydown',e=>{if(!open)return;e.stopImmediatePropagati
  const show=(b,txt)=>{last=b;msg.textContent=txt;pop.classList.add('on');pop.querySelector('.ok').focus()};
  const close=()=>{pop.classList.remove('on');if(last)last.focus()};
  document.addEventListener('click',e=>{const b=e.target.closest('[data-pop]');if(b){show(b,b.dataset.pop);return}
-   const s=e.target.closest('[data-pop2]');if(s)show(s,'Got it! A team leader will reach out to you shortly via email / SMS to help you get started with Coneqtx.')});
+   const s=e.target.closest('[data-pop2]');if(s)show(s,'Got it! A team leader will reach out to you shortly via email / SMS to help you get started with ConeqtX.')});
  pop.querySelectorAll('.x,.ok').forEach(b=>b.addEventListener('click',close));
  pop.addEventListener('click',e=>{if(e.target===pop)close()});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&pop.classList.contains('on'))close()});}

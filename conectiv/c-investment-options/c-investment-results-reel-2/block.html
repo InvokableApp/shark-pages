@@ -1,0 +1,132 @@
+<!--
+  conectiv/c-investment-options/c-investment-results-reel-2
+  JOE'S "CONECTIV UPDATES" (Google Doc, 2026-12-17), a copy of c-investment-results-reel (which live serves, untouched) that only
+  migration 1592 points at (staging until Jeff's go):
+  - "SWIPE UP TO SEE OPTIONS" at the bottom of the first screen;
+  - bigger words on every screen ("the font size is really small", block.css -2 section);
+  - the other approaches show under the best fit without a click (no "See how the other approaches compare"), and no card
+    has a Learn more button;
+  - the Educational insights screen is gone;
+  - the last screen is Joe's: ConeqtX, and its button "Learn more about ConeqtX" opens the rep's own ConeqtX Product Info
+    Page through the step /c-investment-coneqtx-info (1592), which alerts the rep that the lead clicked out to it.
+  Below, the notes of the page it was copied from (the Learn more links, the foundations and "See your recommended next
+  step" are the parts Joe took off).
+  The Investment Options quiz's RESULTS page ("Your investment style overview") as a REEL, after the quiz reel, in the
+  quiz's look (D, Clinical calm, Conectiv's teal). Four screens, PLATFORM ONLY: the platform's /c-investment-confirmation
+  step points here (migration 0349). The native page's HTML is in platform/supabase/masters/steps.json.
+  ⚠️ EVERY WORD IS THE NATIVE PAGE'S, cut to fit, with ONE CORRECTION (GHL-TO-PLATFORM-SOP: facts match the funnel). The
+     native page was the same for everyone: a fixed "assessment" (Active-learning, Aggressive, 3–5 years, Experienced), a
+     paragraph that contradicted it ("moderate risk profile ... 5–10 year time horizon"), and twelve categories under
+     "RANKED FOR YOU" with fixed scores (83, 83, 80 ...). Here:
+       - the tiles show the visitor's OWN answers under the page's six labels (from the quiz reel, sessionStorage
+         "c-invest"; a tile with no answer stays hidden, and with none at all the tiles are not shown);
+       - the contradicting paragraph and the scores are left off;
+       - the twelve categories (the page's words: name, risk, time, horizon, "Often chosen by ...", Learn More to
+         investor.gov and the rest): ONE best fit is shown, scored on all the visitor's answers (block.js), and the
+         other eleven open under "See how the other approaches compare" (Jeff, 2026-10-16: "shouldnt this page only
+         show one style based on answers?"); with no answers (the page opened on its own) the row shows all twelve. Their advantages and drawbacks, and the nine-column comparison table, stay on
+         the native page: neither fits a phone screen.
+     Left off: the "Meridian" logo (neither Conectiv nor the rep).
+  ⚠️ THE ONE THING THIS PAGE ASKS FOR is the page's own: "See Your Recommended Next Step", to /c-financial-education-info.
+-->
+<div class="rl rl-look-calm csq ciq cir" data-pf-native data-pf-arrive="#F7FAFC">
+  <div class="rl-frame">
+    <div class="rl-track">
+
+      <!-- 1. PAPER: the assessment, and the visitor's own answers -->
+      <section class="rl-p rl-paper rl-wide cir-top">
+        <div class="rl-in">
+          <span class="lk-tag" data-in>Your assessment</span>
+          <h1 class="rl-type">Your investment style overview<span data-if-name>, {{contact.first_name}}</span></h1>
+          <dl class="cir-tiles" data-in style="--d:.25s" hidden>
+            <div data-ans="which_statement_best_describes_you" hidden><dt>Preferred style</dt><dd></dd></div>
+            <div data-ans="how_comfortable_are_you_with_investment_risk" hidden><dt>Risk profile</dt><dd></dd></div>
+            <div data-ans="how_soon_would_you_like_your_investments_to_begin_producing_meaningful_returns" hidden><dt>Time horizon</dt><dd></dd></div>
+            <div data-ans="how_much_disposable_income_could_you_realistically_invest_each_month" hidden><dt>Capital availability</dt><dd></dd></div>
+            <div data-ans="how_much_time_can_you_realistically_dedicate_each_week_some_strategies_are_more_handson_than_others" hidden><dt>Learning preference</dt><dd></dd></div>
+            <div data-ans="have_you_invested_before" hidden><dt>Experience</dt><dd></dd></div>
+          </dl>
+          <p class="rl-fine" data-in style="--d:.35s">This assessment is intended for educational purposes only. It is not financial advice or a recommendation
+            to buy, sell, or invest in any specific asset. Always perform your own research and/or consult a qualified financial
+            professional before making investment decisions.</p>
+          <div class="rl-hint rl-gift cir-swipe"><span class="rl-gift-word">Swipe up to see options</span><span class="rl-gift-ar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg><svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg></span></div>
+        </div>
+      </section>
+
+      <!-- 2. TINT: the categories, a sideways row -->
+      <section class="rl-p rl-tint rl-wide cir-cats-s">
+        <div class="rl-in">
+          <span class="rl-eyebrow" data-in data-best-label="Your best fit">Best-fit investment categories</span>
+          <p class="cir-sub" data-in style="--d:.1s">Every investment type carries its own risks. There is no universally “best” investment, these are simply
+            approaches that could align with your responses.</p>
+          <!-- the visitor's best fit, picked from all their answers by block.js; the rest are on the next screen -->
+          <div class="cir-best" data-in style="--d:.2s" hidden></div>
+        </div>
+      </section>
+
+      <!-- 2b. PAPER: the other approaches, right under the best fit, no click (Joe, 2026-12-17) -->
+      <section class="rl-p rl-paper rl-wide cir-cats-s cir-others-s">
+        <div class="rl-in">
+          <span class="rl-eyebrow cir-others" data-in>How the other approaches compare</span>
+          <div class="rl-cards cir-cats" data-in style="--d:.2s">
+            <div class="cir-cat" data-risk="4" data-time="2"><h3>Cryptocurrency</h3>
+              <dl><div><dt>Risk</dt><dd>Very High</dd></div><div><dt>Time</dt><dd>Moderate</dd></div><div><dt>Horizon</dt><dd>Variable</dd></div></dl>
+              <p>Often chosen by investors with high risk tolerance and interest in emerging technology.</p></div>
+            <div class="cir-cat" data-risk="3" data-time="3"><h3>Options Trading</h3>
+              <dl><div><dt>Risk</dt><dd>High</dd></div><div><dt>Time</dt><dd>High</dd></div><div><dt>Horizon</dt><dd>Short–Med</dd></div></dl>
+              <p>Often explored by experienced investors comfortable with complex instruments.</p></div>
+            <div class="cir-cat" data-risk="2.5" data-time="2"><h3>Stock Market Investing</h3>
+              <dl><div><dt>Risk</dt><dd>Med–High</dd></div><div><dt>Time</dt><dd>Moderate</dd></div><div><dt>Horizon</dt><dd>Med–Long</dd></div></dl>
+              <p>Often chosen by investors comfortable with market swings who enjoy following companies.</p></div>
+            <div class="cir-cat" data-risk="4" data-time="3"><h3>Forex Trading</h3>
+              <dl><div><dt>Risk</dt><dd>Very High</dd></div><div><dt>Time</dt><dd>High</dd></div><div><dt>Horizon</dt><dd>Short</dd></div></dl>
+              <p>Often researched by very active traders with time for analysis and risk management.</p></div>
+            <div class="cir-cat" data-risk="2" data-time="3"><h3>Real Estate Investing</h3>
+              <dl><div><dt>Risk</dt><dd>Medium</dd></div><div><dt>Time</dt><dd>High</dd></div><div><dt>Horizon</dt><dd>Long</dd></div></dl>
+              <p>Often chosen by investors with capital and interest in hands-on ownership.</p></div>
+            <div class="cir-cat" data-risk="2" data-time="1"><h3>Dividend Investing</h3>
+              <dl><div><dt>Risk</dt><dd>Medium</dd></div><div><dt>Time</dt><dd>Low</dd></div><div><dt>Horizon</dt><dd>Long</dd></div></dl>
+              <p>Often chosen by investors seeking income alongside long-term growth.</p></div>
+            <div class="cir-cat" data-risk="4" data-time="4"><h3>Starting or Buying a Business</h3>
+              <dl><div><dt>Risk</dt><dd>Very High</dd></div><div><dt>Time</dt><dd>Very High</dd></div><div><dt>Horizon</dt><dd>Long</dd></div></dl>
+              <p>Often chosen by those with entrepreneurial interests and long time horizons.</p></div>
+            <div class="cir-cat" data-risk="1.5" data-time="3"><h3>Investing in Your Own Skills/Education</h3>
+              <dl><div><dt>Risk</dt><dd>Low–Med</dd></div><div><dt>Time</dt><dd>High</dd></div><div><dt>Horizon</dt><dd>Medium to Long</dd></div></dl>
+              <p>Often chosen by those seeking to increase income before deploying capital.</p></div>
+            <div class="cir-cat" data-risk="2" data-time="0"><h3>REITs</h3>
+              <dl><div><dt>Risk</dt><dd>Medium</dd></div><div><dt>Time</dt><dd>Very Low</dd></div><div><dt>Horizon</dt><dd>Medium to Long</dd></div></dl>
+              <p>Often chosen by investors wanting real estate exposure with minimal effort.</p></div>
+            <div class="cir-cat" data-risk="1.5" data-time="0"><h3>Precious Metals</h3>
+              <dl><div><dt>Risk</dt><dd>Low–Med</dd></div><div><dt>Time</dt><dd>Very Low</dd></div><div><dt>Horizon</dt><dd>Long</dd></div></dl>
+              <p>Often chosen by investors focused on diversification and inflation-related concerns.</p></div>
+            <div class="cir-cat" data-risk="1" data-time="0"><h3>High-Yield Savings &amp; Fixed Income</h3>
+              <dl><div><dt>Risk</dt><dd>Low</dd></div><div><dt>Time</dt><dd>Very Low</dd></div><div><dt>Horizon</dt><dd>Short to Medium</dd></div></dl>
+              <p>Often chosen by investors prioritizing stability or short-term goals.</p></div>
+            <div class="cir-cat" data-risk="2" data-time="0"><h3>Index Funds &amp; ETFs</h3>
+              <dl><div><dt>Risk</dt><dd>Medium</dd></div><div><dt>Time</dt><dd>Very Low</dd></div><div><dt>Horizon</dt><dd>Long</dd></div></dl>
+              <p>Often chosen by investors seeking a hands-off, diversified approach.</p></div>
+          </div>
+          <div class="rl-cards-cue" data-in style="--d:.3s" aria-hidden="true">1 of 12<svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></div>
+        </div>
+      </section>
+
+      <!-- 3. PAPER: Joe's next step, ConeqtX (Joe's words, 2026-12-17) -->
+      <section class="rl-p rl-paper rl-wide cir-next">
+        <div class="rl-in">
+          <h2 class="cir-next-h" data-in>Get the guidance and educational support you need with our #1 recommended platform, CONEQTX.</h2>
+          <p class="cir-lede" data-in style="--d:.1s">A financial education, travel and lifestyle platform. Learn the markets with live educators and 479 Academy
+            videos, take control of your money with debt, credit and budgeting tools, earn cash back, and travel for less, all in one
+            membership.</p>
+          <div class="rl-btns" data-in style="--d:.2s"><a class="rl-btn" href="/c-investment-coneqtx-info">Learn more about ConeqtX</a></div>
+          <p class="rl-fine" data-in style="--d:.3s">Educational purposes only. This tool does not provide financial, legal, or tax advice.</p>
+        </div>
+      </section>
+
+    </div>
+
+    <nav class="rl-dots" aria-label="Screens"></nav>
+    <a class="rl-cta" href="/c-investment-coneqtx-info">Learn more about ConeqtX</a>
+    <div class="rl-arrows"><button type="button" data-go="-1" aria-label="Previous screen"><svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg></button><button type="button" data-go="1" aria-label="Next screen"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button></div>
+  </div>
+</div>
+<script src="/_p/_shared/reel/v1/reel.js?v=5" defer></script>

@@ -40,7 +40,7 @@ const candles=(n,seed)=>{let s='',y=56,r=seed;const rnd=()=>{r=(r*9301+49297)%23
     s+=`<line x1="${x}" x2="${x}" y1="${hi.toFixed(1)}" y2="${lo.toFixed(1)}" stroke="${col}" stroke-width=".8"/><rect x="${(x-w*.3).toFixed(1)}" y="${Math.min(o,c).toFixed(1)}" width="${(w*.6).toFixed(1)}" height="${Math.max(1.5,Math.abs(c-o)).toFixed(1)}" rx=".6" fill="${col}"/>`;y=c}
   return s};
 document.querySelectorAll('svg.cdl').forEach((e,i)=>e.innerHTML=candles(18,7+i*13));
-document.querySelectorAll('.ytv[data-yt]').forEach(a=>a.addEventListener('click',e=>{if(FRAMED||a.classList.contains('on'))return;e.preventDefault();a.classList.add('on');const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+a.dataset.yt+'?autoplay=1&rel=0&playsinline=1';f.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';f.allowFullscreen=true;f.title='Coneqtx full overview';a.appendChild(f)}));
+document.querySelectorAll('.ytv[data-yt]').forEach(a=>a.addEventListener('click',e=>{if(FRAMED||a.classList.contains('on'))return;e.preventDefault();a.classList.add('on');const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+a.dataset.yt+'?autoplay=1&rel=0&playsinline=1';f.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';f.allowFullscreen=true;f.title='ConeqtX full overview';a.appendChild(f)}));
 {const pop=document.getElementById('pop'),msg=document.getElementById('popM');let last=null;
  const close=()=>{pop.classList.remove('on');if(last)last.focus()};
  document.querySelectorAll('[data-pop]').forEach(b=>b.addEventListener('click',()=>{last=b;msg.textContent=b.dataset.pop;pop.classList.add('on');pop.querySelector('.ok').focus()}));
@@ -67,12 +67,12 @@ const GL=[
  ['spark','Skincare','A simple routine, morning to night.',[['amplify','AMPLIFY','Daily facial serum.'],['glow','GLOW','Instant firming serum.'],['infuse','INFUSE','Nightly moisturizer.']],'mlw'],
  ['money','Your money','Learn, save and level up your finances.',[['cx','Live sessions','Learn from educators who trade daily.'],['cx','Travel + savings','Discounted travel and dining.'],['cx','Money Flow','Budgeting, debt and credit tools.']],'cx']];
 const CXI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M7 15l4-4 3 3 6-7"/></svg>';
-document.getElementById('glTrack').innerHTML=GL.map(g=>`<div class="card goal"><span class="gi">${IC[g[0]]}</span><h3>${g[1]}</h3><p>${g[2]}</p><div class="gp">${g[3].map(p=>p[0]==='cx'?`<span class="gcx"><i>${CXI}</i><span><b>${p[1]}</b><small>${p[2]}</small></span></span>`:`<span><img src="/_p/conectiv/c-what-is-conectiv/what-is-conectiv-reel/assets/${p[0]}.webp" alt="" loading="lazy"><span><b>${p[1]}</b><small>${p[2]}</small></span></span>`).join('')}</div><a class="btn gbtn" href="${g[4]==='cx'?'/c-coneqtx-info-shop':SHOP}" target="_blank" rel="noopener">${g[4]==='cx'?'Explore Coneqtx →':'Shop now →'}</a></div>`).join('');
+document.getElementById('glTrack').innerHTML=GL.map(g=>`<div class="card goal"><span class="gi">${IC[g[0]]}</span><h3>${g[1]}</h3><p>${g[2]}</p><div class="gp">${g[3].map(p=>p[0]==='cx'?`<span class="gcx"><i>${CXI}</i><span><b>${p[1]}</b><small>${p[2]}</small></span></span>`:`<span><img src="/_p/conectiv/c-what-is-conectiv/what-is-conectiv-reel/assets/${p[0]}.webp" alt="" loading="lazy"><span><b>${p[1]}</b><small>${p[2]}</small></span></span>`).join('')}</div><a class="btn gbtn" href="${g[4]==='cx'?'/c-coneqtx-info-shop':SHOP}" target="_blank" rel="noopener">${g[4]==='cx'?'Explore ConeqtX →':'Shop now →'}</a></div>`).join('');
 
 const RS=[
  ['TWO MASSIVE MARKETS','Health and wealth','People spend on their health and their money every single month. You\'re not creating demand. It\'s already there.'],
  ['RESIDUAL COMMISSIONS','Paid for the life of the customer','When a customer buys today, you earn. When they buy again months from now, you earn again.'],
- ['PHYSICAL + DIGITAL','Two vehicles, one engine','Share MyLife Wellness, Coneqtx, or both. Find the route that makes sense for you.'],
+ ['PHYSICAL + DIGITAL','Two vehicles, one engine','Share MyLife Wellness, ConeqtX, or both. Find the route that makes sense for you.'],
  ['DAILY-USE PRODUCTS','Things that get used up','Coffee, energy, sleep and skincare run out, so customers come back and re-order.'],
  ['BUILT FOR ANYONE','From 18 to 80','No matter your age, how big your social following is, or if you have none at all, this opportunity is open to everyone.'],
  ['BUILT FOR BUSY PEOPLE','Build it on your terms','Build at your own pace, around your job and family. Work from your phone, and let the system make it easier.']];
@@ -141,3 +141,4 @@ document.addEventListener('keydown',e=>{if(e.target.closest('.track'))return;con
   if(['ArrowDown','PageDown',' '].includes(e.key))j=i+1;if(['ArrowUp','PageUp'].includes(e.key))j=i-1;
   if(j>=0&&j<secs.length){e.preventDefault();secs[j].scrollIntoView({behavior:'smooth'})}});
 }
+{const pl=document.querySelector('#cx .pls'),ds=[...document.querySelectorAll('#cx .pdots i')];if(pl&&ds.length){pl.addEventListener('scroll',()=>{const cs=[...pl.children];let k=0,best=1e9;cs.forEach((c,n)=>{const d=Math.abs(c.offsetLeft-pl.offsetLeft-pl.scrollLeft);if(d<best){best=d;k=n}});ds.forEach((d,n)=>d.classList.toggle('on',n===k))},{passive:true})}}
