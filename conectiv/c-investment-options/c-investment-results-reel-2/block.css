@@ -124,3 +124,15 @@
   .cir-cats-s .cir-best .cir-cat h3{ font-size:28px; }
   .cir .cir-cats > *{ flex:0 0 270px; }
 }
+
+/* Joe 2026-12-17: the sticky button at the top of every screen, on one line at every width; each screen's words start below it */
+.cir .cir-stick{ position:absolute; top:0; left:0; right:0; z-index:30; display:flex; justify-content:center;
+  padding:10px 12px; padding-top:max(10px, env(safe-area-inset-top)); background:#F7FAFC; border-bottom:1px solid #dfe9ec; }
+.cir .cir-stick-btn{ display:block; width:100%; max-width:520px; text-align:center; padding:12px 10px; border-radius:999px;
+  background:var(--teal); color:#fff; font:700 clamp(12.5px, 3.7vw, 15px)/1.2 var(--sans); white-space:nowrap;
+  text-decoration:none; box-shadow:0 4px 14px rgba(20,60,70,.18); }
+.cir .cir-stick-btn:hover{ filter:brightness(1.07); }
+.cir .rl-p .rl-in{ padding-top:76px; }
+@media (max-height:700px){ .cir .cir-stick{ padding-top:max(7px, env(safe-area-inset-top)); padding-bottom:7px; }
+  .cir .cir-stick-btn{ padding:10px; } .cir .rl-p .rl-in{ padding-top:62px; } }
+@media (min-width:701px){ .cir .cir-stick-btn{ max-width:440px; font-size:16px; } .cir .rl-p .rl-in{ padding-top:92px; } }
