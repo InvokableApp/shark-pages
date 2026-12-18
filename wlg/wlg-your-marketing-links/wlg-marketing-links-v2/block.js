@@ -14,6 +14,13 @@ var SYS = {
   domainCv: 'wlg_main_url',
   howtoDomainCv: 'wlg_main_url',
   groups: [
+    /* Every rep, licensed or not (Joe 2026-12-18: "a one pager that explains the Worre Life Group ... invites people to get on
+       a live session"): the opportunity page, platform migration 1661. */
+    { label:"The business", items:[
+      { slug:"wlg-opportunity-overview", icon:"users", platformOnly:true,
+        name:"Opportunity Overview",
+        tease:"Why insurance, why Worre Life Group, and this week's call",
+        desc:"A swipe-through page for anyone curious about the work: why life insurance is worth a look, why Worre Life Group, how people get licensed, and a button to join this week's opportunity call. When someone taps to talk or to get started you get an alert." } ] },
     /* Only reps who gave a license number at setup (needs: platform 1650 and 1657, rep-hub.mjs): the cards and the pages. */
     { label:"Life insurance", needs:"wlg_license_number", items:[
       { slug:"wlg-funeral-cost", icon:"quiz", platformOnly:true,
