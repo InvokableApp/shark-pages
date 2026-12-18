@@ -139,6 +139,7 @@
   var ran = false;
   function runMatch() {
     if (ran) return; ran = true;
+    if (match.querySelector(".qz-b-stage")) return runOptionB();
     var lis = [].slice.call(match.querySelectorAll(".qz-ticks li")), n = 0;
     lis[0].classList.add("is-active");
     var t = setInterval(function () {
@@ -147,6 +148,50 @@
       match.style.setProperty("--qz-ring", String(Math.min(n, 3) / 3));
       if (n >= 3) { clearInterval(t); setTimeout(function () { match.classList.add("is-ready"); }, 700); }
     }, 1000);
+  }
+
+  /* JOE'S "OPTION B" (2026-12-18, block.html section 12): about 11 seconds. 1. their answers type in, each with a check;
+   * 2. the grid lights in waves; 3. six cards pulse, one glows, "Match found"; 4. the brand card fills. Then every row is
+   * ticked, the line under the heading says it's ready, and "See my match" shows. Reduced motion: the end, at once. */
+  function runOptionB() {
+    var P = [].slice.call(match.querySelectorAll(".qz-b-p")), R = [].slice.call(match.querySelectorAll(".qz-b-rows li"));
+    var sub = match.querySelector(".qz-b-sub");
+    [].forEach.call(match.querySelectorAll(".qz-b-grid i"), function (c, i) { c.style.setProperty("--c", i % 10); c.style.setProperty("--r", Math.floor(i / 10)); });
+    [].forEach.call(match.querySelectorAll(".qz-b-cards i"), function (c, i) { c.style.setProperty("--n", i); });
+    // Each line shows the answer as they saw it (the picked button's words), else the saved one.
+    var lines = [].slice.call(match.querySelectorAll(".qz-b-p1 li")).map(function (li) {
+      var q = li.getAttribute("data-qz-from"), b = root.querySelector('[data-qz="' + q + '"] .qz-opts button.is-picked');
+      return { li: li, v: li.querySelector(".qz-b-v"), text: ((b && b.textContent) || answers[q] || "").replace(/\s+/g, " ").trim() };
+    });
+    function phase(i) { P.forEach(function (p, k) { p.classList.toggle("is-on", k === i); }); }
+    function row(i, state) { if (R[i]) { R[i].classList.remove("is-active"); R[i].classList.add(state); } }
+    function found() { var r = R[2]; if (r && r.getAttribute("data-qz-done")) r.textContent = r.getAttribute("data-qz-done"); if (r) r.classList.add("is-found"); }
+    function end() {
+      P.forEach(function (p, k) { p.classList.toggle("is-on", k === P.length - 1); });
+      P[2] && P[2].classList.add("is-won");
+      lines.forEach(function (l) { l.v.textContent = l.text; l.li.classList.add("is-done"); });
+      R.forEach(function (r, i) { r.classList.remove("is-active"); r.classList.add("is-done"); });
+      found();
+      if (sub && sub.getAttribute("data-qz-done")) sub.textContent = sub.getAttribute("data-qz-done");
+      match.classList.add("is-ready");
+    }
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return end();
+    var at = 0;
+    function later(ms, fn) { at += ms; setTimeout(fn, at); }
+    // 1. Analyzing: each answer types in (about 3 seconds in all), then its check.
+    phase(0); R[0] && R[0].classList.add("is-active");
+    lines.forEach(function (l) {
+      var chars = Array.from(l.text), step = Math.max(12, Math.min(28, 700 / Math.max(chars.length, 1)));
+      later(250, function () {
+        var k = 0, t = setInterval(function () { l.v.textContent += chars[k++] || ""; if (k >= chars.length) { clearInterval(t); l.li.classList.add("is-done"); } }, step);
+      });
+      at += chars.length * step;
+    });
+    later(450, function () { row(0, "is-done"); phase(1); R[1] && R[1].classList.add("is-active"); });   // 2. Scanning
+    later(2400, function () { row(1, "is-done"); phase(2); R[2] && R[2].classList.add("is-active"); });  // 3. Matching
+    later(1700, function () { P[2] && P[2].classList.add("is-won"); });
+    later(700, function () { row(2, "is-done"); found(); phase(3); R[3] && R[3].classList.add("is-active"); });   // 4. Fetching
+    later(2500, function () { end(); });
   }
   if (match) new MutationObserver(function () { if (match.classList.contains("is-on")) runMatch(); })
     .observe(match, { attributes: true, attributeFilter: ["class"] });
