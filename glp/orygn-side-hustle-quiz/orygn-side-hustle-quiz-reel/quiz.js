@@ -225,7 +225,7 @@
     // (data-qz-match on .qz-sent), so each system's copy of this quiz says its own industry; GLP\u20111 in it never breaks.
     var match = sent.getAttribute("data-qz-match") || "opportunity that fits you.";
     var parts = [[first + ", we\u2019ve matched you with an ", false], [match, true]];
-    if (page) parts.push(["\n\nClick the button below now to view the one-pager that includes short videos." + (emailed ? "" : " \ud83d\udc47"), false]);
+    if (page) parts.push(["\n\nClick the button below now to view the one\u2011pager that includes short videos." + (emailed ? "" : " \ud83d\udc47"), false]);
     if (emailed) parts.push(["\n\nBe sure to check your email for additional information." + (page ? " \ud83d\udc47" : ""), false]);
     if (!page) parts.push(["\n\nSomeone will reach out to you about it.", false]);
     form.hidden = true; sent.hidden = false;
