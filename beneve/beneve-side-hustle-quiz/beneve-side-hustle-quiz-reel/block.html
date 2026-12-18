@@ -64,9 +64,11 @@
 .qz-b-stage{ position:relative; height:184px; margin:20px 0 0; background:#fff; border:2px solid var(--line); border-radius:18px; overflow:hidden; text-align:left; }
 .qz-b-p{ position:absolute; inset:0; padding:18px; margin:0; opacity:0; transform:translateY(8px); transition:opacity .35s ease,transform .35s ease; }
 .qz-b-p.is-on{ opacity:1; transform:none; }
-.qz-b-p1{ list-style:none; display:flex; flex-direction:column; justify-content:center; gap:12px; }
-.qz-b-p1 li{ display:grid; grid-template-columns:118px 1fr 22px; align-items:center; gap:10px; font:500 15px var(--sans); }
-.qz-b-k{ color:var(--grey); font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; }
+.qz-b-p1{ list-style:none; display:flex; flex-direction:column; justify-content:center; gap:10px; }
+.qz-b-p1 li{ display:grid; grid-template-columns:1fr 24px; grid-template-areas:"k ck" "v ck"; align-items:center; column-gap:12px; row-gap:1px; font:500 15px var(--sans); }
+.qz-b-k{ grid-area:k; color:var(--grey); font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; }
+.qz-b-v{ grid-area:v; }
+.qz-b-ck{ grid-area:ck; }
 .qz-b-v{ color:var(--ink); font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-height:20px; }
 .qz-b-ck{ width:22px; height:22px; border-radius:50%; background:var(--cta); color:#fff; display:flex; align-items:center; justify-content:center; transform:scale(0); transition:transform .25s ease; }
 .qz-b-p1 li.is-done .qz-b-ck{ transform:scale(1); }
@@ -97,7 +99,7 @@
 .qz-b-rows li.is-done::before{ border:0; background:var(--cta) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/12px no-repeat; }
 .qz-b-rows li.is-found{ background:var(--tint); color:var(--ink); font-weight:800; }
 .qz-b .qz-ready-box{ margin-top:18px; }
-@media (max-height:740px){ .qz-b-stage{ height:150px; margin-top:12px; } .qz-b-p1{ gap:6px; } .qz-b-rows{ margin-top:10px; gap:2px; } .qz-b-rows li{ padding:6px 12px; } .qz-b .qz-ready-box{ margin-top:10px; } }
+@media (max-height:740px){ .qz-b-stage{ height:160px; margin-top:12px; } .qz-b-p1{ gap:4px; } .qz-b-rows{ margin-top:10px; gap:2px; } .qz-b-rows li{ padding:6px 12px; } .qz-b .qz-ready-box{ margin-top:10px; } }
 @media (prefers-reduced-motion: reduce){ .qz-b *{ animation:none !important; transition:none !important; } }
 </style>
 <div class="rl rl-match rl-opp" data-pf-native data-qz-count-t="Question {n} of {total}" data-qz-sending="Sending..." data-qz-fail="Something went wrong. Please try again." data-qz-old="sh_">
