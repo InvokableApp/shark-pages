@@ -220,16 +220,14 @@
     var raw = String(name || "").split(/\s+/)[0] || "";
     var first = raw ? raw.charAt(0).toUpperCase() + raw.slice(1) : "Great news";
     var page = go && !/^\/thanks\b/.test(go) ? go : "";
-    // JOE'S WORDS (his picture, 2026-12-18): the $60 billion GLP-1 line, and the button "View the opportunity info".
-    var parts = [
-      [emailed ? first + ", we’ve emailed you the opportunity info. If you don’t see it, check your spam folder.\n\n"
-               : first + ", your match is ready.\n\n", false],
-      // GLP\u20111: a hyphen that never breaks, so a phone never ends a line on "GLP-".
-      ["This opportunity is to work with a brand in the $60 billion GLP\u20111 category.", true],
-    ];
-    if (page) parts.push([emailed ? "\n\nCheck your email or click on the button below to view the one-pager and short videos that explain the opportunity right now. ↓"
-                                  : "\n\nClick on the button below to view the one-pager and short videos that explain the opportunity right now. ↓", false]);
-    else parts.push(["\n\nSomeone will reach out to you about it.", false]);
+    // JOE'S WORDS (his screenshot, 2026-12-18 8:43 AM ET): "we've matched you with an opportunity...", the bold from
+    // "opportunity" to the end of the line, then the button line and the email line. The bold line is the block's own
+    // (data-qz-match on .qz-sent), so each system's copy of this quiz says its own industry; GLP\u20111 in it never breaks.
+    var match = sent.getAttribute("data-qz-match") || "opportunity that fits you.";
+    var parts = [[first + ", we\u2019ve matched you with an ", false], [match, true]];
+    if (page) parts.push(["\n\nClick the button below now to view the one-pager that includes short videos." + (emailed ? "" : " \ud83d\udc47"), false]);
+    if (emailed) parts.push(["\n\nBe sure to check your email for additional information." + (page ? " \ud83d\udc47" : ""), false]);
+    if (!page) parts.push(["\n\nSomeone will reach out to you about it.", false]);
     form.hidden = true; sent.hidden = false;
     var p = sent.querySelector(".qz-typed"), view = sent.querySelector(".qz-view");
     if (page) view.href = page;
@@ -239,7 +237,7 @@
       if (k >= all.length) { clearInterval(t); p.classList.add("is-typed"); if (page) { view.hidden = false; view.classList.add("qz-rise"); } return; }
       nodes[k].textContent += all[k][at++] || "";
       if (at >= all[k].length) { k++; at = 0; }
-    }, 24);
+    }, 12);   // Joe 2026-12-18: "make the type out happen a little bit faster so they can read it" (was 24 ms a letter)
   }
 
   apply();
