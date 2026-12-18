@@ -219,7 +219,8 @@
     var parts = [
       [emailed ? first + ", we’ve emailed you the opportunity info. If you don’t see it, check your spam folder.\n\n"
                : first + ", your match is ready.\n\n", false],
-      ["This opportunity is to work with a brand in the $60 billion GLP-1 category.", true],
+      // GLP\u20111: a hyphen that never breaks, so a phone never ends a line on "GLP-".
+      ["This opportunity is to work with a brand in the $60 billion GLP\u20111 category.", true],
     ];
     if (page) parts.push([emailed ? "\n\nCheck your email or click on the button below to view the one-pager and short videos that explain the opportunity right now. ↓"
                                   : "\n\nClick on the button below to view the one-pager and short videos that explain the opportunity right now. ↓", false]);
