@@ -35,6 +35,11 @@
     // THE HOUSEHOLD (Joe, 2026-12-18): their spouse works, so the income asked is the household's.
     var hh = root.querySelector("[data-qz-household]");
     if (hh) { if (!hh.dataset.own) hh.dataset.own = hh.textContent; hh.textContent = flags.spouse ? hh.getAttribute("data-qz-household") : hh.dataset.own; }
+    // ...and its answers say "We earn" (Joe, 2026-12-18: "yes good call on \"we\""). The server's rule knows both wordings (1611).
+    [].forEach.call(root.querySelectorAll('[data-qz="Current income"] .qz-opts button span'), function (sp) {
+      if (!sp.dataset.own) sp.dataset.own = sp.textContent;
+      sp.textContent = flags.spouse ? sp.dataset.own.replace(/^I earn/, "We earn") : sp.dataset.own;
+    });
     var qs = screens.filter(function (s) { return s.hasAttribute("data-qz") && shown(s); });
     qs.forEach(function (s, i) {
       var e = s.querySelector("[data-qz-count]"); if (e) e.textContent = "Question " + (i + 1) + " of " + qs.length;
