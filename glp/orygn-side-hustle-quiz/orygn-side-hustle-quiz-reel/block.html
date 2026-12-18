@@ -48,7 +48,7 @@
   The answers ride with the form (window.__pfExtra, platform form.js) under readable names, so a rep's lead page shows
   them as they are. The dock stays hidden until the last screen, so nobody skips the questions.
 -->
-<div class="rl rl-match rl-opp" data-pf-native>
+<div class="rl rl-match rl-opp" data-pf-native data-qz-old="wfh_">
   <!-- THE SHARE PICTURE (Jeff 2026-12-14: "lets get share image on page"): the platform's link preview (og:image) is the
        block's first picture (render.mjs deriveMeta), so this one is first and never shown. Made from the cover's own words
        and colours, 1200x630, from _src/share-card.html (headless Chrome). A capture page's card sells the quiz, never a product. -->
@@ -65,7 +65,7 @@
           <h1 data-in style="--d:.1s">Looking For A Side Hustle Opportunity?</h1>
           <p data-in style="--d:.25s">Take this quick 60-second quiz and we'll match you with the opportunity that best fits your schedule and income goals. 💸</p>
           <div class="qz-go" data-in style="--d:.55s"><button type="button" class="rl-btn" data-qz-next>Start the quiz</button></div>
-          <p class="rl-fine" data-in style="--d:.65s">Helping you find the best way to earn from home. Results vary. The income and product results described are not typical and are not a guarantee of your results.</p>
+          <p class="rl-fine" data-in style="--d:.65s">Helping you find the best way to earn from home. {{custom_values.glp__income_disclaimer}}</p>
           <div class="rl-hint" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg><svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg></div>
         </div>
       </section>
@@ -212,4 +212,4 @@
 </div>
 <!-- The reel's moves, then the quiz's (both deferred, so in this order, before the platform builds the dock). -->
 <script src="/_p/_shared/reel/v1/reel.js?v=5" defer></script>
-<script src="/_p/glp/orygn-side-hustle-quiz/orygn-side-hustle-quiz-reel/quiz.js?v=5" defer></script>
+<script src="/_p/glp/orygn-side-hustle-quiz/orygn-side-hustle-quiz-reel/quiz.js?v=6" defer></script>

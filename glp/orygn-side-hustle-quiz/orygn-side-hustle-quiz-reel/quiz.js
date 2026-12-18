@@ -13,6 +13,9 @@
  * The answers are keyed by readable names, so a rep's lead page shows them as they are. */
 (function () {
   var root = document.querySelector(".rl-match");
+  // The old survey's field for each question (see the submit below).
+  var OLD = { "Which best describes you": "parent_status", "Currently employed": "employment", "What they do for work": "occupation",
+    "Hours a week": "time_per_week", "Main goal": "income_goal", "Target income in 90 days": "target_income", "Current income": "household_income" };
   if (!root) return;
   var track = root.querySelector(".rl-track");
   var screens = [].slice.call(root.querySelectorAll(".rl-p"));
@@ -193,8 +196,14 @@
       var data = { full_name: f.first_name.value.trim(), email: f.email.value.trim(), phone: f.phone.value.trim(),
         consent_sms: box && box.checked ? "on" : "", path: location.pathname, tz: tz() };
       if (token) data.cf_token = token;
+      // THE SYSTEM'S OWN ANSWER NAMES TOO (data-qz-old on the block: GLP wfh_, Conectiv con_sh_, Nueva nueva_sh_, Beneve sh_):
+      // the side hustle quiz this replaced saved its answers under those, and the rep's alert reads them ({{contact.wfh_*}},
+      // automation "Side Hustle Opportunity Quiz - Survey Completed (Warm Lead)"). The question names stay as well: the
+      // platform's no-Meta-Lead rule (steps.no_lead) reads "Current income" and "Currently employed".
+      var pre = root.getAttribute("data-qz-old"), old = {};
+      if (pre) Object.keys(OLD).forEach(function (k) { if (answers[k]) old[pre + OLD[k]] = answers[k]; });
       var r = await fetch("/_submit", { method: "POST", headers: { "content-type": "application/json" },
-        body: JSON.stringify(Object.assign({}, answers, data)) });
+        body: JSON.stringify(Object.assign({}, answers, old, data)) });
       var j = await r.json();
       if (!j.ok) throw new Error(j.error || "Something went wrong. Please try again.");
       // The Lead, with the id the server answered with (the same as the platform form's fireLead).
