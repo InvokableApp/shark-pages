@@ -22,6 +22,8 @@
   var answers = window.__pfExtra = {};
   var flags = { employed: false, single: false, high: false, spouse: false };
   var cfg = window.__PF__ || {};
+  // THE WORDS LIVE ON THE BLOCK (data-qz-*), so block.<lang>.html carries them translated; English if one is missing.
+  function word(el, k, dflt) { return (el && el.getAttribute(k)) || dflt; }
 
   // shown: hidden by a branch (data-qz-if), not by the floor below.
   function shown(s) { return !s.hidden || s.hasAttribute("data-qz-wait"); }
@@ -41,11 +43,11 @@
     // ...and its answers say "We earn" (Joe, 2026-12-18: "yes good call on \"we\""). The server's rule knows both wordings (1611).
     [].forEach.call(root.querySelectorAll('[data-qz="Current income"] .qz-opts button span'), function (sp) {
       if (!sp.dataset.own) sp.dataset.own = sp.textContent;
-      sp.textContent = flags.spouse ? sp.dataset.own.replace(/^I earn/, "We earn") : sp.dataset.own;
+      sp.textContent = flags.spouse ? (sp.getAttribute("data-qz-we") || sp.dataset.own.replace(/^I earn/, "We earn")) : sp.dataset.own;
     });
     var qs = screens.filter(function (s) { return s.hasAttribute("data-qz") && shown(s); });
     qs.forEach(function (s, i) {
-      var e = s.querySelector("[data-qz-count]"); if (e) e.textContent = "Question " + (i + 1) + " of " + qs.length;
+      var e = s.querySelector("[data-qz-count]"); if (e) e.textContent = word(root, "data-qz-count-t", "Question {n} of {total}").replace("{n}", i + 1).replace("{total}", qs.length);
       // JOE'S PROGRESS BAR (his question 8 design): above the eyebrow, filled to this question, "n/N" beside it.
       var bar = s.querySelector(".qz-prog");
       if (!bar) { bar = document.createElement("div"); bar.className = "qz-prog"; bar.setAttribute("aria-hidden", "true");
@@ -109,7 +111,10 @@
     var key = sec.getAttribute("data-qz");
     [].forEach.call(sec.querySelectorAll(".qz-opts button"), function (x) { x.classList.toggle("is-picked", x === b); });
     var title = b.querySelector(".qz-path-h b");
-    answers[key] = (title || b).textContent.replace(/\s+/g, " ").trim();
+    // THE ENGLISH VALUE (data-qz-value), whatever language the page is in: the rep's alert, the Meta rule (steps.no_lead)
+    // and the lead router read these words. The spouse's household answer is the "We earn" one.
+    var val = flags.spouse && b.hasAttribute("data-qz-value-we") ? b.getAttribute("data-qz-value-we") : b.getAttribute("data-qz-value");
+    answers[key] = val || (title || b).textContent.replace(/\s+/g, " ").trim();
     if (key === "Which best describes you") flags.single = b.hasAttribute("data-qz-single");
     if (key === "Currently employed") { flags.employed = b.hasAttribute("data-qz-employed"); flags.spouse = b.hasAttribute("data-qz-spouse"); }
     if (key === "Current income") { flags.high = b.hasAttribute("data-qz-high"); }
@@ -189,7 +194,7 @@
     ev.preventDefault();
     var btn = form.querySelector(".qz-go-btn"), err = form.querySelector(".qz-err");
     err.textContent = "";
-    btn.disabled = true; var label = btn.textContent; btn.textContent = "Sending...";
+    btn.disabled = true; var label = btn.textContent; btn.textContent = word(root, "data-qz-sending", "Sending...");
     try {
       var token = window.__pfGuard ? await window.__pfGuard.token(btn.parentNode) : "";
       var box = form.elements.consent_sms;
@@ -205,7 +210,7 @@
       var r = await fetch("/_submit", { method: "POST", headers: { "content-type": "application/json" },
         body: JSON.stringify(Object.assign({}, answers, old, data)) });
       var j = await r.json();
-      if (!j.ok) throw new Error(j.error || "Something went wrong. Please try again.");
+      if (!j.ok) throw new Error(j.error || word(root, "data-qz-fail", "Something went wrong. Please try again."));
       // The Lead, with the id the server answered with (the same as the platform form's fireLead).
       // A LEAD JOE WANTS SENT TO META (his doc, 2026-12-18): over $30k a year, or not employed but the spouse is. The platform
       // decides by the funnel step's rule (steps.no_lead) and answers meta_lead: false for anyone else, who is still the rep's
@@ -218,7 +223,7 @@
       // you" unless it says nothing went (a rep's funnel submit doesn't say: the funnel's follow-up email starts on it).
       thanks(data.full_name, j.go || form.closest(".qz-card").querySelector(".qz-view").getAttribute("href"), j.emailed !== false);
     } catch (e) {
-      err.textContent = e.message || "Something went wrong. Please try again.";
+      err.textContent = e.message || word(root, "data-qz-fail", "Something went wrong. Please try again.");
       btn.disabled = false; btn.textContent = label;
     }
   });
@@ -227,16 +232,21 @@
    * the button only when there is a page to go to. */
   function thanks(name, go, emailed) {
     var raw = String(name || "").split(/\s+/)[0] || "";
-    var first = raw ? raw.charAt(0).toUpperCase() + raw.slice(1) : "Great news";
+    var first = raw ? raw.charAt(0).toUpperCase() + raw.slice(1) : word(sent, "data-qz-friend", "Great news");
     var page = go && !/^\/thanks\b/.test(go) ? go : "";
     // JOE'S WORDS (his screenshot, 2026-12-18 8:43 AM ET): "we've matched you with an opportunity...", the bold from
     // "opportunity" to the end of the line, then the button line and the email line. The bold line is the block's own
     // (data-qz-match on .qz-sent), so each system's copy of this quiz says its own industry; GLP\u20111 in it never breaks.
     var match = sent.getAttribute("data-qz-match") || "opportunity that fits you.";
-    var parts = [[first + ", we\u2019ve matched you with an ", false], [match, true]];
-    if (page) parts.push(["\n\nClick the button below now to view the one\u2011pager that includes short videos." + (emailed ? "" : " \ud83d\udc47"), false]);
-    if (emailed) parts.push(["\n\nBe sure to check your email for additional information." + (page ? " \ud83d\udc47" : ""), false]);
-    if (!page) parts.push(["\n\nSomeone will reach out to you about it.", false]);
+    // "{first}, we've matched you with an {match}": the bold is {match}, wherever a language puts it.
+    var hi = word(sent, "data-qz-hi", "{first}, we\u2019ve matched you with an {match}").replace("{first}", first).split("{match}");
+    var parts = [[hi[0], false], [match, true]];
+    if (hi[1]) parts.push([hi[1], false]);
+    var click = word(sent, "data-qz-click", "Click the button below now to view the one\u2011pager that includes short videos.");
+    var mail = word(sent, "data-qz-email", "Be sure to check your email for additional information.");
+    if (page) parts.push(["\n\n" + click + (emailed ? "" : " \ud83d\udc47"), false]);
+    if (emailed) parts.push(["\n\n" + mail + (page ? " \ud83d\udc47" : ""), false]);
+    if (!page) parts.push(["\n\n" + word(sent, "data-qz-reach", "Someone will reach out to you about it."), false]);
     form.hidden = true; sent.hidden = false;
     var p = sent.querySelector(".qz-typed"), view = sent.querySelector(".qz-view");
     if (page) view.href = page;

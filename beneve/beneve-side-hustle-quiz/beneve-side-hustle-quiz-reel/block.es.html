@@ -1,0 +1,221 @@
+<!--
+  beneve/beneve-side-hustle-quiz/beneve-side-hustle-quiz-reel: THE SIDE HUSTLE QUIZ FOR BENEVE, on a Beneve rep's own site (Joe, 2026-12-18 8:43 AM ET: the ORYGN
+  quiz for each system, "replace" its side hustle quiz, the words fitted to the opportunity). A copy of
+  glp/orygn-side-hustle-quiz/orygn-side-hustle-quiz-reel in Beneve's colours: its bold thank-you line (data-qz-match), the button to the rep's /b-opportunity-overview,
+  the rep's own disclaimer, and the answers also under the old quiz's names (sh_*, data-qz-old). The rest is ORYGN's story.
+-->
+<!--
+  glp/orygn-side-hustle-quiz/orygn-side-hustle-quiz-reel: THE SIDE HUSTLE QUIZ FOR ORYGN ONLY, on a GLP rep's own site (Joe's
+  doc "Specific side hustle funnel quizzes", 2026-12-18: "clone out the newest version of the side hustle quiz ... AND simply
+  remove the slide" that asks the industry; the lead is the rep's, and the button goes to the rep's ORYGN one-pager).
+  Copied from _leadgen/side-hustle-match/opportunity-match-joe-reel-2, with Joe's changes:
+    - no "Which industry interests you most?" question: the income question goes straight to the match screen;
+    - "Not me, but my spouse is" asks "Where is your household income at financially?" (data-qz-household), and its answers
+      read "We earn..." (Joe: "yes good call on \"we\""); a household at $30k+ is as qualified as a person (Joe: "Yes");
+    - THE META LEAD ONLY FOR A LEAD JOE WANTS SENT (his doc: "ONLY fire a lead conversion event ... over $30k a year OR if
+      their not employed BUT their spouse is"). The rule is the funnel step's (platform steps.no_lead, migration 1611): under
+      $30k with no working spouse is still the rep's lead and still sees the one-pager, but the platform sends Meta nothing
+      (server and the rep's extra pixels) and answers meta_lead: false, so quiz.js fires no browser pixel. ⚠️ THE ANSWER WORDS
+      ARE THE RULE: rename "I earn less than $30,000 / year" (and its "We earn" form) or "Not me, but my spouse is" here and in 1611 together;
+    - the thank-you in his picture: the $60 billion GLP-1 line and "View the opportunity info", to the rep's /opportunity-overview.
+  The rest below is the lead router block's own story.
+
+  opportunity-match-joe-reel-2 (Joe's "Paid traffic change stuff" doc, 2026-12-15).
+  Copied from opportunity-match-reel:
+  JOE'S OPPORTUNITY MATCH (Joe and Jeff, 2026-12-14): the side hustle match quiz with Joe's new ending, from his design
+  "Funnel question 8 redesign" and his screen recording #485. Every question needs an answer before the next (recording
+  0:09: "we have to make these required"); the interests are replaced by "Which path interests you most?" (GLP-1 / Weight
+  Loss, Health & Wellness, Financial Services), whose answer decides the system (routing_campaigns.route_by "Opportunity
+  path", platform migration 1554); then his "Building your custom match", his form that shows one box at a time, and his
+  typed thank-you with the button to the opportunity page the platform answers with.
+  ⚠️ THE PATH TITLES ARE THE ROUTING: rename one here and in route_by together.
+  ⚠️ THE CONSENT LINE IS THE PAGE'S OWN (window.__PF__.consent: "Marketing Shark and the independent distributor it matches
+  me with"), never Joe's mock's "Joe Dickinson": the lead goes to whichever rep gets it.
+  Below: the side hustle match quiz this was copied from.
+
+  The lead-gen SIDE HUSTLE MATCH QUIZ as a reel (Jeff, 2026-10-14): one quiz for every system, on the lead-gen domain,
+  that asks what they're into and hands the lead to the rep owed one next on a system that fits ("it asks the users
+  interests and sorts leads into optimized accounts ... a glp user, a beneve user, a nueva user"; "make it a swipe
+  funnel ... yes, from the start").
+
+  ⚠️ JOE'S QUESTIONS ARE VERBATIM AND ALL OF THEM STAY (Jeff: "make sure all joes questions stay in dont cut his qs
+  theyre important data points"), in his order and with his branching, from the Side Hustle Quiz survey
+  (NUEVASHARK/_install/backups/side-hustle-quiz/survey-rewired.json): single skips the spouse answer, employed asks the
+  job, the hours question words itself by employment, over $100k skips "ready to invest". The one new question,
+  "What interests you personally?", comes after the household income (Jeff: first "lets move q2 to after q6", then
+  "lets move interests screen to after this question").
+  ⚠️ NO COMPANY OR PRODUCT NAMES: the lead is matched to a system after the form, so nothing here names one.
+  ⚠️ THE ANSWER WORDS ARE THE ROUTING. quiz.js sends the interests as picked; the platform's routing campaign maps each
+  interest to the systems that fit (routing_campaigns.route_by, platform migration 0266). Rename an interest there and
+  here together.
+  ⚠️ EACH ICON CARRIES ITS OWN SIZE AND STROKE (width, height, fill="none"): a browser can keep an older block.css for a
+  while after a change (max-age 300, stale-while-revalidate a day), and an icon left to the sheet drew page-wide and
+  black (Jeff, 2026-10-14: "uh oh lol"). The sheet only colours them.
+  The answers ride with the form (window.__pfExtra, platform form.js) under readable names, so a rep's lead page shows
+  them as they are. The dock stays hidden until the last screen, so nobody skips the questions.
+-->
+<div class="rl rl-match rl-opp" data-pf-native data-qz-count-t="Pregunta {n} de {total}" data-qz-sending="Enviando..." data-qz-fail="Algo salió mal. Por favor, inténtalo de nuevo." data-qz-old="sh_">
+  <!-- THE SHARE PICTURE (Jeff 2026-12-14: "lets get share image on page"): the platform's link preview (og:image) is the
+       block's first picture (render.mjs deriveMeta), so this one is first and never shown. Made from the cover's own words
+       and colours, 1200x630, from _src/share-card.html (headless Chrome). A capture page's card sells the quiz, never a product. -->
+  <img src="share.jpg" alt="" width="1200" height="630" hidden loading="lazy">
+  <div class="rl-frame">
+    <div class="rl-track">
+
+      <!-- 1. the cover: Joe's quiz landing page, verbatim (Jeff: "lets also keep joes copy. \"for folks already employed\" etc";
+           NUEVASHARK/_install/backups/side-hustle-quiz/page-src-n-match-quiz.json). The disclaimer is the value every
+           Nueva rep's nueva_income_disclaimer holds, written in: this page has no rep to fill it from. -->
+      <section class="rl-p rl-night rl-cover rl-wide" aria-label="Quiz de ingreso extra">
+        <div class="rl-in">
+          <span class="rl-eyebrow" data-in>Para quienes ya tienen empleo, pero...</span>
+          <h1 data-in style="--d:.1s">¿Buscas una oportunidad de ingreso extra?</h1>
+          <p data-in style="--d:.25s">Haz este quiz rápido de 60 segundos y te mostraremos la oportunidad que mejor se ajusta a tu horario y a tus metas de ingresos. 💸</p>
+          <div class="qz-go" data-in style="--d:.55s"><button type="button" class="rl-btn" data-qz-next>Empezar el quiz</button></div>
+          <p class="rl-fine" data-in style="--d:.65s">Te ayudamos a encontrar la mejor manera de ganar dinero desde casa. Los resultados varían. Los resultados de ingresos y de productos que se describen no son típicos y no garantizan tus resultados.</p>
+          <div class="rl-hint" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg><svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg></div>
+        </div>
+      </section>
+
+      <!-- 2. Joe: Parent Status -->
+      <section class="rl-p rl-paper rl-wide" data-qz="Which best describes you">
+        <div class="rl-in">
+          <span class="rl-eyebrow" data-in data-qz-count></span>
+          <h2 data-in style="--d:.1s">Para empezar, ¿cuál te describe mejor?</h2>
+          <div class="qz-opts" data-in style="--d:.25s">
+            <button type="button" data-qz-value="I'm a husband, looking for more time &amp; financial freedom."><svg class="qz-ico" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Soy esposo y busco más tiempo y libertad financiera.</span></button>
+            <button type="button" data-qz-value="I'm a wife, looking for more time &amp; financial freedom."><svg class="qz-ico" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg><span>Soy esposa y busco más tiempo y libertad financiera.</span></button>
+            <button type="button" data-qz-single data-qz-value="I'm single, looking for more time &amp; financial freedom."><svg class="qz-ico" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg><span>Vivo sin pareja y busco más tiempo y libertad financiera.</span></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Joe: Employment (single: no spouse answer) -->
+      <section class="rl-p rl-paper rl-wide" data-qz="Currently employed">
+        <div class="rl-in">
+          <span class="rl-eyebrow" data-in data-qz-count></span>
+          <h2 data-in style="--d:.1s">¿Tienes empleo actualmente?</h2>
+          <div class="qz-opts" data-in style="--d:.25s">
+            <button type="button" data-qz-employed data-qz-value="Yes, I am"><svg class="qz-ico" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg><span>Sí, tengo</span></button>
+            <button type="button" data-qz-value="No, I am not"><svg class="qz-ico" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>No, no tengo</span></button>
+            <button type="button" data-qz-spouse data-qz-value="Not me, but my spouse is"><svg class="qz-ico" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg><span>Yo no, pero mi pareja sí</span></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Joe: Occupation (employed only) -->
+      <section class="rl-p rl-paper rl-wide" data-qz="What they do for work" data-qz-if="employed">
+        <div class="rl-in">
+          <span class="rl-eyebrow" data-in data-qz-count></span>
+          <h2 data-in style="--d:.1s">¿A qué te dedicas actualmente?</h2>
+          <div class="qz-text" data-in style="--d:.25s">
+            <input type="text" placeholder="Tu trabajo o sector" autocomplete="organization-title" enterkeyhint="next">
+            <button type="button" class="rl-btn" data-qz-next disabled>Siguiente</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Joe: Time Per Week (worded by employment) -->
+      <section class="rl-p rl-paper rl-wide" data-qz="Hours a week">
+        <div class="rl-in">
+          <span class="rl-eyebrow" data-in data-qz-count></span>
+          <h2 data-in style="--d:.1s" data-qz-hours-employed="Con tu trabajo actual, ¿cuánto tiempo podrías dedicar cada semana a construir un ingreso extra? (un cálculo aproximado)">¿Cuánto tiempo podrías dedicar cada semana a construir un negocio? (un cálculo aproximado)</h2>
+          <div class="qz-opts" data-in style="--d:.25s">
+            <button type="button" data-qz-value="1 to 5 hours"><svg class="qz-ico" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>De 1 a 5 horas</span></button>
+            <button type="button" data-qz-value="5 to 10 hours"><svg class="qz-ico" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>De 5 a 10 horas</span></button>
+            <button type="button" data-qz-value="10 to 15 hours"><svg class="qz-ico" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/></svg><span>De 10 a 15 horas</span></button>
+            <button type="button" data-qz-value="15 to 20 hours"><svg class="qz-ico" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg><span>De 15 a 20 horas</span></button>
+            <button type="button" data-qz-value="20 or more hours"><svg class="qz-ico" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span>20 horas o más</span></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Joe: Income Goal -->
+      <section class="rl-p rl-paper rl-wide" data-qz="Main goal">
+        <div class="rl-in">
+          <span class="rl-eyebrow" data-in data-qz-count></span>
+          <h2 data-in style="--d:.1s">¿Cuál es tu meta principal en este momento?</h2>
+          <div class="qz-opts" data-in style="--d:.25s">
+            <button type="button" data-qz-value="I'm mostly focused on making more money..."><svg class="qz-ico" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg><span>Sobre todo quiero ganar más dinero...</span></button>
+            <button type="button" data-qz-value="I'm mostly focused on creating more time freedom..."><svg class="qz-ico" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>Sobre todo quiero tener más libertad de tiempo...</span></button>
+            <button type="button" data-qz-value="I want both, more time &amp; financial freedom..."><svg class="qz-ico" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg><span>Quiero las dos cosas, más tiempo y libertad financiera...</span></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Joe: Target Income -->
+      <section class="rl-p rl-paper rl-wide" data-qz="Target income in 90 days">
+        <div class="rl-in">
+          <span class="rl-eyebrow" data-in data-qz-count></span>
+          <h2 data-in style="--d:.1s">¿Cuál es tu meta de ingresos para los próximos 90 días?</h2>
+          <div class="qz-opts" data-in style="--d:.25s">
+            <button type="button" data-qz-value="I'd be happy with an extra $500 - $1k/month"><svg class="qz-ico" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2V5z"/><path d="M2 9v1c0 1.1.9 2 2 2h1"/><path d="M16 11h.01"/></svg><span>Me conformaría con $500 - $1k extra al mes</span></button>
+            <button type="button" data-qz-value="I really need to be earning an extra $1k - $3k/month"><svg class="qz-ico" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></svg><span>Necesito ganar $1k - $3k extra al mes</span></button>
+            <button type="button" data-qz-value="$3k - $5k per month would give me some real freedom"><svg class="qz-ico" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg><span>$3k - $5k al mes me darían una libertad de verdad</span></button>
+            <button type="button" data-qz-value="I want this to become my full-time income, $5k/month+"><svg class="qz-ico" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg><span>Quiero que sea mi ingreso de tiempo completo, $5k al mes o más</span></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. Joe: Household Income -->
+      <section class="rl-p rl-paper rl-wide" data-qz="Current income">
+        <div class="rl-in">
+          <span class="rl-eyebrow" data-in data-qz-count></span>
+          <h2 data-in style="--d:.1s" data-qz-household="¿Cómo están los ingresos de tu hogar hoy en día?">Ya tienes tu meta financiera, pero ¿dónde estás hoy?</h2>
+          <div class="qz-opts" data-in style="--d:.25s">
+            <button type="button" data-qz-value="I earn less than $30,000 / year" data-qz-value-we="We earn less than $30,000 / year"><svg class="qz-ico" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></svg><span data-qz-we="Ganamos menos de $30,000 al año">Gano menos de $30,000 al año</span></button>
+            <button type="button" data-qz-value="I earn $30,000 - $50,000 / year" data-qz-value-we="We earn $30,000 - $50,000 / year"><svg class="qz-ico" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg><span data-qz-we="Ganamos entre $30,000 y $50,000 al año">Gano entre $30,000 y $50,000 al año</span></button>
+            <button type="button" data-qz-value="I earn $50,000 - $100,000 / year" data-qz-value-we="We earn $50,000 - $100,000 / year"><svg class="qz-ico" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2V6"/></svg><span data-qz-we="Ganamos entre $50,000 y $100,000 al año">Gano entre $50,000 y $100,000 al año</span></button>
+            <button type="button" data-qz-high data-qz-value="I earn more than $100,000 / year" data-qz-value-we="We earn more than $100,000 / year"><svg class="qz-ico" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg><span data-qz-we="Ganamos más de $100,000 al año">Gano más de $100,000 al año</span></button>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- 12. JOE'S MATCH SCREEN: the ring fills as three steps tick, then "See my match" opens his form. -->
+      <section class="rl-p rl-night rl-wide qz-proc qz-match" aria-label="Tu resultado">
+        <div class="rl-in">
+          <div class="qz-ring" aria-hidden="true"><svg viewBox="0 0 112 112" width="112" height="112"><circle cx="56" cy="56" r="44"/><circle class="qz-ring-on" cx="56" cy="56" r="44"/></svg><i class="qz-ring-spin"></i><b class="qz-ring-done"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></b></div>
+          <h2 class="qz-proc-h">Preparando tu resultado personalizado…</h2>
+          <ol class="qz-ticks">
+            <li>Analizando tus respuestas</li>
+            <li>Buscando una marca de confianza para ti</li>
+            <li>Reuniendo la información de la oportunidad</li>
+          </ol>
+          <div class="qz-ready-box">
+            <p>Tu resultado está listo. Haz clic abajo para que te lo enviemos.</p>
+            <button type="button" class="rl-btn qz-see" data-qz-see>Ver mi resultado <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <nav class="rl-dots" aria-label="Pantallas"></nav>
+    <!-- The arrows live in the frame on a computer. Joe's form is quiz.js's own (the platform form never opens here). -->
+    <div class="rl-arrows"><button type="button" data-go="-1" aria-label="Pantalla anterior"><svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg></button><button type="button" data-go="1" aria-label="Pantalla siguiente"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button></div>
+  </div>
+  <!-- JOE'S FORM: one box at a time (name, then email, then phone, then the consent and the button), a sheet on a phone
+       and a card on a computer. quiz.js fills the consent line from the page's own and sends it to /_submit. -->
+  <div class="qz-ov" hidden>
+    <div class="qz-card" role="dialog" aria-modal="true" aria-labelledby="qz-form-title">
+      <button type="button" class="qz-x" aria-label="Cerrar" data-qz-close><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <form class="qz-form" novalidate>
+        <h2 id="qz-form-title">¿A dónde te enviamos la información de esta oportunidad?</h2>
+        <label class="qz-f"><span>¿Cómo te llamas?</span><input name="first_name" type="text" placeholder="Nombre Apellido" autocomplete="name" required></label>
+        <label class="qz-f" data-qz-step="email" hidden><span>¿A qué correo te enviamos la información?</span><input name="email" type="email" placeholder="you@email.com" autocomplete="email" inputmode="email" required></label>
+        <label class="qz-f" data-qz-step="phone" hidden><span>¿A qué número te mandamos la información por mensaje de texto?</span><input name="phone" type="tel" placeholder="(555) 555-5555" autocomplete="tel" inputmode="tel" required></label>
+        <label class="qz-consent" data-qz-step="consent" hidden><input type="checkbox" name="consent_sms"><span class="qz-consent-t"></span></label>
+        <p class="qz-err" role="alert"></p>
+        <button type="submit" class="rl-btn qz-go-btn" data-qz-step="consent" hidden>Muéstrame mi oportunidad</button>
+      </form>
+      <div class="qz-sent" hidden data-qz-hi="{first}, te hemos conectado con {match}" data-qz-friend="Buenas noticias" data-qz-click="Haz clic ahora en el botón de abajo para ver el resumen de una página que incluye videos cortos." data-qz-email="Revisa tu correo, ahí te enviamos más información." data-qz-reach="Alguien se pondrá en contacto contigo para hablar de esto." data-qz-match="una oportunidad para trabajar con una marca que opera en las categorías de péptidos, GLP&#8209;1 y salud y bienestar.">
+        <span class="qz-mail" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+        <p class="qz-typed" aria-live="polite"></p>
+        <a class="rl-btn qz-view" href="/b-opportunity-overview" hidden>Ver la información de la oportunidad <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- The reel's moves, then the quiz's (both deferred, so in this order, before the platform builds the dock). -->
+<script src="/_p/_shared/reel/v1/reel.js?v=5" defer></script>
+<script src="/_p/beneve/beneve-side-hustle-quiz/beneve-side-hustle-quiz-reel/quiz.js?v=7" defer></script>
