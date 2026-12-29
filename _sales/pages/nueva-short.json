@@ -1,0 +1,270 @@
+{
+ "of": "nueva",
+ "variant": "short",
+ "sections": {
+  "long": false,
+  "lean": false,
+  "heroCaps": true,
+  "pro": false,
+  "watch": true
+ },
+ "heroShots": [
+  [
+   "app",
+   1,
+   "Your daily to-do list"
+  ],
+  [
+   "app",
+   2,
+   "Your funnels, built and ready to share"
+  ],
+  [
+   "reel",
+   1,
+   "Your funnel, the way your lead sees it"
+  ],
+  [
+   "reel",
+   2,
+   "Your funnel, the way your lead sees it"
+  ],
+  [
+   "reel",
+   3,
+   "Your funnel, the way your lead sees it"
+  ],
+  [
+   "reel",
+   4,
+   "They sign up for the free guide"
+  ],
+  [
+   "reel",
+   5,
+   "It lands in their inbox"
+  ],
+  [
+   "reel",
+   6,
+   "And they message you"
+  ],
+  [
+   "app",
+   3,
+   "Send a trackable link"
+  ],
+  [
+   "app",
+   6,
+   "Every lead in one place"
+  ]
+ ],
+ "floatWatch": [
+  "Jenna watched to the end",
+  "Nueva Revive video"
+ ],
+ "floatTap": [
+  "Jenna tapped",
+  "My kid or myself"
+ ],
+ "heroVideo": {
+  "as": "hello+appreview@jeff-mac.com",
+  "typeDelay": 32,
+  "fieldPause": 250,
+  "actPause": 300,
+  "scenes": [
+   {
+    "app": "/_app",
+    "step": "Your daily to-do list",
+    "hold": 900,
+    "do": [
+     [
+      "scroll",
+      420
+     ],
+     [
+      "wait",
+      1000
+     ],
+     [
+      "tap",
+      ".tab",
+      "Funnels",
+      {
+       "click": false
+      }
+     ]
+    ]
+   },
+   {
+    "app": "/_app/links",
+    "step": "Your funnels, built and ready to share",
+    "hold": 700,
+    "do": [
+     [
+      "tap",
+      "summary",
+      "The No Crash Plan"
+     ],
+     [
+      "wait",
+      600
+     ],
+     [
+      "scroll",
+      380
+     ],
+     [
+      "tap",
+      "details[open] button.kc-cp",
+      ""
+     ],
+     [
+      "wait",
+      700
+     ]
+    ]
+   },
+   {
+    "url": "https://appreview.heresthatlink.com/n-no-crash-plan",
+    "step": "Your lead swipes through your funnel",
+    "hold": 1200,
+    "swipes": 3,
+    "dwell": 1000
+   },
+   {
+    "url": "https://appreview.heresthatlink.com/n-no-crash-plan",
+    "step": "They sign up for the free guide",
+    "screen": 8,
+    "hold": 500,
+    "open": ".pfn-dock",
+    "fill": {
+     "#pf_full_name": "Dana Reyes",
+     "#pf_email": "dana.reyes@example.com",
+     "#pf_phone": "(555) 201-4477",
+     "#pf_consent": true
+    },
+    "tap": [
+     ".pf-go",
+     ""
+    ],
+    "after": 500
+   },
+   {
+    "url": "https://appreview.heresthatlink.com/n-no-crash-plan-confirmation",
+    "step": "It lands in their inbox",
+    "hold": 1200,
+    "swipes": 1,
+    "dwell": 1000,
+    "open": ".pfn-dock",
+    "tap": [
+     "a,button",
+     "Message on Facebook"
+    ],
+    "after": 500
+   },
+   {
+    "messenger": true,
+    "step": "And they message you",
+    "hold": 600,
+    "end": 1800
+   },
+   {
+    "app": "/_app/send/message?what=link",
+    "step": "Send someone a trackable link",
+    "hold": 700,
+    "do": [
+     [
+      "type",
+      "input[name=first]",
+      "Jenna"
+     ],
+     [
+      "scroll",
+      300
+     ],
+     [
+      "tap",
+      "label",
+      "Trackable link"
+     ],
+     [
+      "tap",
+      "label.sm-opt",
+      "Revive Sample"
+     ],
+     [
+      "scroll",
+      330
+     ],
+     [
+      "tap",
+      "#msg-send",
+      "",
+      {
+       "click": false
+      }
+     ],
+     [
+      "wait",
+      300
+     ]
+    ]
+   },
+   {
+    "app": "/_app",
+    "step": "Know the moment they watch",
+    "hold": 600,
+    "do": [
+     [
+      "alert",
+      {
+       "title": "🔥 Lead watched to the end",
+       "body": "Jenna, Revive video"
+      }
+     ],
+     [
+      "wait",
+      2200
+     ]
+    ]
+   }
+  ],
+  "marks": [
+   [
+    "Your daily to-do list",
+    0
+   ],
+   [
+    "Your funnels, built and ready to share",
+    5.8
+   ],
+   [
+    "Your lead swipes through your funnel",
+    13.1
+   ],
+   [
+    "They sign up for the free guide",
+    17.8
+   ],
+   [
+    "It lands in their inbox",
+    23.8
+   ],
+   [
+    "And they message you",
+    29.6
+   ],
+   [
+    "Send someone a trackable link",
+    34.8
+   ],
+   [
+    "Know the moment they watch",
+    44
+   ]
+  ]
+ },
+ "heroDemo": false
+}

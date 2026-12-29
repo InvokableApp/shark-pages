@@ -1,0 +1,392 @@
+<!doctype html>
+<!-- Nueva's sales page as a REEL, the swipe side of the split test (Jeff, 2026-10-14: "we want to make two split tests here
+     so we want to make a /nueva-short and /nueva-swipe version"). HAND-MADE, not built by build-sales-pages.mjs. Served at
+     marketingshark.app/nueva-swipe (hub.mjs -> buy.mjs ?variant=swipe); buy.mjs fills in the share tags and the prices (never write their placeholders in this note: buy.mjs fills the first one it finds).
+     ⚠️ THE WORDS ARE THE LONG PAGE'S CUT DOWN to what a visitor needs to know (Jeff, 2026-10-14: "cutting the text WAY down");
+     the headlines are the long page's. A fact here (a price, a feature, a tier's contents) changes with nueva.json.
+     The screens are the shared reel (shark-pages _shared/reel/v1, references/REEL-PAGE-SOP.md); the button is .rl-cta,
+     shown on a phone too and taking you to the packages. The plan buttons ask for a name and email first, and the
+     Questions chat is the long page's: both run from tour.js, as there. -->
+<!--share {
+  "title": "Marketing Shark for Nueva: ready-made funnels and an app for your leads",
+  "description": "Done-for-you Nueva funnels, follow-ups that send on their own, and an app that buzzes your phone when a lead comes in and tells you who to talk to each day.",
+  "image": "/_pf/sales/nueva/share.png"
+} -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+{{share}}
+<link rel="icon" href="/_pf/shark-icon.png" type="image/png">
+<meta name="theme-color" content="#061113">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Instrument+Sans:ital,wght@0,400..700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/_pf/sales/sales-optin.css?v=4199b76c8b">
+<link rel="stylesheet" href="/_p/_shared/reel/v1/reel.css">
+<style>
+:root{--brand:#0ABAB5;--brand-hi:#3FD9D3;--brand-deep:#087F7B;--brand-rgb:10,186,181;--ink:#061113;--ink-rgb:6,17,19;--card:#0F2324;--text:#F1FAF9;
+  --text-soft:#A7BCBD;--strong:#fff;--accent:#6FE3DE;--new:#E8692F;--r:20px;--fg-rgb:255,255,255;--line:rgba(255,255,255,.08);--line-2:rgba(255,255,255,.14);
+  --body:"Instrument Sans",ui-sans-serif,system-ui,-apple-system,sans-serif}
+html,body{margin:0;height:100%;overflow:hidden}
+body{font-family:var(--body);color:var(--text);-webkit-font-smoothing:antialiased}
+body{background:#061113}
+.rl{
+  --paper:#F6FBFB; --tint:#E8F8F6; --night:#061113; --ink:#141313; --body:#3B4650; --grey:#5E6A72; --on-dark:#F1FAF9;
+  --head:"Archivo",ui-sans-serif,system-ui,sans-serif; --head-w:760; --sans:"Instrument Sans",ui-sans-serif,system-ui,-apple-system,sans-serif;
+  --eyebrow:#087F7B; --eyebrow-dark:#6FE3DE; --cta:#0ABAB5; --cta-ink:#061113; --mark:#E8692F; --shade:6,17,19;
+}
+.rl h1,.rl h2,.rl h3{letter-spacing:-.02em}
+.rl h1{font-size:clamp(30px,8.4vw,40px)}
+.sw-cover{background:radial-gradient(120% 70% at 50% 0%,rgba(10,186,181,.28),transparent 60%),#061113}
+.sw-cover .rl-in::before{display:none}
+.sw-logo{display:block;height:26px;width:auto;margin-bottom:26px}
+.sw-pill{display:inline-flex;align-items:center;gap:8px;font:600 11px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;
+  color:#6FE3DE;border:1px solid rgba(111,227,222,.35);border-radius:999px;padding:7px 12px;margin-bottom:18px}
+.sw-pill i{width:6px;height:6px;border-radius:50%;background:#6FE3DE}
+
+/* a phone with a recording in it (hero.mp4 / funnel.mp4, record-sales-funnel.mjs) */
+.sw-phone{position:relative;height:min(44vh,400px);aspect-ratio:390/844;margin:22px auto 0;border-radius:34px;padding:7px;background:#0b0d0e;
+  box-shadow:0 0 0 1px rgba(255,255,255,.12),0 30px 60px -20px rgba(0,0,0,.65)}
+.sw-phone video{display:block;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:28px;background:#fff}
+.sw-phone::before{content:"";position:absolute;top:13px;left:50%;transform:translateX(-50%);width:28%;height:13px;border-radius:9px;background:#0b0d0e;z-index:1}
+.rl-paper .sw-phone,.rl-tint .sw-phone{box-shadow:0 0 0 1px rgba(0,0,0,.08),0 30px 60px -24px rgba(6,17,19,.5)}
+
+/* the big phone, on its own screen */
+.sw-big .rl-in{display:flex;flex-direction:column;align-items:center;padding-top:28px}
+.sw-big .sw-phone{height:min(calc(100dvh - var(--dock-room) - 110px),720px);margin:0 auto}
+.sw-cap{margin:18px 0 0!important;text-align:center;font:650 16px/1.3 var(--sans)!important;color:#F1FAF9!important;transition:opacity .2s}
+.sw-cap.sw-off{opacity:0}
+
+/* alerts arriving one at a time */
+.sw-alerts{display:flex;flex-direction:column;gap:10px;margin-top:24px}
+.sw-alert{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:18px;background:#fff;box-shadow:0 0 0 1px rgba(6,17,19,.07),0 14px 30px -18px rgba(6,17,19,.45)}
+.sw-alert img{width:34px;height:34px;border-radius:8px;flex:none}
+.sw-alert div{flex:1;min-width:0}
+.sw-alert b{display:block;font-size:15px;color:#141313}
+.sw-alert span{display:block;font-size:13.5px;color:#5E6A72}
+.sw-alert small{align-self:flex-start;font-size:12px;color:#8A949B}
+.sw-link{display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:650;color:#087F7B;background:#E8F8F6;border-radius:999px;padding:6px 12px}
+
+/* the follow-ups, in order */
+.sw-seq{display:flex;flex-direction:column;gap:10px;margin-top:24px}
+.sw-seq div{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;background:#fff;box-shadow:0 0 0 1px rgba(6,17,19,.07)}
+.sw-seq em{font:600 12px "JetBrains Mono",monospace;font-style:normal;color:#087F7B;width:46px;flex:none}
+.sw-seq i{font-style:normal;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:#0ABAB5;border-radius:6px;padding:3px 7px}
+.sw-seq b{font-size:15.5px;color:#141313}
+
+/* the daily list ticking itself off */
+.sw-todo{margin-top:24px;padding:18px;border-radius:20px;background:#fff;box-shadow:0 0 0 1px rgba(6,17,19,.07),0 18px 40px -26px rgba(6,17,19,.5)}
+.sw-todo-h{display:flex;justify-content:space-between;font-weight:700;font-size:14px;color:#141313}
+.sw-todo-h span{font:500 12px "JetBrains Mono",monospace;color:#087F7B}
+.sw-bar{height:6px;border-radius:3px;background:#DCE7E8;margin:12px 0 6px;overflow:hidden}
+.sw-bar i{display:block;height:100%;width:0;background:#0ABAB5;border-radius:3px;transition:width 2.4s ease .6s}
+.rl-p.is-on .sw-bar i{width:80%}
+.sw-todo ul{list-style:none;margin:0;padding:0}
+.sw-todo li{display:flex;gap:10px;align-items:flex-start;padding:9px 0;font-size:14.5px;color:#3B4650;border-top:1px solid #EEF3F3}
+.sw-todo li:first-child{border-top:0}
+.sw-todo li i{flex:none;width:20px;height:20px;border-radius:6px;border:2px solid #B5C9CA;position:relative;transition:background .3s,border-color .3s;transition-delay:var(--t)}
+.rl-p.is-on .sw-todo li i{background:#0ABAB5;border-color:#0ABAB5}
+.sw-todo li i::after{content:"";position:absolute;left:5px;top:1px;width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg);opacity:0;transition:opacity .2s;transition-delay:var(--t)}
+.rl-p.is-on .sw-todo li i::after{opacity:1}
+.sw-todo li:last-child i{transition-delay:99s}
+
+/* PRO: today's topic, one tap each */
+.sw-topic{margin-top:24px;padding:16px;border-radius:18px;background:var(--card);box-shadow:0 0 0 1px rgba(255,255,255,.08)}
+.sw-topic small{display:block;font:600 11px "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:#6FE3DE}
+.sw-topic b{display:block;font-size:20px;color:#fff;margin:6px 0 12px}
+.sw-topic ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:7px}
+.sw-topic li{font-size:13px;font-weight:600;color:#DDEDEC;padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.08)}
+
+/* the packages: a sideways row on a phone, side by side on a computer */
+.sw-plans > article{display:flex;flex-direction:column;padding:20px;border-radius:22px;background:#fff;box-shadow:0 0 0 1px rgba(6,17,19,.08),0 18px 40px -28px rgba(6,17,19,.5)}
+.sw-plans article.sw-pro{background:#061113;color:#F1FAF9;box-shadow:0 0 0 2px #0ABAB5}
+.sw-plans h3{font-size:22px!important;margin:0!important}
+.sw-plans .sw-flag{align-self:flex-start;font:700 10.5px/1 "Instrument Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#061113;background:#6FE3DE;border-radius:999px;padding:5px 9px;margin-bottom:10px}
+/* One package (Jeff, 2026-10-19): the PRO card alone, centred, no swipe. */
+.rl-cards.sw-plans-one{overflow:visible;justify-content:center;margin-left:0;margin-right:0;padding:0}
+.rl-cards.sw-plans-one > article{flex:0 1 380px;width:min(100%,380px);margin:0 auto}
+.sw-plans .sw-flag.sw-new{background:#E8692F;color:#fff}
+.sw-price{font:760 30px/1.1 "Archivo",sans-serif;margin-top:6px}
+.sw-price small{font-size:14px;font-weight:600;opacity:.7}
+.rl .sw-plans p{font-size:14px;margin-top:8px}
+.rl .sw-plans .sw-pro p{color:#A7BCBD}
+.sw-plans ul{list-style:none;margin:12px 0 16px;padding:0;flex:1}
+.sw-plans li{position:relative;padding:5px 0 5px 22px;font-size:13.5px;line-height:1.4;color:#3B4650}
+.sw-plans .sw-pro li{color:#DDEDEC}
+.sw-plans li::before{content:"";position:absolute;left:2px;top:9px;width:5px;height:9px;border:solid #0ABAB5;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.sw-plans .rl-btn{margin-top:auto;font-size:15px;padding:13px 16px}
+.sw-plans .sw-pro .rl-btn{background:#0ABAB5;color:#061113}
+.sw-plans article:not(.sw-pro) .rl-btn{background:transparent;color:#087F7B;border-color:#0ABAB5}
+.sw-free{margin-top:14px!important;font-size:14px!important}
+
+/* the chat bubble sits above the button on a phone, bottom left on a computer (the arrows are bottom right);
+   the progress dots step aside on the packages, where the cards run under them */
+.chat{right:16px;bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+.rl.sw-at-plans .rl-dots{opacity:0}
+.rl-dots{transition:opacity .25s}
+@media (min-width:701px){ .chat{right:auto;left:28px;bottom:28px} }
+
+/* questions */
+.sw-faq{margin-top:20px}
+.sw-faq details{border-top:1px solid rgba(255,255,255,.12);padding:12px 0}
+.sw-faq summary{cursor:pointer;list-style:none;font-weight:650;font-size:16px;color:#F1FAF9;display:flex;justify-content:space-between;gap:12px}
+.sw-faq summary::after{content:"+";color:#6FE3DE;font-size:20px;line-height:1}
+.sw-faq details[open] summary::after{content:"\2212"}
+.rl .sw-faq p{font-size:15px;margin-top:8px}
+
+/* the button: on a phone too (reel.css shows .rl-cta only on a computer), gone on the packages */
+.rl .rl-cta{display:flex;align-items:center;justify-content:center;gap:10px;position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:6;
+  padding:15px 22px;border:0;border-radius:16px;background:var(--cta);color:var(--cta-ink);font:700 16px var(--sans);cursor:pointer;
+  box-shadow:0 16px 36px -12px rgba(0,0,0,.55);transition:opacity .25s,transform .25s}
+.rl.sw-at-plans .rl-cta{opacity:0;transform:translateY(20px);pointer-events:none}
+.rl-cta small{display:block;font-size:11px;font-weight:600;opacity:.7;letter-spacing:.06em;text-transform:uppercase}
+.rl-cta span{text-align:left;line-height:1.15}
+@media (max-width:700px){
+  .rl-in{padding-top:44px} .rl .sw-plans p{display:none} .sw-plans ul{margin:10px 0 14px}
+  /* the cover: words, then a smaller phone, all above the button */
+  .sw-cover .rl-in{padding-top:28px} .sw-logo{height:22px;margin-bottom:16px} .sw-pill{margin-bottom:12px}
+  .sw-cover h1{font-size:clamp(26px,7.4vw,32px)} .sw-cover p{font-size:15.5px;margin-top:12px}
+  .sw-cover .sw-phone{height:min(30vh,270px);margin-top:16px} .sw-cover .rl-hint{display:none}
+  /* the packages: the heading smaller, so the cards have the room */
+  #packages .rl-in{padding-top:28px} #packages h2{font-size:26px} #packages .rl-note{margin-top:8px} .sw-plans{margin-top:14px}
+  .sw-plans > article{padding:16px} .sw-plans li{padding:3px 0 3px 22px;font-size:13px}
+}
+@media (max-width:700px) and (max-height:760px){ .sw-phone{height:min(38vh,320px)} .sw-plans li{padding:3px 0 3px 22px;font-size:13px} .sw-logo{margin-bottom:16px} }
+@media (max-width:700px) and (max-height:700px){
+  .sw-hide-short{display:none} .rl h2{font-size:24px} .rl p{font-size:15px;margin-top:10px} .rl-in{padding-top:30px}
+  .sw-alerts,.sw-seq,.sw-todo,.sw-topic{margin-top:16px} .sw-alert{padding:9px 12px} .sw-alert b{font-size:14px} .sw-todo{padding:14px} .sw-todo li{padding:7px 0;font-size:13.5px}
+  .sw-cover .sw-phone{height:30vh}
+  #packages h2{font-size:22px} #packages .rl-note{display:none} .sw-free{display:none}
+}
+@media (min-width:701px){
+  .rl .rl-cta{left:50%;right:auto;bottom:28px;transform:translateX(-50%);min-width:360px;border-radius:999px}
+  .rl.sw-at-plans .rl-cta{transform:translateX(-50%) translateY(20px)}
+  .rl-cta small{display:none}
+  .sw-pill,.sw-logo,.sw-link{justify-self:start}
+  .sw-phone{height:min(66vh,620px);margin:0}
+  .sw-alerts,.sw-seq,.sw-todo,.sw-topic{max-width:440px;width:100%}
+  .rl-p.sw-wide3 .rl-in{grid-template-columns:minmax(0,1fr);max-width:1180px}
+  .rl-cards.sw-plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;overflow:visible}
+  .rl-cards.sw-plans-one{grid-template-columns:minmax(0,420px);justify-content:center}
+  .rl-cards.sw-plans + .rl-cards-cue{display:none}
+  .sw-plans li{font-size:14px}
+  .sw-faq{max-width:760px}
+}
+@media (min-width:701px) and (max-height:820px){ .sw-plans ul li:nth-child(n+6){display:none} }
+</style>
+</head>
+<body class="theme-dark">
+
+<div class="rl">
+  <div class="rl-frame">
+    <div class="rl-track">
+
+      <!-- 1. the cover: the headline (Jeff's, 2026-10-14) and the app in use -->
+      <section class="rl-p rl-night sw-cover" aria-label="Marketing Shark for Nueva">
+        <div class="rl-in">
+          <img class="sw-logo" src="/_pf/sales/nueva/logo-white.svg" alt="Marketing Shark" data-in>
+          <span class="sw-pill" data-in style="--d:.1s"><i></i>For Nueva social marketers</span>
+          <h1 data-in style="--d:.2s">Ready-made Nueva funnels, and an app that tells you what to post, who to talk to and what to say.</h1>
+          <p data-in style="--d:.35s">We show you exactly what to do every day.</p>
+          <div class="rl-hint" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg><svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg></div>
+        </div>
+      </section>
+
+      <!-- 2. the app in use, big and on its own (Jeff, 2026-10-14: "put the phone in the first screen onto its own screen ...
+           and make it much larger"). The caption under it follows the recording (heroVideo.marks in nueva-short.json). -->
+      <section class="rl-p rl-night rl-plain sw-big" aria-label="The app in use">
+        <div class="rl-in">
+          <div class="sw-phone" data-in><video data-sw-video data-marks='[["Your daily to-do list", 0], ["Your funnels, built and ready to share", 5.8], ["Your lead swipes through your funnel", 13.1], ["They sign up for the free guide", 17.8], ["It lands in their inbox", 23.8], ["And they message you", 29.6], ["Send someone a trackable link", 34.8], ["Know the moment they watch", 44]]' src="/_pf/sales/nueva/hero.mp4" poster="/_pf/sales/nueva/hero-poster.webp" muted loop playsinline preload="metadata"></video></div>
+          <p class="sw-cap" data-sw-cap aria-live="polite">Your daily to-do list</p>
+        </div>
+      </section>
+
+      <!-- 2. swipe funnels, the No Crash Plan used start to finish -->
+      <section class="rl-p rl-paper" aria-label="Swipe funnels">
+        <div class="rl-in">
+          <span class="rl-eyebrow" data-in>Swipe funnels</span>
+          <h2 data-in style="--d:.1s">Funnels your leads swipe through, like a story</h2>
+          <p data-in style="--d:.25s">One idea per screen, the button under their thumb.</p>
+          <div class="sw-phone rl-art" data-in style="--d:.4s"><video data-sw-video src="/_pf/sales/nueva/funnel.mp4" poster="/_pf/sales/nueva/funnel-poster.webp" muted loop playsinline preload="metadata"></video></div>
+        </div>
+      </section>
+
+      <!-- 3. trackable links: what Jenna did with hers -->
+      <section class="rl-p rl-tint" aria-label="Trackable links">
+        <div class="rl-in">
+          <span class="rl-eyebrow" data-in>Trackable links</span>
+          <h2 data-in style="--d:.1s">Send a link and see exactly what they did with it</h2>
+          <p data-in style="--d:.25s">Know who opened it, how long they watched and what they tapped.</p>
+          <div class="sw-alerts rl-art">
+            <span class="sw-link" data-in style="--d:.4s">Nueva Revive video</span>
+            <div class="sw-alert" data-in style="--d:.7s"><img src="/_pf/shark-icon.png" alt=""><div><b>Jenna opened your link</b><span>Marketing Shark</span></div><small>now</small></div>
+            <div class="sw-alert" data-in style="--d:1.5s"><img src="/_pf/shark-icon.png" alt=""><div><b>Jenna watched to the end</b><span>Marketing Shark</span></div><small>now</small></div>
+            <div class="sw-alert" data-in style="--d:2.3s"><img src="/_pf/shark-icon.png" alt=""><div><b>Jenna tapped "My kid or myself"</b><span>Marketing Shark</span></div><small>now</small></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. automatic follow-ups -->
+      <section class="rl-p rl-paper" aria-label="Automatic follow-ups">
+        <div class="rl-in">
+          <span class="rl-eyebrow" data-in>What's inside</span>
+          <h2 data-in style="--d:.1s">Automatic follow-ups</h2>
+          <p data-in style="--d:.25s">Every lead gets them in order, from you.</p>
+          <div class="sw-seq rl-art">
+            <div data-in style="--d:.45s"><em>Day 0</em><i>Email</i><b>Your No Crash Plan</b></div>
+            <div data-in style="--d:.75s"><em>Day 2</em><i>Email</i><b>Did you get the guide?</b></div>
+            <div data-in style="--d:1.05s"><em>Day 6</em><i>Email</i><b>What to eat at 3pm</b></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. the daily to-do list, ticking itself off -->
+      <section class="rl-p rl-tint" aria-label="Your daily to-do list">
+        <div class="rl-in">
+          <span class="rl-eyebrow" data-in>What's inside</span>
+          <h2 data-in style="--d:.1s">A daily to-do list, with everything you need right there!</h2>
+                    <div class="sw-todo rl-art" data-in style="--d:.4s">
+            <div class="sw-todo-h">Daily actions to generate leads<span>4 of 5</span></div>
+            <div class="sw-bar"><i></i></div>
+            <ul>
+              <li><i style="--t:.9s"></i>Reach out to at least 2 new people today</li>
+              <li><i style="--t:1.5s"></i>Follow up with folks from previous days</li>
+              <li><i style="--t:2.1s"></i>Post twice to your Facebook / Instagram stories</li>
+              <li><i style="--t:2.7s"></i>Post once to your Facebook / Instagram feed</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. PRO -->
+      <section class="rl-p rl-night" aria-label="In PRO">
+        <div class="rl-in">
+          <span class="rl-eyebrow" data-in>In PRO</span>
+          <h2 data-in style="--d:.1s">We scrub the best places on the web to find where people are talking about the problems you solve!</h2>
+          <p data-in style="--d:.25s">This is THE FUTURE of network marketing.</p>
+          <div class="sw-topic rl-art" data-in style="--d:.45s">
+            <small>Social searches, ready to tap</small>
+            <b>sugar cravings at night</b>
+            <ul><li>Facebook</li><li>Instagram</li><li>TikTok</li><li>Reddit</li><li>Quora</li><li>YouTube</li></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. the packages -->
+      <section class="rl-p rl-paper sw-wide3" id="packages" aria-label="Packages">
+        <div class="rl-in">
+          <span class="rl-eyebrow" data-in>Packages</span>
+          <h2 data-in style="--d:.1s">Everything in one package</h2>
+          <p class="rl-note" data-in style="--d:.2s">Monthly, or yearly with 3 months free. Cancel any time.</p>
+          <div class="rl-cards sw-plans sw-plans-one" data-in style="--d:.3s">
+            <article class="sw-pro">
+              <h3>PRO</h3>
+              <div class="sw-price">{{price.pro}}</div>
+              <ul>
+                <li>Done-for-you Nueva funnels</li>
+                <li>Follow-ups written for you, yours to edit</li>
+                <li>Lead alerts on your phone</li>
+                <li>Trackable links</li>
+                <li>Your daily to-do list</li>
+                <li>A post for every day</li>
+                <li>Today's searches, one tap each</li>
+                <li>Reddit and Quora conversations</li>
+                <li>Email up to 500 leads at once, three times a day</li>
+              </ul>
+              <a href="/buy/nueva/order?tier=pro" class="rl-btn">Launch with PRO</a>
+            </article>
+          </div>
+          <p class="sw-free" data-in style="--d:.5s"><b>Refer three, yours is free.*</b><small style="display:block;margin-top:8px;font-size:14px;opacity:.85">*On LEADER: refer 3 and LEADER is half off, refer 3 more and it's free.</small></p>
+        </div>
+      </section>
+
+      <!-- 8. questions -->
+      <section class="rl-p rl-night rl-wide" aria-label="Questions">
+        <div class="rl-in">
+          <span class="rl-eyebrow" data-in>Questions</span>
+          <h2 data-in style="--d:.1s">Before you sign up</h2>
+          <div class="sw-faq" data-in style="--d:.25s">
+            <details><summary>Do I need to build anything?</summary><p>No. It's all built when your account opens.</p></details>
+            <details><summary>How do I hear about a new lead?</summary><p>You get an alert every time they visit your page, click a button or fill a form.</p></details>
+            <details><summary>Will the conversations you pick have me selling on Reddit?</summary><p>No. You give a useful answer and leave the product out. The ones who want more ask.</p></details>
+            <details><summary>Is there an app to download?</summary><p>Yes. Download the Marketing Shark app from the App Store on iPhone or from Google Play on Android.</p></details>
+            <details><summary>Can I cancel?</summary><p>Yes, any time.</p></details>
+          </div>
+        </div>
+      </section>
+
+    </div>
+    <div class="rl-dots" aria-hidden="true"></div>
+  </div>
+  <div class="rl-arrows"><button type="button" data-go="-1" aria-label="Back"><svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg></button><button type="button" data-go="1" aria-label="Next"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button></div>
+  <button type="button" class="rl-cta" data-sw-plans><span><small>Swipe up</small>See the packages</span></button>
+</div>
+
+<!-- A plan button asks for a name and email first, so a checkout that isn't finished is still a lead (0264). tour.js opens it. -->
+<dialog class="optin" id="optin" data-sales-key="nueva" aria-labelledby="optin-h">
+  <form class="optin-in" method="dialog" novalidate>
+    <button type="button" class="optin-x" data-optin-close aria-label="Close">&times;</button>
+    <h3 id="optin-h">Let's get your <span data-optin-tier>account</span> started</h3>
+    <p>Your name and email carry over to the order form, and that email is the one you'll sign in with.</p>
+    <label><span>Full name</span><input name="name" autocomplete="name" required></label>
+    <label><span>Email</span><input name="email" type="email" autocomplete="email" inputmode="email" required></label>
+    <label><span>Mobile number (optional)</span><input name="mobile" type="tel" autocomplete="tel" inputmode="tel"></label>
+    <label class="optin-texts"><input name="texts" type="checkbox" value="1"><span>Text me from Marketing Shark about my account and my order. How often varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. <a href="https://marketingshark.app/terms" target="_blank" rel="noopener">Terms and Conditions</a> &middot; <a href="https://marketingshark.app/privacy" target="_blank" rel="noopener">Privacy Policy</a></span></label>
+    <input name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+    <p class="optin-err" role="alert" hidden></p>
+    <button type="submit" class="btn btn-block">Continue to checkout</button>
+  </form>
+</dialog>
+
+<!-- Questions? Ask us: answered by Jeff and Joe from Telegram (0264). Hidden until the server says someone is there (tour.js). -->
+<div class="chat" id="chat" data-sales-key="nueva" hidden>
+  <button type="button" class="chat-open" data-chat-toggle aria-expanded="false" aria-controls="chat-panel">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Questions?</span><i class="chat-dot" hidden></i>
+  </button>
+  <section class="chat-panel" id="chat-panel" hidden aria-label="Chat with us">
+    <header><div><b>Questions? Ask us</b><small data-chat-sub></small></div><button type="button" class="chat-x" data-chat-toggle aria-label="Close">&times;</button></header>
+    <div class="chat-log" data-chat-log aria-live="polite"></div>
+    <form class="chat-form" data-chat-form novalidate>
+      <div class="chat-who" data-chat-who>
+        <input name="name" placeholder="Your name" autocomplete="name">
+        <input name="email" type="email" placeholder="Your email" autocomplete="email" inputmode="email">
+      </div>
+      <input name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+      <div class="chat-say"><textarea name="message" rows="2" placeholder="Type your question"></textarea><button type="submit" class="btn">Send</button></div>
+      <p class="chat-err" role="alert" hidden></p>
+    </form>
+  </section>
+</div>
+
+<script src="/_p/_shared/reel/v1/reel.js" defer></script>
+<script>
+/* This page's own moves, on top of reel.js: the button takes you to the packages (and leaves while they're on screen),
+   and a screen's recording plays only while that screen is on. */
+document.addEventListener("DOMContentLoaded", function () {
+  var root = document.querySelector(".rl"), track = root.querySelector(".rl-track"), plans = document.getElementById("packages");
+  var screens = [].slice.call(root.querySelectorAll(".rl-p"));
+  root.querySelector("[data-sw-plans]").addEventListener("click", function () { track.scrollTo({ top: plans.offsetTop, behavior: "smooth" }); });
+  var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (e.target === plans) root.classList.toggle("sw-at-plans", e.isIntersecting);
+      var v = e.target.querySelector("[data-sw-video]");
+      if (v) { if (e.isIntersecting && !calm) v.play().catch(function () {}); else v.pause(); }
+    });
+  }, { root: track, threshold: 0.6 }).observe(plans);
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { var v = e.target.querySelector("[data-sw-video]"); if (v) { if (e.isIntersecting && !calm) v.play().catch(function () {}); else v.pause(); } });
+  }, { root: track, threshold: 0.6 });
+  screens.forEach(function (s) { if (s.querySelector("[data-sw-video]")) io.observe(s); });
+  var cap = root.querySelector("[data-sw-cap]"), hv = cap && root.querySelector(".sw-big video"), marks = [];
+  try { marks = JSON.parse(hv.dataset.marks); } catch (e) {}
+  if (hv) hv.addEventListener("timeupdate", function () {
+    var cur = marks[0] ? marks[0][0] : "";
+    marks.forEach(function (m) { if (hv.currentTime >= m[1]) cur = m[0]; });
+    if (cap.textContent !== cur) { cap.classList.add("sw-off"); setTimeout(function () { cap.textContent = cur; cap.classList.remove("sw-off"); }, 200); }
+  });
+});
+</script>
+<script src="/_pf/sales/tour.js?v=cbca0b3f8e" defer></script>
+</body>
+</html>

@@ -1,0 +1,491 @@
+<!doctype html>
+<!-- Beneve's LEADER sales page, made from glp-leader.html (Jeff, 2026-12-04: "make nueva and beneve as well and put them live
+     too"). HAND-MADE, not built by build-sales-pages.mjs. Served at /buy/beneve?variant=leader; buy.mjs fills in the share tags, the
+     price and the terms (never write their placeholders in this note). The head's colours and the footer are beneve.html's.
+     ⚠️ EVERY LINE IS SOMETHING THE LEADER TIER DOES TODAY on Beneve (ON-STAGING.md, LEADER tier entries). Funnels of your own and sharing them come with the page maker, which goes on for Beneve with LEADER (Jeff 2026-12-05).
+     The screens are real ones, from a demo team on staging. -->
+<!--share {
+  "title": "Legacy Shark LEADER: run, train and equip your Beneve team",
+  "description": "Your team training and a first-week checklist for new people, announcements to your whole team, funnels your team adds with one tap, and team calls with reminders, all on your phone.",
+  "image": "/_pf/sales/beneve/share-leader.png",
+  "url": "https://legacyshark.com/?variant=leader"
+} -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{share}}
+<link rel="icon" href="/_pf/shark-icon.png" type="image/png">
+<meta name="theme-color" content="#120A07">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Instrument+Sans:ital,wght@0,400..700;1,400&family=JetBrains+Mono:wght@400;500&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/_pf/sales/sales.css?v=0d48ea67db">
+<link rel="stylesheet" href="/_pf/sales/ai-hero.css?v=f37d5d5fe7">
+<style>/* LEADER hero: two teammates' phones behind yours, and what you see about your team (Jeff, 2026-12-04: "faded phones in the background of team members... more features floating around the phone") */
+.team-ph{position:absolute;z-index:0;top:66px;width:188px;pointer-events:none}
+.team-ph>div{padding:7px;border-radius:32px;background:#0c0806;box-shadow:0 0 0 1.5px rgba(255,255,255,.09) inset,0 30px 60px -24px rgba(0,0,0,.9);opacity:.42;filter:saturate(.75) brightness(.85);
+  -webkit-mask-image:linear-gradient(#000 62%,transparent 96%);mask-image:linear-gradient(#000 62%,transparent 96%)}
+.team-ph img{display:block;width:100%;height:auto;border-radius:25px}
+.team-ph span{display:block;margin-bottom:10px;text-align:center;font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--text-faint);white-space:nowrap}
+.tp-l{left:calc(50% - 318px);transform:rotate(-7deg)}
+.tp-r{left:calc(50% + 130px);transform:rotate(7deg)}
+.f-done{left:1%;top:52%;animation-delay:-3s}
+.f-fun{right:2%;top:12%;animation-delay:-2s}
+.f-week{right:4%;top:46%;animation-delay:-4.5s}
+html.flip .team-ph>div{opacity:.5;filter:none}
+/* App screens in a phone frame (Jeff 2026-12-04: "put in phone mocks on the page"). */
+.split-photo.ph-sec{display:grid;place-items:center;padding:44px 28px;background:radial-gradient(circle at 50% 0%,rgba(var(--glow-tint-rgb),.4),transparent 70%),var(--ink-2)}
+.ph-mock{position:relative;width:100%;max-width:300px;aspect-ratio:390/844;padding:11px;border-radius:50px;background:linear-gradient(145deg,#3a3a40,#121214 45%,#2a2a2e);box-shadow:0 0 0 1.5px #4a4a52,0 30px 70px -24px rgba(0,0,0,.75)}
+.ph-mock::before{content:"";position:absolute;top:21px;left:50%;width:31%;height:23px;border-radius:14px;background:#000;transform:translateX(-50%);z-index:2}
+.ph-scr{position:relative;height:100%;border-radius:40px;overflow:hidden;background:#F1ECE8;padding-top:38px}
+.ph-scr::before{content:"9:41";position:absolute;top:13px;left:30px;font:600 13px/1 -apple-system,system-ui,sans-serif;color:#111}
+.ph-scr>img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+@media (max-width:720px){.ph-mock{max-width:270px}}
+@media (max-width:900px){.f-done{left:0}.f-week{right:0}}
+@media (max-width:640px){.team-ph{top:21vw;width:30vw}.team-ph>div{padding:1.2vw;border-radius:5vw}.team-ph img{border-radius:4vw}.team-ph span{display:none}
+  .tp-l{left:calc(50% - 47vw)}.tp-r{left:calc(50% + 17vw)}.f-done,.f-week{display:none}.f-fun{right:0;top:79%}}
+</style>
+<style>:root{--pop:#9A6200;--pop-rgb:217,145,0;--badge-ink:#FFFFFF;--new:#E8692F;--new-rgb:232,105,47;--brand:#2E5AA8;--brand-hi:#4F80D4;--brand-deep:#1E386A;--brand-rgb:46,90,168;--ink:#FBF8F4;--ink-rgb:251,248,244;--ink-2:#F5F0E9;--ink-3:#EFE8DF;--card:#FFFFFF;--glass-rgb:255,255,255;--glow-rgb:252,212,188;--text:#1A2231;--text-2:#2C3648;--text-soft:#4A5466;--text-faint:#5D6777;--accent:#4A6322;--accent-pale:#1E386A;--strong:#141B28;--fg-rgb:20,27,40;--p-paper:#F8F9FC;--p-line:#DADEE7;--p-tint:#EBF0FA;--p-tint-line:#B8CAEA;--p-soft:#515867;--p-ink:#0F131A;--glow-tint-rgb:247,186,156}html.flip{--pop:#FFD166;--pop-rgb:255,209,102;--ink:#0D141F;--ink-2:#131B2B;--ink-3:#192336;--card:#172031;--text:#F4F6FA;--text-2:#E2E6EE;--text-soft:#AEB6C4;--text-faint:#8690A0;--accent:#8DACE3;--accent-pale:#C0CEE5;--strong:#FFFFFF;--fg-rgb:255,255,255;--ink-rgb:13,20,31;--glass-rgb:23,32,49;--glow-rgb:55,90,148;--glow-tint-rgb:46,90,168}img[src$="shark-icon.png"]{filter:hue-rotate(-45deg)}</style>
+<style>/* The team table (#team-plans): a Yes in the lower plan's column gets the check, not the cross (Jeff 2026-12-09). */#team-plans .vs-row:not(.vs-head) .vs-them.vs-yes::before{content:"✅";font-size:15px;line-height:1.5}#team-plans .vs-them.vs-yes{color:var(--text-2)}</style>
+<style>/* Bring your funnels with you (#bring-funnels, Jeff 2026-12-13: "we need a section on here about loading funnels in.... with screenshots") */
+.bf-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.bf-grid li{display:flex;flex-direction:column;gap:14px;padding:26px 22px 0;border-radius:var(--r);background:var(--ink-2);box-shadow:0 0 0 1px var(--line) inset;overflow:hidden}
+.bf-grid h3{font-size:20px;margin:0}
+.bf-grid .bf-ph{display:grid;place-items:end center;margin-top:auto;padding-bottom:22px}
+.bf-grid .ph-mock{max-width:250px}
+.bf-chat{display:flex;flex-direction:column;gap:10px;padding:18px 12px;height:100%;background:#fff;font:14px/1.4 -apple-system,system-ui,sans-serif;color:#1a1a1a;text-align:left}
+.bf-chat .me{align-self:flex-end;max-width:86%;padding:10px 12px;border-radius:16px 16px 4px 16px;background:#ECECEC;word-break:break-word}
+.bf-chat .ai{max-width:92%;padding:2px 2px}
+.bf-chat .ai b{display:block;margin-bottom:4px}
+@media (max-width:880px){.bf-grid{grid-template-columns:1fr}.bf-grid h3{font-size:23px}}
+</style>
+</head>
+<body class="theme-light skim">
+
+<header class="nav">
+  <div class="nav-in">
+    <a href="#top" class="nav-logo" aria-label="Legacy Shark"><img src="/_pf/sales/beneve/logo.svg" alt="Legacy Shark" class="logo-wide" data-logo></a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#features">What you get</a>
+      <a href="#packages">Price</a>
+      <a href="#faq">Questions</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="/_app/login" class="nav-login">Log in</a>
+      <a href="/buy/beneve/order?tier=leader" class="btn btn-sm">Get started</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============================== HERO -->
+  <section class="hero">
+    <div class="spot" aria-hidden="true"></div>
+    <div class="grid-floor" aria-hidden="true"></div>
+
+    <div class="hero-copy">
+      <span class="pill-tag"><i></i>FOR BENEVE TEAM LEADERS</span>
+      <h1><span class="aix-grad">One app</span> between you and your team.<span style="display:inline-block;background:#fcc419;color:#1a1300;font:700 .38em/1.3 system-ui,sans-serif;letter-spacing:.03em;padding:2px 8px;border-radius:999px;vertical-align:middle;margin-left:8px">Beta</span></h1>
+      <p class="lede">Your AI loads in your training, announcements, funnels and more, so your whole team can duplicate what works for you.</p>
+      <div class="hero-btns">
+        <a href="/buy/beneve/order?tier=leader" class="btn">Launch with LEADER</a>
+      </div>
+      <p class="acct-q"><button type="button" data-acct-open>I already have an account. How do I upgrade?</button></p>
+      <!-- The SHARK3 line comes back at LEADER's go-live, with the order link (nothing to check out while it says Coming soon). -->
+    </div>
+
+    <div class="stage">
+      <div class="team-ph tp-l" aria-hidden="true"><span>Sara's phone</span><div><img src="/_pf/sales/beneve/leader-2.webp?v=1204n" alt=""></div></div>
+      <div class="team-ph tp-r" aria-hidden="true"><span>Tom's phone</span><div><img src="/_pf/sales/beneve/leader-4.webp?v=1204n" alt=""></div></div>
+      <div class="hand">
+        <img class="hand-img" src="/_pf/sales/hand.webp" alt="" width="1024" height="1536">
+        <div class="screen screen-real" aria-label="The app, real screens" data-appshots>
+          <div class="scr-status"><b>9:41</b><span class="scr-isl"></span><span class="scr-bat"></span></div>
+          <div class="app-track"><img src="/_pf/sales/beneve/leader-1.webp?v=1204n" alt="Team training on a new person's phone" data-label="Team training"><img src="/_pf/sales/beneve/leader-2.webp?v=1204n" alt="A team announcement" data-label="A team announcement"><img src="/_pf/sales/beneve/leader-3.webp?v=1204n" alt="Who saw it" data-label="Who saw it"><img src="/_pf/sales/beneve/leader-4.webp?v=1204n" alt="The team page, with the next team call" data-label="Your team page"></div>
+          <div class="hd-banner" aria-hidden="true"><span class="hd-app"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span><div><small>Legacy Shark · now</small><b>💬 Sara replied privately</b><span>Can I bring my sister Thursday?</span></div></div>
+        </div>
+      </div>
+
+      <div class="float f-lead">
+        <span class="f-ico ico-green"><svg viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></span>
+        <div><b>12 of 15 opened it · 👏 9</b><span>Team call Thursday at 8 PM ET</span></div>
+        <small>now</small>
+      </div>
+      <div class="float f-done">
+        <span class="f-ico ico-blue"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
+        <div><b>Sara finished her first week</b><span>4 of 4 steps done</span></div>
+      </div>
+      <div class="float f-fun">
+        <span class="f-ico ico-purple"><svg viewBox="0 0 24 24"><path d="M22 3H2l8 9.46V19l4 2v-8.54z"/></svg></span>
+        <div><b>3 on your team added your funnel</b><span>Glutathione+ info</span></div>
+      </div>
+      <div class="float f-week">
+        <span class="f-ico ico-green"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+        <div><b>Your team this week</b><span>3 of 4 reached out</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== THE PROBLEM -->
+  <section class="sec" id="why">
+    <div class="sec-head">
+      <span class="eyebrow">Sound familiar?</span>
+      <h2>Your pages, training and scripts are spread out, <span class="aix-grad">and your team can't copy them</span></h2>
+      <p>With LEADER, it's all in one app. Your team gets everything you want to give them, each person with their own copy.</p>
+    </div>
+    <div class="split-photo sec-photo why-photo"><img src="/_pf/sales/mlm/photo-call.jpg" alt="A team leader on a video call with his team" loading="lazy">
+      <div class="notif n-on-photo"><img src="/_pf/shark-icon.png" alt=""><div><b>Team call starts in 10 minutes</b><span>Thursday training. Tap Join to hop on.</span></div><small>now</small></div></div>
+    <div class="vs" role="table" aria-label="Running a team from board apps, drives and group chats, compared with Legacy Shark LEADER">
+      <div class="vs-row vs-head" role="row"><div role="cell"></div><div class="vs-them" role="columnheader">Group chats, messages, boards, GHL, Project Broadcast...</div><div class="vs-us" role="columnheader">Legacy Shark LEADER</div></div>
+      <div class="vs-row" role="row"><div role="cell">Funnels that work</div><div class="vs-them" role="cell">Everyone builds their own, or doesn't</div><div class="vs-us" role="cell">Share yours. They add it with one tap</div></div>
+      <div class="vs-row" role="row"><div role="cell">Your pages</div><div class="vs-them" role="cell">Your team can't copy them</div><div class="vs-us" role="cell">Each person gets their own copy, with their name on it</div></div>
+      <div class="vs-row" role="row"><div role="cell">Getting set up</div><div class="vs-them" role="cell">You copy everything over by hand</div><div class="vs-us" role="cell">Send your AI what you already have, and it loads it in</div></div>
+      <div class="vs-row" role="row"><div role="cell">New people</div><div class="vs-them" role="cell">You explain the same things to each one</div><div class="vs-us" role="cell">A first week of steps that open day by day, with a reminder to the next one</div></div>
+      <div class="vs-row" role="row"><div role="cell">Telling your team something</div><div class="vs-them" role="cell">It gets buried in replies</div><div class="vs-us" role="cell">One announcement, and every phone buzzes</div></div>
+      <div class="vs-row" role="row"><div role="cell">Knowing who saw it</div><div class="vs-them" role="cell">You don't</div><div class="vs-us" role="cell">Who opened it, and a Message button for each person who didn't</div></div>
+      <div class="vs-row" role="row"><div role="cell">What to do each day</div><div class="vs-them" role="cell">Everyone guesses</div><div class="vs-us" role="cell">Your daily checklist, in your order, and this week's focus</div></div>
+      <div class="vs-row" role="row"><div role="cell">What to post</div><div class="vs-them" role="cell">Everyone posts their own way</div><div class="vs-us" role="cell">Your way of posting and your post ideas, and their AI writes like you</div></div>
+      <div class="vs-row" role="row"><div role="cell">Team calls</div><div class="vs-them" role="cell">You post the link and hope</div><div class="vs-us" role="cell">A reminder an hour before, with Join the call</div></div>
+      <div class="vs-row" role="row"><div role="cell">Who's working</div><div class="vs-them" role="cell">You find out when someone quits</div><div class="vs-us" role="cell">Who reached out this week, and who needs a nudge</div></div>
+    </div>
+  </section>
+
+  <!-- ============================== WHAT YOU GET -->
+  <section class="sec" id="features">
+    <div class="sec-head">
+      <span class="eyebrow">What you get</span>
+      <h2>Everything in PRO, plus <span class="aix-grad">training, announcements and calls for your team</span></h2>
+    </div>
+    <ul class="feats">
+      <li><i class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 2.5c.5 4.6 3.4 7.5 8 8-4.6.5-7.5 3.4-8 8-.5-4.6-3.4-7.5-8-8 4.6-.5 7.5-3.4 8-8Z"/></svg></i><b>Your AI sets up your team</b><span>Send ChatGPT, Claude, Muse or Grok what you already have. It loads your welcome message and training, and copies your websites for your team.</span></li>
+      <li><i class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></i><b>Your team board</b><span>Your training, scripts, links, photos and PDFs in one place, behind one Add button.</span></li>
+      <li><i class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4z"/></svg></i><b>Training in order</b><span>Number your videos. Your team sees a tick on each one they've watched, and what's up next.</span></li>
+      <li><i class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></i><b>Team announcements</b><span>Tell your whole team something at once, without it getting buried.</span></li>
+      <li><i class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></i><b>Who saw it</b><span>Know who read your announcement and who didn't.</span></li>
+      <li><i class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.5 12.4c0 4-3.8 7.2-8.5 7.2a10 10 0 0 1-2.6-.34L4 21l1.2-3.4A6.9 6.9 0 0 1 3.5 12.4c0-4 3.8-7.2 8.5-7.2s8.5 3.2 8.5 7.2z"/></svg></i><b>Message one person</b><span>Talk to anyone on your team privately, right in the app.</span></li>
+      <li><i class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 15l2 2 4-4"/></svg></i><b>Your team's daily checklist</b><span>Pick the items, put them in your order and add up to 12 daily actions of your own, plus one line for the week.</span></li>
+      <li><i class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></i><b>Your team's social plan</b><span>Write how your team posts, pick what kind of post goes on each day and add your own post ideas. Their AI writes posts your way.</span></li>
+      <li><i class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></i><b>A first week for new people</b><span>Steps that open on the day you pick, with an app alert each day to the next one.</span></li>
+      <li><i class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/></svg></i><b>Bring your training over</b><span>Paste your Boards, Milkshake, Linktree or Google Drive link, and your training comes over to your team board.</span></li>
+      <li><i class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h.01M12 8h.01M16 12h.01"/></svg></i><b>Your team's look</b><span>Your team's name, color and welcome message, and the funnels new people start with.</span></li>
+      <li><i class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 3H2l8 9.46V19l4 2v-8.54z"/></svg></i><b>Funnels for your team</b><span>Make or copy a page once. Each person gets their own copy, with their name, phone and links on it.</span></li>
+      <li><i class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3h-3z"/></svg></i><b>Join my team link and QR code</b><span>How people get on your team.</span></li>
+      <li><i class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3"/></svg></i><b>Team calls</b><span>Your team gets a reminder, so nobody forgets the call.</span></li>
+      <li><i class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></i><b>My team</b><span>See who's working, without asking around.</span></li>
+    </ul>
+    <div class="pro-more"><button type="button" class="btn btn-ghost" data-pro-open>See what you get in PRO</button></div>
+  </section>
+
+  <!-- ============================== THE SCREENS (real ones, from a demo team) -->
+  <section class="sec split" id="screens">
+    <div class="split-copy">
+      <span class="eyebrow">What your team sees</span>
+      <h2>Your announcement, <span class="aix-grad">on every phone on your team</span></h2>
+      <p>Your photo, your video and your button, right in the app. They can cheer or reply to you privately.</p>
+      <ul class="ticks">
+        <li><b>A buzz on their phone</b> with your name.</li>
+        <li><b>Leaders on your team can pass it on,</b> and it still says it's from you.</li>
+        <li><b>It sits next to their leads,</b> so they see it when they work.</li>
+      </ul>
+    </div>
+    <div class="split-photo ph-sec" data-shot="member-announcement">
+      <div class="ph-mock"><div class="ph-scr"><img src="/_pf/sales/beneve/leader-member.webp?v=1204n" alt="A team announcement about Glutathione+ on a team member's phone, with a photo and a Join the call button"></div></div>
+    </div>
+  </section>
+
+  <section class="sec split" id="screens-leader">
+    <div class="split-photo ph-sec" data-shot="leader-my-team">
+      <div class="ph-mock"><div class="ph-scr"><img src="/_pf/sales/beneve/leader-my-team.webp?v=1204n" alt="My team on the leader's phone, with this week's numbers and what to do"></div></div>
+    </div>
+    <div class="split-copy">
+      <span class="eyebrow">What you see</span>
+      <h2>Your team and what to do next, <span class="aix-grad">on one screen</span></h2>
+      <p>Open My team for this week's numbers. Post an announcement, schedule a call or invite someone, each one tap away.</p>
+      <ul class="ticks">
+        <li><b>Most active first,</b> with how many people each one reached out to.</li>
+        <li><b>You see how they're doing, never their leads.</b></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============================== BUILT FOR REAL TEAMS (Jeff 2026-12-09: "update leader sales pages also w relevant faqs ... joining multiple teams and passing trainings. We can make sections for those features too"). 1492 many teams, 1495 training from your leader, 1499 team admins, 1505 who sees it. -->
+  <section class="sec" id="real-teams">
+    <div class="sec-head">
+      <span class="eyebrow">Built for real teams</span>
+      <h2>Your team, your leader's team, <span class="aix-grad">and everyone in between</span></h2>
+    </div>
+    <ul class="feats">
+      <li><i class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></i><b>On more than one team</b><span>Your people can be on your team and their sponsor's at the same time, up to 5 teams.</span></li>
+      <li><i class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></i><b>Your leader's training, on your team</b><span>Show the training your own leader made. When they change it, your team sees the change.</span></li>
+      <li><i class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></i><b>You keep control of yours</b><span>Leaders under you can show your training on their teams, but they can't change it. Turn that off any time.</span></li>
+      <li><i class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M1 21v-1a6 6 0 0 1 12 0v1M19 8v6M16 11h6"/></svg></i><b>Help running your team</b><span>Add up to 3 people from your team as admins to post announcements, approve new people, add training and keep your team board up to date.</span></li>
+      <li><i class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></i><b>The right people see it</b><span>Show each thing to everyone, to the leaders on your team, or only to people who joined in the last 30 days.</span></li>
+      <li><i class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></i><b>You approve who joins</b><span>People search for your name and ask to join, and nobody gets on your team until you say yes.</span></li>
+    </ul>
+  </section>
+
+  <!-- ============================== ASK YOUR AI (Jeff 2026-12-04: "we need a run it all from your AI with our MCP section"). Only what
+       the AI does today: my_team (needs TEAM_READY on, lib/ai-connector.mjs), shark_write, make_page, and the leader back office (my_back_office, team_training_setup, team_call, team_settings, team_announce; Jeff 2026-12-07: "yes its all coming soon"), and the team board (team_board, 1505; Jeff 2026-12-09:
+       "i want to pitch these leaders 'hey you can just run it all and load it in from your ai'"). Goes live with the board. -->
+  <section class="aix" id="ask-ai" data-post="/_pf/sales/beneve/post.webp">
+    <div class="aix-spot" aria-hidden="true"></div>
+    <div class="aix-floor" aria-hidden="true"></div>
+    <div class="aix-wrap">
+      <span class="aix-pill"><i></i>Included in LEADER</span>
+      <h2>Lead your team from <span class="aix-grad">ChatGPT, Claude, Muse or Grok</span>.</h2>
+      <p class="aix-lede">Already have a system? Connect once and say "Use Marketing Shark to set up my team." Send it what you have: your welcome message, your training videos and docs, the websites your team sends people to. It loads it all in, and copies each website so every person on your team gets their own. Then ask who needs a nudge, or what your team should post. Nothing goes to your team until you say yes.</p>
+      <div class="aix-btns"><a href="https://marketingshark.app/ai" class="btn" target="_blank" rel="noopener">See how it works</a></div>
+      <div class="aix-works">Works with
+        <span><svg class="mk-gpt" data-mark="gpt"></svg>ChatGPT</span>
+        <span><svg class="mk-cld" data-mark="cld"></svg>Claude</span>
+        <span>Muse</span>
+        <span><svg class="mk-grk" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M17.6 8.2A7.2 7.2 0 1 0 19.2 12"/><path d="M8.6 15.4 20.4 3.6"/></svg>Grok</span>
+      </div>
+      <div class="aix-stage">
+        <div class="aix-float f1"><div><span class="q">YOU ASK</span><b>"Who on my team needs a nudge?"</b></div></div>
+        <div class="aix-float f2"><div><span class="q">YOU ASK</span><b>"Use Marketing Shark to set up my team"</b></div></div>
+        <div class="aix-float f3"><div><span class="q">YOU ASK</span><b>"Write a text for Marcus"</b></div></div>
+        <div class="aix-float f4"><div><span class="q">YOU ASK</span><b>"Make me a funnel for Glutathione+"</b></div></div>
+        <div class="aix-chat" data-demo="leader" data-nudge="I'd love to hear how your week went. Got 5 minutes for a call?" data-ask="Make me a funnel for Glutathione+" data-fn-title="Glutathione+ info" data-fn-head="Curious about Glutathione+?" data-fn-sub="Tell me where to send the info." data-fn-btn="Send me the info" data-host="gpt" data-input="1"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== HOW IT WORKS -->
+  <section class="sec" id="how">
+    <div class="sec-head">
+      <span class="eyebrow">How it works</span>
+      <h2>From sign-up to <span class="aix-grad">your team, set up and working</span></h2>
+    </div>
+    <div class="split-photo sec-photo why-photo"><img src="/_pf/sales/mlm/photo-couch.jpg" alt="A rep on her couch smiling at her phone" loading="lazy">
+      <div class="notif n-on-photo"><img src="/_pf/shark-icon.png" alt=""><div><b>12 of 15 opened your announcement</b><span>👏 9 cheers. Tap to see who hasn't.</span></div><small>now</small></div>
+    </div>
+    <ol class="steps">
+      <li><span class="step-n">1</span><h3>Get LEADER</h3><p>Add your name, your phone and your Beneve link. Your own funnels and follow-ups come ready too.</p></li>
+      <li><span class="step-n">2</span><h3>Send your AI what you have</h3><p>Your training, your welcome message, your funnels. It loads them in for your team.</p></li>
+      <li><span class="step-n">3</span><h3>Invite your team</h3><p>Send them your Join my team link, then post your first announcement. Every phone on your team buzzes.</p></li>
+    </ol>
+  </section>
+
+  <!-- ============================== FUNNELS FOR YOUR TEAM (Jeff 2026-12-13: "we need a section on here about loading funnels in.... with screenshots? like thats a big deal"; then "these would be custom funnels made by their own ai for their team", the waitlist for a summer sale his example) -->
+  <section class="sec" id="bring-funnels">
+    <div class="sec-head">
+      <span class="eyebrow">Your funnels</span>
+      <h2>Make a funnel once, <span class="aix-grad">your whole team uses it</span></h2>
+      <p>Tell your AI what you want, like a waitlist page for your next sale. Or send it the link to a funnel you already have in GoHighLevel. Tap Share with your team, and every person on your team gets their own copy with their name, phone and links on it.</p>
+    </div>
+    <ol class="bf-grid">
+      <li><span class="step-n">1</span><h3>Ask your AI</h3>
+        <div class="bf-ph"><div class="ph-mock"><div class="ph-scr"><div class="bf-chat">
+          <div class="me">Make a waitlist page my team can use to promote our summer electrolyte sale. People sign up to get early access.</div>
+          <div class="ai"><b>Done.</b>It's in Your own funnels, with a sign-up form for early access. Check it, publish it, then tap Share with your team.</div>
+        </div></div></div></div></li>
+      <li><span class="step-n">2</span><h3>Check it and share</h3>
+        <div class="bf-ph"><div class="ph-mock"><div class="ph-scr"><img src="/_pf/sales/beneve/funnel-share.webp?v=1213" alt="A funnel copied into the app, with its Share with your team button" loading="lazy"></div></div></div></li>
+      <li><span class="step-n">3</span><h3>Your team gets their own copy</h3>
+        <div class="bf-ph"><div class="ph-mock"><div class="ph-scr"><img src="/_pf/sales/beneve/funnel-copy.webp?v=1213" alt="The same funnel in a team member's app, as their own copy" loading="lazy"></div></div></div></li>
+    </ol>
+  </section>
+
+  <!-- ============================== WHAT YOUR TEAM GETS ON THE LOWEST PLAN (Jeff 2026-12-09: "lets list what they get from the leader in the
+       free account AND what they dont get"; scripts for free members, 1511) -->
+  <section class="sec" id="team-plans">
+    <div class="sec-head">
+      <span class="eyebrow">Your team</span>
+      <h2>What your team gets from you <span class="aix-grad">on a free account</span></h2>
+      <p>Your team doesn't need LEADER. This is what reaches them from you, and what moving up to LITE adds.</p>
+    </div>
+    <div class="vs" role="table" aria-label="What your team gets from you on a free account, compared with LITE">
+      <div class="vs-row vs-head" role="row"><div role="cell"></div><div class="vs-them" role="columnheader">Free account</div><div class="vs-us" role="columnheader">LITE, $27 a month</div></div>
+      <div class="vs-row" role="row"><div role="cell">Your announcements</div><div class="vs-them vs-yes" role="cell">Yes, on their phone</div><div class="vs-us" role="cell">Yes</div></div>
+      <div class="vs-row" role="row"><div role="cell">Your training, in your order, and first-week checklist</div><div class="vs-them vs-yes" role="cell">Yes</div><div class="vs-us" role="cell">Yes</div></div>
+      <div class="vs-row" role="row"><div role="cell">Team calls, with a reminder</div><div class="vs-them vs-yes" role="cell">Yes</div><div class="vs-us" role="cell">Yes</div></div>
+      <div class="vs-row" role="row"><div role="cell">Your daily actions and this week's focus</div><div class="vs-them vs-yes" role="cell">Yes, at the top of their day</div><div class="vs-us" role="cell">Yes</div></div>
+      <div class="vs-row" role="row"><div role="cell">A private message from you</div><div class="vs-them vs-yes" role="cell">Yes</div><div class="vs-us" role="cell">Yes</div></div>
+      <div class="vs-row" role="row"><div role="cell">Your scripts</div><div class="vs-them vs-yes" role="cell">Yes, with their What Is page as the link</div><div class="vs-us" role="cell">Yes, with your funnel as the link</div></div>
+      <div class="vs-row" role="row"><div role="cell">Your funnels</div><div class="vs-them" role="cell">No</div><div class="vs-us" role="cell">Yes, with their own name on the emails</div></div>
+      <div class="vs-row" role="row"><div role="cell">Follow-up emails to their own leads</div><div class="vs-them" role="cell">No</div><div class="vs-us" role="cell">Yes</div></div>
+      <div class="vs-row" role="row"><div role="cell">The app's own daily to-do list and reminders</div><div class="vs-them" role="cell">No</div><div class="vs-us" role="cell">Yes</div></div>
+    </div>
+  </section>
+
+  <!-- ============================== PRICE -->
+  <section class="sec" id="packages">
+    <div class="sec-head">
+      <span class="eyebrow">Price</span>
+      <h2>One price for you. <span class="aix-grad">Your team picks the pricing that works for them.</span></h2>
+      <p>{{terms}} Cancel any time.</p>
+    </div>
+    <div class="plans">
+      <article class="plan plan-pro plan-leader">
+        <span class="plan-flag plan-flag-new">For team leaders</span>
+        <h3>LEADER</h3>
+        <div class="plan-price">{{price.leader}}</div>
+        <p class="plan-sub">Everything in PRO, plus your whole team in one place.</p>
+        <ul>
+          <li><b>Everything in PRO</b></li>
+          <li>No limit on funnels of your own</li>
+          <li>Your AI sets up your team from what you have</li>
+          <li>Your own team, with a join link and QR code</li>
+          <li>Team training and a first week, day by day</li>
+          <li>Announcements, and who opened them</li>
+          <li>Share your funnels with your team</li>
+          <li>Team calls with reminders</li>
+          <li>Your team's daily checklist and social plan</li>
+          <li>Bring your training over from Boards, Drive and more</li>
+          <li>Your team's numbers, and who needs a nudge</li>
+          <li>Edit your own follow-up emails</li>
+        </ul>
+        <a href="/buy/beneve/order?tier=leader" class="btn btn-block">Launch with LEADER</a>
+        <p class="acct-q"><button type="button" data-acct-open>I already have an account. How do I upgrade?</button></p>
+      </article>
+    </div>
+    <div class="free3">
+      <span class="free3-n">3</span>
+      <p><b>Refer three, half price. Refer six, free.</b> When three people you refer are on a paid plan, your LEADER plan is half price. At six, it's free for as long as they stay. Texting and email packages are still charged.</p>
+    </div>
+  </section>
+
+  <!-- ============================== FAQ -->
+  <section class="sec" id="faq">
+    <div class="sec-head"><span class="eyebrow">Questions</span><h2>Before you sign up</h2></div>
+    <div class="faq">
+      <details><summary>Does my team need LEADER too?</summary><p>No. LEADER is for you. Everyone on your team gets your announcements, calls and training, whatever plan they're on. Your scripts and funnels depend on their plan:</p><p><strong>Free:</strong> your scripts, with their What Is page as the link. No funnels.</p><p><strong>LITE, $27 a month:</strong> your scripts, and every funnel you share with your team, with their own name on the emails. The pages stay as you made them.</p><p><strong>PRO, $47 a month:</strong> your scripts and funnels, plus funnels of their own.</p></details>
+      <details><summary>My team is already on Shark. Can they join my team?</summary><p>Yes. Send them your Join my team link, or they can open Your teams from Home or Account and search for your name. You get an alert to approve them.</p></details>
+      <details><summary>Do I pay for my team?</summary><p>No. Each person on your team signs up and pays for their own package.</p></details>
+      <details><summary>How do people get on my team?</summary><p>Send them your Join my team link or show them your QR code. When they set up their account, they ask to join your team, and you get an alert to approve them. Someone already on Legacy Shark can open Your teams and search for your name.</p></details>
+      <details><summary>Can someone be on more than one team?</summary><p>Yes, up to 5. Someone can be on your team and their sponsor's at the same time. They tap Your teams to switch between them, and each team keeps its own announcements and training.</p></details>
+      <details><summary>I'm on my own leader's team. Can I share their training with my team?</summary><p>Yes, if your leader allows it. Their training shows on your team just as they made it, and when they change it, your team sees the change. Someone on both teams sees it once.</p></details>
+      <details><summary>Can leaders under me share my training?</summary><p>Yes. Each folder has a Let leaders under you share this switch, on unless you turn it off. They can show it on their team or not, but they can't change it. Turn the switch off and it comes off their teams too.</p></details>
+      <details><summary>Do I have to load everything in myself?</summary><p>No. Connect ChatGPT, Claude, Muse or Grok and say "Use Marketing Shark to set up my team." Send it your welcome message, your training and the websites your team uses, and it loads them in. Nothing goes to your team until you say yes.</p></details>
+      <details><summary>Can someone help me run my team?</summary><p>Yes. Add up to 3 people from your team as admins, on any plan, at no cost. They can post announcements, approve people who ask to join, add training and keep your team board up to date. Everything else stays yours.</p></details>
+      <details><summary>Can I show something to new people only?</summary><p>Yes. Everything on your team board has Who sees it: everyone, the leaders on your team, or people who joined in the last 30 days.</p></details>
+      <details><summary>Can I see my team's leads?</summary><p>No. You see how each person is doing, like how many people they reached out to this week, but their leads stay private to them.</p></details>
+      <details><summary>Do announcements go out by text or email?</summary><p>No. They go to your team in the app, with a notification on their phone, so it costs you nothing to send.</p></details>
+      <details><summary>Do I need to be good with technology?</summary><p>If you can post on Facebook, you can do this. Each screen tells you what to tap, and you can chat with support from inside the app.</p></details>
+      <!-- "Can I try it first?" (SHARK3) comes back at LEADER's go-live. -->
+      <details><summary>Can I cancel?</summary><p>Yes, any time. Your account stays on until the end of the period you've paid for.</p></details>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <img src="/_pf/sales/beneve/logo.svg" alt="Legacy Shark" class="foot-logo logo-wide" data-logo>
+  <span>Copyright {{year}} Marketing Shark LLC | All Rights Reserved · <a href="https://marketingshark.app/terms">Terms and Conditions</a> · <a href="/privacy">Privacy Policy</a></span>
+</footer>
+
+<button type="button" class="theme-flip" data-theme-flip aria-label="Switch to light mode" title="Light or dark">
+  <svg class="tf-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.2M12 19.8V22M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2 12h2.2M19.8 12H22M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg>
+  <svg class="tf-moon" viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
+</button>
+<!-- A plan button asks for a name and email first, so a checkout that isn't finished is still a lead (0264, Jeff 2026-10-14). tour.js opens it. -->
+<dialog class="optin" id="optin" data-sales-key="beneve" aria-labelledby="optin-h">
+  <form class="optin-in" method="dialog" novalidate>
+    <button type="button" class="optin-x" data-optin-close aria-label="Close">&times;</button>
+    <h3 id="optin-h">Let's get your <span data-optin-tier>account</span> started</h3>
+    <p>Your name and email carry over to the order form, and that email is the one you'll sign in with.</p>
+    <label><span>Full name</span><input name="name" autocomplete="name" required></label>
+    <label><span>Email</span><input name="email" type="email" autocomplete="email" inputmode="email" required></label>
+    <label><span>Mobile number (optional)</span><input name="mobile" type="tel" autocomplete="tel" inputmode="tel"></label>
+    <label class="optin-texts"><input name="texts" type="checkbox" value="1"><span>Text me from Marketing Shark about my account and my order. How often varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. <a href="https://marketingshark.app/terms" target="_blank" rel="noopener">Terms and Conditions</a> &middot; <a href="https://marketingshark.app/privacy" target="_blank" rel="noopener">Privacy Policy</a></span></label>
+    <input name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+    <p class="optin-err" role="alert" hidden></p>
+    <button type="submit" class="btn btn-block">Continue to checkout</button>
+  </form>
+</dialog>
+
+<!-- Questions? Ask us: answered by Jeff and Joe from Telegram (0264). Hidden until the server says someone is there (tour.js). -->
+<div class="chat" id="chat" data-sales-key="beneve" hidden>
+  <button type="button" class="chat-open" data-chat-toggle aria-expanded="false" aria-controls="chat-panel">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Questions?</span><i class="chat-dot" hidden></i>
+  </button>
+  <section class="chat-panel" id="chat-panel" hidden aria-label="Chat with us">
+    <header><div><b>Questions? Ask us</b><small data-chat-sub></small></div><button type="button" class="chat-x" data-chat-toggle aria-label="Close">&times;</button></header>
+    <div class="chat-log" data-chat-log aria-live="polite"></div>
+    <form class="chat-form" data-chat-form novalidate>
+      <div class="chat-who" data-chat-who>
+        <input name="name" placeholder="Your name" autocomplete="name">
+        <input name="email" type="email" placeholder="Your email" autocomplete="email" inputmode="email">
+      </div>
+      <input name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+      <div class="chat-say"><textarea name="message" rows="2" placeholder="Type your question"></textarea><button type="submit" class="btn">Send</button></div>
+      <p class="chat-err" role="alert" hidden></p>
+    </form>
+  </section>
+</div>
+<script>/* the light/dark switch, before paint so a returning visitor's choice never flashes */
+(function(){try{if(localStorage.getItem("sales-theme-beneve")==="flip"){document.documentElement.classList.add("flip");var b=document.body;b.classList.toggle("theme-light");b.classList.toggle("theme-dark");}}catch(e){}})();</script>
+<script src="/_pf/sales/tour.js?v=cbca0b3f8e" defer></script>
+<script src="/_pf/sales/ai-hero.js?v=ac4ea2e36f" defer></script>
+<!-- See what you get in PRO (as mlm-leader.html, 973ad9969): the PRO plan's list from beneve.json. -->
+<style>.pro-more{text-align:center;margin-top:28px}.pro-dlg{border:0;padding:0;border-radius:22px;max-width:420px;width:calc(100% - 32px);background:var(--card);color:var(--text);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.pro-dlg::backdrop{background:rgba(0,0,0,.55)}.pro-dlg h2{margin:0;font-size:24px;color:var(--strong,var(--text))}.pro-dlg p{margin:0;color:var(--text-soft);font-size:16px}
+.pro-dlg .pro-x{position:absolute;top:10px;right:12px;background:none;border:0;color:var(--text-soft);font-size:26px;line-height:1;cursor:pointer;padding:6px}
+.pro-dlg .pro-in{padding:26px 24px;display:flex;flex-direction:column;gap:12px;max-height:min(80vh,640px);overflow:auto}
+.pro-dlg .ticks{margin:4px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;font-size:16px;text-align:left}</style>
+<dialog class="pro-dlg" id="pro-list" aria-labelledby="pro-h">
+  <button type="button" class="pro-x" aria-label="Close" data-pro-close>&times;</button>
+  <div class="pro-in">
+    <h2 id="pro-h">Everything in PRO</h2>
+    <p>LEADER comes with all of this, plus your team.</p>
+    <ul class="ticks in">
+      <li><i></i>Done-for-you Beneve funnels</li>
+      <li><i></i>Follow-up emails and texts, written for you</li>
+      <li><i></i>Lead alerts on your phone</li>
+      <li><i></i>Trackable links: see who watched</li>
+      <li><i></i>A daily to-do list</li>
+      <li><i></i>Your phone contacts, sorted into who to reach out to</li>
+      <li><i></i>Texts ready to send to people you know</li>
+      <li><i></i>Posts and video ideas for each funnel</li>
+      <li><i></i>Check a post before you share it</li>
+      <li><i></i>Email up to 500 leads at once, three times a day</li>
+      <li><i></i>A ready-made post every day</li>
+      <li><i></i>Social searches for today's topic</li>
+      <li><i></i>Reddit and Quora picks each day</li>
+      <li><i></i>Facebook groups near you to join</li>
+      <li><i></i>Personalize: any post or script, in your voice</li>
+      <li><i></i>Connect your Shark account to ChatGPT, Claude, Muse or Grok</li>
+      <li><i></i>Chat support in the app</li>
+    </ul>
+    <button type="button" class="btn btn-block" data-pro-close>Close</button>
+  </div>
+</dialog>
+<script>(function(){var d=document.getElementById("pro-list");if(!d)return;
+document.addEventListener("click",function(e){if(!e.target.closest)return;if(e.target.closest("[data-pro-open]")){e.preventDefault();if(d.showModal)d.showModal();else d.setAttribute("open","");}if(e.target.closest("[data-pro-close]"))d.close();});
+d.addEventListener("click",function(e){if(e.target===d)d.close();});})();</script>
+<script>(function(){if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches)return;document.documentElement.classList.add("tick-anim");var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{rootMargin:"0px 0px -12% 0px"});document.querySelectorAll(".skim .ticks").forEach(function(u){io.observe(u)})})();</script>
+<style>.acct-q{margin:12px 0 0;text-align:center}
+.acct-q button{background:none;border:0;padding:4px;font:inherit;font-size:15px;color:inherit;opacity:.85;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.acct-q button:hover{opacity:1}
+.acct-dlg{border:0;padding:0;border-radius:22px;max-width:440px;width:calc(100% - 32px);background:#fff;color:#1a1a1a;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.acct-dlg::backdrop{background:rgba(0,0,0,.6)}
+.acct-dlg .acct-in{padding:28px 24px 24px;display:flex;flex-direction:column;gap:12px;text-align:left;max-height:min(85vh,640px);overflow:auto}
+.acct-dlg h2{margin:0;font-size:22px;line-height:1.25;color:#1a1a1a}
+.acct-dlg p{margin:0;font-size:16px;line-height:1.5;color:#333}
+.acct-dlg ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px;font-size:16px;line-height:1.45;color:#1a1a1a}
+.acct-dlg .acct-x{position:absolute;top:10px;right:12px;background:none;border:0;color:#666;font-size:26px;line-height:1;cursor:pointer;padding:6px}
+.acct-dlg .acct-go{display:block;text-align:center;margin-top:4px}
+.acct-dlg .acct-close{background:none;border:0;font:inherit;font-size:15px;color:#555;text-decoration:underline;cursor:pointer;padding:6px}</style>
+<dialog class="acct-dlg" id="acct-help" aria-labelledby="acct-h">
+  <button type="button" class="acct-x" aria-label="Close" data-acct-close>&times;</button>
+  <div class="acct-in">
+    <h2 id="acct-h">Move up to LEADER from your account</h2>
+    <p>Do this in your web browser, on your computer or your phone. It isn't in the phone app.</p>
+    <ol>
+      <li>Sign in to your account on this website.</li>
+      <li>Tap the menu (the three lines at the top).</li>
+      <li>Tap <b>Upgrades</b>.</li>
+      <li>Under <b>Move up to LEADER</b>, tap <b>See LEADER</b>.</li>
+    </ol>
+    <p>You keep everything in your account, and you see the price before anything is charged.</p>
+    <a href="/_app/upgrade?to=leader" class="btn btn-block acct-go">Sign in and move up</a>
+    <button type="button" class="acct-close" data-acct-close>Close</button>
+  </div>
+</dialog>
+<script>(function(){var d=document.getElementById("acct-help");if(!d)return;
+document.addEventListener("click",function(e){if(!e.target.closest)return;if(e.target.closest("[data-acct-open]")){e.preventDefault();if(d.showModal)d.showModal();else d.setAttribute("open","");}if(e.target.closest("[data-acct-close]"))d.close();});
+d.addEventListener("click",function(e){if(e.target===d)d.close();});})();</script>
+</body>
+</html>

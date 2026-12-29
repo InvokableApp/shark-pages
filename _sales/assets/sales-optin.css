@@ -1,0 +1,55 @@
+/* sales-optin.css: the button, a plan button's opt-in and the Questions chat (0264), on every sales page: the designed
+   ones (sales.css imports it) and the swipe page (nueva-swipe.html loads only this, since its reel has its own .rl-*).
+   Colours are the page's --vars. */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 24px;border-radius:999px;background:linear-gradient(135deg,var(--brand-hi),var(--brand) 55%,var(--brand-deep));color:var(--btn-ink,#fff);font-weight:650;text-decoration:none;font-size:16px;box-shadow:0 0 0 1px rgba(255,255,255,.12) inset,0 10px 30px -10px rgba(var(--brand-rgb),.8);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 0 0 1px rgba(var(--fg-rgb),.18) inset,0 14px 36px -10px rgba(var(--brand-rgb),.95)}
+.btn-block{display:flex;width:100%}
+
+/* A plan button's opt-in (0264, Jeff 2026-10-14: "the pricing charts open an optin popup ... so we can track abandon cart") */
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.optin{border:0;padding:0;background:transparent;color:var(--text);max-width:440px;width:calc(100% - 32px)}
+.optin::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(4px)}
+.optin-in{position:relative;display:grid;gap:14px;padding:28px 24px 24px;border-radius:var(--r);background:var(--ink);box-shadow:0 0 0 1px var(--line-2) inset,0 30px 80px -20px rgba(0,0,0,.7)}
+.optin h3{margin:0;padding-right:28px;font-size:22px;line-height:1.2;color:var(--strong);text-wrap:balance}
+.optin p{margin:0;font-size:15px;opacity:.8}
+.optin label{display:grid;gap:6px;font-size:14px;font-weight:600}
+.optin input,.chat input,.chat textarea{font:inherit;font-size:16px;color:var(--strong);background:rgba(var(--fg-rgb),.05);border:0;box-shadow:0 0 0 1px var(--line-2) inset;border-radius:12px;padding:12px 14px;width:100%;box-sizing:border-box}
+.optin input:focus,.chat input:focus,.chat textarea:focus{outline:2px solid var(--brand);outline-offset:1px}
+.optin-x,.chat-x{position:absolute;top:12px;right:12px;width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:var(--strong);font-size:26px;line-height:1;cursor:pointer}
+/* The optional yes to texts from us (Marketing Shark LLC's own A2P campaign, 2026-12-18): never ticked for them, a box
+   beside the words rather than a full-width field. The words and links are the order form's (sales-copy.mjs ORDER.texts). */
+.optin .optin-texts{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;font-weight:400;line-height:1.45;opacity:.85}
+.optin .optin-texts input{flex:none;width:20px;height:20px;margin:1px 0 0;padding:0;box-shadow:none;accent-color:var(--brand)}
+.optin .optin-texts a{color:inherit}
+.optin-err,.chat-err{color:#ff7a6b;font-size:14px;opacity:1!important}
+.btn-block{width:100%}
+button.btn{border:0;cursor:pointer;font-family:inherit}
+
+/* Questions? Ask us (0264): Jeff and Joe answer from Telegram; next to the light/dark switch */
+.chat{position:fixed;z-index:61;right:76px;bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+.chat-open{position:relative;height:48px;display:flex;align-items:center;gap:8px;padding:0 18px 0 14px;border:0;border-radius:999px;cursor:pointer;font:650 15px var(--body);color:#fff;
+  background:linear-gradient(135deg,var(--brand-hi),var(--brand) 55%,var(--brand-deep));box-shadow:0 0 0 1px rgba(255,255,255,.12) inset,0 12px 30px -10px rgba(var(--brand-rgb),.9)}
+.chat-open svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.chat-dot{position:absolute;top:6px;right:8px;width:10px;height:10px;border-radius:50%;background:var(--new,#E8692F);box-shadow:0 0 0 2px var(--ink)}
+.chat.open .chat-open{display:none}
+.chat-panel{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:min(380px,calc(100vw - 32px));max-height:min(560px,calc(100dvh - 120px));display:flex;flex-direction:column;
+  border-radius:var(--r);background:var(--ink);color:var(--text);box-shadow:0 0 0 1px var(--line-2) inset,0 30px 80px -20px rgba(0,0,0,.75);overflow:hidden}
+.chat-panel header{position:relative;padding:16px 56px 14px 18px;border-bottom:1px solid var(--line)}
+.chat-panel header b{display:block;color:var(--strong);font-size:17px}
+.chat-panel header small{display:block;font-size:13.5px;opacity:.75;margin-top:2px}
+.chat-x{top:10px}
+.chat-log{flex:1;min-height:60px;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.chat-log:empty{display:none}
+.chat-m{max-width:85%;padding:9px 13px;border-radius:16px;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere}
+.chat-m.me{align-self:flex-end;background:var(--brand);color:#fff;border-bottom-right-radius:5px}
+.chat-m.team{align-self:flex-start;background:rgba(var(--fg-rgb),.07);color:var(--strong);border-bottom-left-radius:5px}
+.chat-m.team i{display:block;font-style:normal;font-size:12px;opacity:.65;margin-bottom:2px}
+.chat-note{align-self:center;text-align:center;font-size:13px;opacity:.7;max-width:90%}
+.chat-form{display:grid;gap:8px;padding:12px 14px 14px;border-top:1px solid var(--line)}
+.chat-who{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chat-who[hidden]{display:none}
+.chat-say{display:flex;gap:8px;align-items:flex-end}
+.chat-say textarea{resize:none;min-height:46px;max-height:140px}
+.chat-say .btn{padding:12px 18px;flex:none}
+@media (max-width:640px){.chat-open span{display:none}.chat-open{padding:0 14px}.chat-who{grid-template-columns:1fr}}
+.chat[hidden],.chat-panel[hidden],.chat-dot[hidden],.optin-err[hidden],.chat-err[hidden]{display:none}

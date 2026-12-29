@@ -1,0 +1,290 @@
+<!doctype html>
+<!-- SHARK Scaling Packages: Joe's done-for-you service, sold on our own order form on Joe's Recurly (Jeff, 2026-10-06).
+     Not a system page: buy.mjs serves this file as it is, at marketingshark.app/scale (hub.mjs). It wears the designed sales
+     page's look (sales.css) in the house Shark purple. Copy is Joe's (sharksoftware.ai/scaling-packages), tidied.
+     The buttons go to /scale-checkout-ultra / -elite (buy.mjs), which charge the Recurly plans
+     shark-scaling-ultra-monthly / -elite-monthly on mobilemindagency and land on /scale-thank-you. Images: src/assets/sales/scaling/, from that page. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SHARK Scaling Packages</title>
+<meta name="description" content="We run your ads, email and text your leads every week, and tell you the moment one replies. From $497 a month plus your ad spend.">
+<meta property="og:title" content="SHARK Scaling Packages">
+<meta property="og:description" content="We run your ads, email and text your leads every week, and tell you the moment one replies. From $497 a month plus your ad spend.">
+<meta property="og:image" content="/_pf/sales/scaling/hero-team.webp">
+<link rel="icon" href="/_pf/shark-icon.png" type="image/png">
+<meta name="theme-color" content="#0C0712">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Instrument+Sans:ital,wght@0,400..700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/_pf/sales/sales.css">
+<style>
+:root{--badge-ink:#FFFFFF;--brand:#7729EE;--brand-hi:#9B5CFF;--brand-deep:#571EAE;--brand-rgb:119,41,238;--ink:#0C0712;--ink-rgb:12,7,18;--ink-2:#130C1D;--ink-3:#1C122B;--card:#1A1127;--glass-rgb:28,17,44;--glow-rgb:181,140,242;--text:#F7F4FA;--text-2:#E2DCEA;--text-soft:#B3ABBF;--text-faint:#877D97;--accent:#C7A8FF;--accent-pale:#DCC9F7}
+.nav-logo img{height:26px}
+.hero{text-align:left;padding-bottom:20px}
+.hero-grid{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+.hero h1{margin:22px 0 18px;font-size:clamp(40px,6vw,72px);max-width:none}
+.hero .lede{margin:0;max-width:540px}
+.hero-btns{justify-content:flex-start}
+.price-line{margin-top:28px;display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px}
+.price-line .from{font:600 13px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--text-faint);width:100%}
+.price-line s{color:var(--text-faint);font:600 22px var(--display)}
+.price-line b{font:760 52px/1 var(--display);letter-spacing:-.02em;color:var(--strong)}
+.price-line b small{font-size:20px;color:var(--text-soft);font-weight:600}
+.price-line em{font-style:normal;color:var(--accent);font-size:15.5px;width:100%}
+/* Joe's slots counter (Jeff, 2026-10-06: "put the slots counter too ... joes strategy is just urgency"). The month
+   is filled in by the script at the bottom so it never shows a past month; the count is Joe's, set here by hand. */
+.slots{margin-top:24px;max-width:420px}
+.slots-top{display:flex;justify-content:space-between;align-items:baseline;font:600 13px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--text-soft)}
+.slots-top b{color:var(--strong);font-weight:700}
+.slots-bar{margin-top:8px;height:8px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}
+.slots-bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--brand),var(--brand-hi))}
+.sec-head .slots{margin:22px auto 0}
+.team{position:relative;border-radius:28px;overflow:hidden;background:var(--ink-2);box-shadow:0 0 0 1px rgba(var(--brand-rgb),.45) inset,0 40px 90px -40px rgba(var(--brand-rgb),.9)}
+.team img{width:100%;height:auto;aspect-ratio:1200/896;object-fit:cover}
+.team-tag{position:absolute;top:16px;right:16px}
+.team-names{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+.team-names div{padding:14px 10px;text-align:center}
+.team-names div+div{border-left:1px solid var(--line)}
+.team-names b{display:block;font-size:15px}
+.team-names small{font:500 11.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--text-faint)}
+
+.stack{display:grid;gap:16px}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:34px}
+.feat.flip .feat-art{order:-1}
+.feat-n{font:600 13.5px var(--mono);letter-spacing:.12em;color:var(--accent)}
+.feat h3{font-size:clamp(23px,2.6vw,30px);font-weight:700;margin:10px 0 14px;text-wrap:balance}
+.feat p{margin:0 0 12px;color:var(--text-soft);font-size:16px}
+.feat p:last-child{margin-bottom:0}
+.feat-art img{width:auto;max-width:100%;height:auto;max-height:520px;margin:0 auto;border-radius:18px;box-shadow:0 0 0 1px var(--line) inset}
+.feat-art.tall img{max-height:480px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pair .card{padding:30px}
+.pair .card h3{font-size:23px;margin:10px 0 12px}
+.pair .card p{margin:0 0 12px}
+.pair .card img{margin-top:18px;border-radius:14px;width:100%;height:auto}
+.only{display:inline-block;margin-left:10px;padding:3px 10px;border-radius:999px;font:700 11.5px var(--mono);letter-spacing:.08em;vertical-align:middle;background:var(--brand);color:#fff}
+
+.plan-price{font:760 46px/1 var(--display);letter-spacing:-.02em;margin-top:14px}
+.plan-price small{font-size:17px;font-weight:600;color:var(--text-soft)}
+.plan-count{position:absolute;top:32px;right:28px;font:600 12px var(--mono);letter-spacing:.08em;color:var(--text-faint)}
+.plan-pro .plan-count{color:var(--accent)}
+.plan li.no{color:var(--text-faint);text-decoration:line-through}
+.plan li.no::before{background:rgba(var(--fg-rgb),.06)}
+.plan li.no::after{border:0;width:8px;height:2px;left:5px;top:12px;transform:none;background:var(--text-faint)}
+
+.final{background:radial-gradient(circle at 50% 0%,rgba(var(--brand-rgb),.35),transparent 65%),var(--ink-2);box-shadow:0 0 0 1px var(--line) inset}
+.final h2{font-size:clamp(38px,6vw,68px);line-height:1}
+.final .hero-btns{justify-content:center}
+
+@media (max-width:900px){
+  .hero-grid,.feat,.pair{grid-template-columns:1fr}
+  .hero-grid{gap:36px}
+  .feat{gap:24px;padding:24px}
+  .feat.flip .feat-art{order:0}
+  .plans{gap:40px}
+}
+@media (max-width:640px){
+  .team-names b{font-size:13.5px}
+  .team-names small{font-size:10px}
+  .pair .card{padding:22px}
+  .plan-count{top:20px;right:20px}
+  .final{margin-left:16px;margin-right:16px;padding:56px 20px;border-radius:24px}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-in">
+    <a href="#top" class="nav-logo" aria-label="SHARK"><img src="/_pf/shark-logo.png" alt="SHARK"></a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#stack">What you get</a>
+      <a href="#pricing">Pricing</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="#pricing" class="btn btn-sm">Activate now</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="spot" aria-hidden="true"></div>
+    <div class="grid-floor" aria-hidden="true"></div>
+    <div class="hero-grid">
+      <div>
+        <span class="pill-tag"><i></i>SHARK SCALING PACKAGES</span>
+        <h1>We run your marketing. You close the leads.</h1>
+        <p class="lede">A simple, affordable, high-ROI package that gives you your time back. A team of experts generates your leads, builds your list and warms your prospects up, so they're ready for you to close.</p>
+        <div class="price-line">
+          <span class="from">Starting at</span>
+          <s>$5,000/mo</s>
+          <b>$497<small>/mo</small></b>
+          <em>+ whatever you'd like to spend on ads for leads</em>
+        </div>
+        <div class="slots" aria-label="Slots taken this month">
+          <div class="slots-top"><span><span class="slots-month">This month</span>: slots taken</span><b>6 / 10</b></div>
+          <div class="slots-bar"><i style="width:60%"></i></div>
+        </div>
+        <div class="hero-btns">
+          <a href="#pricing" class="btn">Activate now</a>
+          <a href="#stack" class="btn btn-ghost">What you get</a>
+        </div>
+      </div>
+      <figure class="team" style="margin:0">
+        <span class="pill-tag team-tag"><i></i>GAIN ACCESS TO US</span>
+        <img src="/_pf/sales/scaling/hero-team.webp" alt="Joe Dickinson, Jessica Shaffer and Nicole Linghor of the SHARK team" width="1000" height="747">
+        <figcaption class="team-names">
+          <div><b>Joe Dickinson</b><small>Founder / CEO</small></div>
+          <div><b>Jessica Shaffer</b><small>Chief Operations Officer</small></div>
+          <div><b>Nicole Linghor</b><small>Head of Client Fulfillment</small></div>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec" id="stack">
+    <div class="sec-head">
+      <span class="eyebrow">The offer stack</span>
+      <h2>What you get with a SHARK Scaling Package</h2>
+    </div>
+
+    <div class="stack">
+      <article class="card feat">
+        <div>
+          <span class="feat-n">01 · ADS</span>
+          <h3>We generate leads for you through paid ads</h3>
+          <p>Tell us how much you're comfortable spending on ads and the type of leads you want (customers, reps or both), and we handle the rest. Most clients start with between $100 and $1,000+ a month, depending on how hard they want to push.</p>
+          <p>You don't have to go big out of the gate. We recommend starting small, gathering real data and scaling from there: we look at your cost per lead, lead quality and conversion rates, and use those numbers to decide where to go next.</p>
+          <p>Your budget isn't set in stone. We review performance every month and raise, lower or adjust your spend, so your advertising grows with your business.</p>
+        </div>
+        <div class="feat-art"><img src="/_pf/sales/scaling/ads-poster.webp" alt="We run ads and generate leads for you, on Meta and Instagram" width="800" height="1000"></div>
+      </article>
+
+      <div class="pair">
+        <article class="card">
+          <span class="feat-n">02 · EMAILS</span>
+          <h3>We email your leads every week, on top of your automations</h3>
+          <p>As your list grows, steady nurturing matters. Most of what we send is value: content that builds trust, shows your authority and keeps people engaged, while moving them closer to buying or joining you in the business.</p>
+          <img src="/_pf/sales/scaling/panel-emails.webp" alt="" width="900" height="450">
+        </article>
+        <article class="card">
+          <span class="feat-n">03 · SMS SETUP</span>
+          <h3>We set up your texting, so we can text your leads{{soon}}</h3>
+          <p>Before you can text leads, your account needs A2P registration and approval from the carriers. It's slow and, frankly, a headache, so we do almost all of it. We'll need a few details from you; our team does the heavy lifting and gets you texting as fast as possible.</p>
+          <img src="/_pf/sales/scaling/panel-sms-setup.webp" alt="" width="900" height="450">
+        </article>
+      </div>
+
+      <article class="card feat flip">
+        <div>
+          <span class="feat-n">04 · TEXTS</span>
+          <h3>We text your leads, every week{{soon}}</h3>
+          <p>Texting is one of the most powerful ways to reach your leads, done right. The goal isn't to flood them. It's to give value, start conversations and put good offers in front of them in a short, direct way.</p>
+          <p>We send messages built to get a reply. When someone answers, you hear about it right away, so you can jump in, build the relationship and guide them toward the close.</p>
+        </div>
+        <div class="feat-art tall"><img src="/_pf/sales/scaling/nurture-leads.webp" alt="A text conversation with a lead who replies and is sent the link" width="700" height="933"></div>
+      </article>
+
+      <article class="card feat">
+        <div>
+          <span class="feat-n">05 · ALERTS</span>
+          <h3>We tell you the moment a lead starts talking</h3>
+          <p>Every time a lead replies to an email or a text, you're notified immediately. Our job is to tee up real conversations. Yours is to step in (a call, a text, a voice message) and turn them into closes.</p>
+        </div>
+        <div class="feat-art tall"><img src="/_pf/sales/scaling/lead-engagement-alert.webp" alt="A lead replying by text, with a badge reading: we alert you when leads are engaging" width="700" height="933"></div>
+      </article>
+
+      <div class="pair">
+        <article class="card">
+          <span class="feat-n">06 · CUSTOM WORK</span><span class="only">ELITE</span>
+          <h3>Up to 2 hours of our team's time each month</h3>
+          <p>Most of our clients have ideas they want to bring to life and aren't sure how: a landing page for a campaign, a promo video for a new offer, something unique to their business.</p>
+          <p>Have something you've been meaning to build or launch? (You know you do.) Hand it to a team that knows how to execute. We've got you.</p>
+        </article>
+        <article class="card">
+          <span class="feat-n">07 · SLACK</span><span class="only">ELITE</span>
+          <h3>Direct access to us in your own private Slack channel</h3>
+          <p>Access like this usually costs thousands a month with a team at our level. We say that so you know what you're getting. Never used Slack? The phone app makes it easy.</p>
+          <p>Have a question? Hit us. An idea? Hit us. Need feedback or help with your next move? We're here, like an extension of your own team.</p>
+        </article>
+      </div>
+
+      <article class="card">
+        <span class="feat-n">08 · WEBINAR</span><span class="only">ELITE</span>
+        <h3>A monthly webinar we set up and invite your leads to</h3>
+        <p>Optional, but powerful. We do the work and fill the room with your leads. You just show up and present.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec" id="pricing">
+    <div class="sec-head">
+      <span class="eyebrow">Pricing</span>
+      <h2>Choose your tier</h2>
+      <p>No contracts. Cancel anytime. Your ad spend is separate, and you set it.</p>
+      <div class="slots" aria-label="Slots taken this month">
+        <div class="slots-top"><span><span class="slots-month">This month</span>: slots taken</span><b>6 / 10</b></div>
+        <div class="slots-bar"><i style="width:60%"></i></div>
+      </div>
+    </div>
+    <div class="plans">
+      <article class="plan">
+        <span class="plan-count">5 OF 8</span>
+        <h3>ULTRA</h3>
+        <div class="plan-price">$497<small>/mo + ad spend</small></div>
+        <p class="plan-sub">Leads, emails, texts and alerts, run for you.</p>
+        <ul>
+          <li>We generate leads for you (you pick the type)</li>
+          <li>Emails to your leads every week (at least 2 a week)</li>
+          <li>We set up your A2P, so you can text leads{{soon}}</li>
+          <li>Texts to your leads every week (at least 1 a week){{soon}}</li>
+          <li>Alerts when leads reply or engage</li>
+          <li class="no">A monthly webinar we set up for you</li>
+          <li class="no">Up to 2 hours of custom work a month</li>
+          <li class="no">Private Slack channel with the SHARK team</li>
+        </ul>
+        <a href="/scale-checkout-ultra" class="btn btn-ghost btn-block">Activate ULTRA</a>
+      </article>
+      <article class="plan plan-pro">
+        <span class="plan-flag">Everything included</span>
+        <span class="plan-count">8 OF 8</span>
+        <h3>ELITE</h3>
+        <div class="plan-price">$997<small>/mo + ad spend</small></div>
+        <p class="plan-sub">All of ULTRA, plus our team on call.</p>
+        <ul>
+          <li>We generate leads for you (you pick the type)</li>
+          <li>Emails to your leads every week (at least 2 a week)</li>
+          <li>We set up your A2P, so you can text leads{{soon}}</li>
+          <li>Texts to your leads every week (at least 1 a week){{soon}}</li>
+          <li>Alerts when leads reply or engage</li>
+          <li>A monthly webinar we set up for you (optional)</li>
+          <li>Up to 2 hours of custom work a month</li>
+          <li>Private Slack channel with the SHARK team</li>
+        </ul>
+        <a href="/scale-checkout-elite" class="btn btn-block">Activate ELITE</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="final">
+    <h2>You pay.<br>We execute.<br>You scale. 🚀</h2>
+    <p>Pick your leads and your ad spend. Want us to run your marketing for you? Activate now and let's build, together.</p>
+    <div class="hero-btns">
+      <a href="/scale-checkout-ultra" class="btn btn-ghost">ULTRA · $497/mo</a>
+      <a href="/scale-checkout-elite" class="btn">ELITE · $997/mo</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <img src="/_pf/shark-logo.png" alt="SHARK" class="foot-logo">
+  <span>Copyright <span id="yr">2026</span> Marketing Shark LLC | All Rights Reserved · <a href="https://marketingshark.app/terms">Terms and Conditions</a> · <a href="/privacy">Privacy Policy</a></span>
+</footer>
+<script>document.getElementById("yr").textContent = new Date().getFullYear();
+const month = new Date().toLocaleString("en-US", { month: "long" });
+document.querySelectorAll(".slots-month").forEach((e) => { e.textContent = month; });</script>
+</body>
+</html>

@@ -1,0 +1,264 @@
+{
+ "of": "glp",
+ "variant": "short",
+ "sections": {
+  "long": false,
+  "lean": false,
+  "heroCaps": true,
+  "pro": false,
+  "watch": true
+ },
+ "heroShots": [
+  [
+   "app",
+   1,
+   "Your daily to-do list"
+  ],
+  [
+   "app",
+   2,
+   "Your funnels, built and ready to share"
+  ],
+  [
+   "reel",
+   1,
+   "Your funnel, the way your lead sees it"
+  ],
+  [
+   "reel",
+   2,
+   "Your funnel, the way your lead sees it"
+  ],
+  [
+   "reel",
+   3,
+   "Your funnel, the way your lead sees it"
+  ],
+  [
+   "reel",
+   4,
+   "They ask for a sample"
+  ],
+  [
+   "reel",
+   5,
+   "They confirm their address with you"
+  ],
+  [
+   "reel",
+   6,
+   "And they message you"
+  ],
+  [
+   "app",
+   3,
+   "Send a trackable link"
+  ]
+ ],
+ "floatWatch": [
+  "Jenna watched to the end",
+  "ORYGN product video"
+ ],
+ "floatTap": [
+  "Jenna tapped",
+  "Myself"
+ ],
+ "heroVideo": {
+  "as": "hello+test-glp@jeff-mac.com",
+  "typeDelay": 28,
+  "fieldPause": 180,
+  "actPause": 300,
+  "scenes": [
+   {
+    "app": "/_app",
+    "step": "Your daily to-do list",
+    "hold": 900,
+    "do": [
+     [
+      "scroll",
+      420
+     ],
+     [
+      "wait",
+      1000
+     ],
+     [
+      "tap",
+      ".tab",
+      "Funnels",
+      {
+       "click": false
+      }
+     ]
+    ]
+   },
+   {
+    "app": "/_app/links",
+    "step": "Your funnels, built and ready to share",
+    "hold": 700,
+    "do": [
+     [
+      "tap",
+      "summary",
+      "Test-Drive IGNYT Funnel"
+     ],
+     [
+      "wait",
+      600
+     ],
+     [
+      "scroll",
+      380
+     ],
+     [
+      "tap",
+      "details[open] button.kc-cp",
+      ""
+     ],
+     [
+      "wait",
+      700
+     ]
+    ]
+   },
+   {
+    "url": "https://yourname.seetheglp.com/sample",
+    "step": "Your lead swipes through your funnel",
+    "hold": 1200,
+    "swipes": 3,
+    "dwell": 1000
+   },
+   {
+    "url": "https://yourname.seetheglp.com/sample",
+    "step": "They ask for a sample",
+    "screen": 8,
+    "hold": 500,
+    "open": ".pfn-dock",
+    "fill": {
+     "#pf_shipping_address": "118 Maple Ave",
+     "#pf_city": "Springfield",
+     "#pf_state": "IL",
+     "#pf_zip_code": "62704",
+     "#pf_full_name": "Dana Reyes",
+     "#pf_email": "dana.reyes@example.com",
+     "#pf_phone": "(555) 201-4477",
+     "#pf_consent": true
+    },
+    "tap": [
+     ".pf-go",
+     ""
+    ],
+    "after": 500
+   },
+   {
+    "url": "https://yourname.seetheglp.com/sample-confirmed",
+    "step": "And they message you",
+    "hold": 1200,
+    "swipes": 3,
+    "dwell": 900,
+    "tap": [
+     "a,button",
+     "Message us on Facebook instead"
+    ],
+    "after": 500
+   },
+   {
+    "messenger": true,
+    "step": "And they message you",
+    "hold": 600,
+    "end": 1800
+   },
+   {
+    "app": "/_app/send/message?what=link",
+    "step": "Send someone a trackable link",
+    "hold": 700,
+    "do": [
+     [
+      "type",
+      "input[name=first]",
+      "Jenna"
+     ],
+     [
+      "scroll",
+      300
+     ],
+     [
+      "tap",
+      "label",
+      "Trackable link"
+     ],
+     [
+      "tap",
+      "label.sm-opt",
+      "TriGLP & IGNYT Sizzle Video"
+     ],
+     [
+      "scroll",
+      330
+     ],
+     [
+      "tap",
+      "#msg-send",
+      "",
+      {
+       "click": false
+      }
+     ],
+     [
+      "wait",
+      300
+     ]
+    ]
+   },
+   {
+    "app": "/_app",
+    "step": "Know the moment they watch",
+    "hold": 600,
+    "do": [
+     [
+      "alert",
+      {
+       "title": "🔥 Lead watched to the end",
+       "body": "Jenna, the GLP product video"
+      }
+     ],
+     [
+      "wait",
+      2200
+     ]
+    ]
+   }
+  ],
+  "marks": [
+   [
+    "Your daily to-do list",
+    0
+   ],
+   [
+    "Your funnels, built and ready to share",
+    5.8
+   ],
+   [
+    "Your lead swipes through your funnel",
+    13.4
+   ],
+   [
+    "They ask for a sample",
+    18.2
+   ],
+   [
+    "And they message you",
+    26.3
+   ],
+   [
+    "Send someone a trackable link",
+    35.9
+   ],
+   [
+    "Know the moment they watch",
+    45.7
+   ]
+  ]
+ },
+ "heroDemo": false
+}

@@ -1,0 +1,892 @@
+<!doctype html>
+<!-- THE SWIPE DECK of marketingshark.app (Jeff, 2026-12-24: "take the sales page, which is pretty clear but way too busy and
+     simplify it. take the sections, distill them down into easy to understand headlines and one sentence subheadlines, with
+     illustrations ... headlines on sales page already do a good job, we just need to make it digestible", then "make it
+     COMPELLING with killer svg animations and movement that feels like a info story on insta").
+     HAND-MADE, not built by build-sales-pages.mjs. Served at marketingshark.app/swipe (hub.mjs -> buy.mjs ?variant=deck;
+     /mlm-deck too).
+     ⚠️ THE WORDS ARE JEFF'S, from his review page (2026-12-27): every headline is a whole sentence that reads alone, and the
+     order follows a rep's day (pick a funnel, find people, send the link, get the alert, follow up). A price, plan or feature that changes there changes here.
+     THE STORY (Jeff): everything in one system ("system", not "app": Joe 2026-12-28, people take an app as free), then "and it all runs in your AI", then try it free. The pill on each slide names
+     the feature (it said "Runs in your AI" on seven of them until 2026-12-27). The AI is PRO and LEADER only (struck out on
+     LITE in the live list); both packages here have it, and the pricing slide opens on PRO.
+     LIKE A STORY: bars along the top fill as you go; each slide's picture plays its own short animation every time the slide
+     comes on (.rl-p.is-on, which reel.js sets). Every animation is CSS on drawn shapes and the app's own screens; nothing
+     rendered. Reduced motion: everything shows at once, still.
+     THE PRICING SLIDE: PRO and LEADER only (Jeff 2026-12-24: "lets take lite tier off"). A sideways row that opens on PRO,
+     LEADER to its right; a sideways swipe there moves the row, not the slides. On a computer the two sit side by side.
+     The bottom button on every slide, "Activate free trial" (the live page's plan button), takes you to the pricing slide;
+     the plan buttons there ask for a name and email first (tour.js); LEADER's is "Learn more about LEADER", to its own deck at
+     /leader, the live LEADER page, until the LEADER deck is rebuilt (Jeff, 2026-12-24: "this should be learn more about leader and take them to the leader page were making"). -->
+<!--share {
+  "title": "Marketing Shark: ready-made funnels and a system for network marketing reps",
+  "description": "Your funnels, follow-ups, posts and lead alerts, all in one system, and it all runs in your AI.",
+  "url": "https://marketingshark.app/",
+  "image": "/_pf/sales/mlm/share-2.png"
+} -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+{{share}}
+<link rel="icon" href="/_pf/shark-icon.png" type="image/png">
+<meta name="theme-color" content="#1C1930">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Instrument+Sans:ital,wght@0,400..700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/_pf/sales/sales-optin.css">
+<link rel="stylesheet" href="/_p/_shared/reel/v1/reel.css">
+<style>
+:root{--brand:#FFC34D;--brand-hi:#FFD98A;--brand-deep:#C2410C;--brand-rgb:255,195,77;--ink:#1C1930;--ink-rgb:28,25,48;--card:#2A2545;--text:#F3F1FB;
+  --text-soft:#BCB9C6;--strong:#fff;--accent:#FFD98A;--new:#FFC34D;--r:20px;--fg-rgb:255,255,255;--line:rgba(255,255,255,.08);--line-2:rgba(255,255,255,.14);
+  --body:"Instrument Sans",ui-sans-serif,system-ui,-apple-system,sans-serif}
+html,body{margin:0;height:100%;overflow:hidden}
+body{font-family:var(--body);color:var(--text);-webkit-font-smoothing:antialiased;background:#1C1930}
+.rl{
+  --paper:#FFFAF2; --tint:#FFF4DE; --night:#1C1930; --ink:#1B1430; --body:#3F3858; --grey:#554D70; --on-dark:#F3F1FB;
+  --head:"Archivo",ui-sans-serif,system-ui,sans-serif; --head-w:760; --sans:"Instrument Sans",ui-sans-serif,system-ui,-apple-system,sans-serif;
+  --eyebrow:#C2410C; --eyebrow-dark:#FFD98A; --cta:#FFC34D; --cta-ink:#1B1430; --mark:#FFC34D; --shade:28,25,48;
+  --vio:#FFC34D; --vio-d:#C2410C; --gold:#FFC34D; --green:#22C55E;
+}
+.rl h1,.rl h2{letter-spacing:-.025em;line-height:1.06;font-size:clamp(28px,7.6vw,36px)}
+.rl p{font-size:18px;line-height:1.45}
+.rl p b{color:#fff;font-weight:700}   /* Joe's lead-in words, bold white (2026-12-27) */
+.rl-night .rl-in::before{display:none}
+.rl-dots{display:none!important}
+.dk-cover{background:radial-gradient(120% 70% at 50% 0%,rgba(255,195,77,.36),transparent 60%),#1C1930}
+.dk-ai-slide{background:radial-gradient(110% 60% at 50% 100%,rgba(255,195,77,.4),transparent 62%),#1C1930}
+.dk-glow{background:radial-gradient(110% 55% at 100% 0%,rgba(255,195,77,.26),transparent 60%),#1C1930}
+.dk-glow2{background:radial-gradient(110% 55% at 0% 100%,rgba(255,195,77,.26),transparent 60%),#1C1930}
+.rl-night h2 em{font-style:normal;background:linear-gradient(92deg,#FFE7A8 0%,#FFC34D 45%,#FF8A3D 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dk-logo{display:block;height:24px;width:auto;margin-bottom:20px}
+
+/* ---------- the story bars along the top ---------- */
+.dk-bars{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:12px;right:12px;z-index:7;display:flex;gap:4px;pointer-events:none}
+.dk-bars{transition:opacity .3s}
+.rl.dk-at-plans .dk-bars{opacity:0}
+.dk-bars i{flex:1;height:3px;border-radius:2px;background:rgba(127,127,140,.32);overflow:hidden;position:relative}
+.dk-bars i::after{content:"";position:absolute;inset:0;background:var(--vio);transform:scaleX(0);transform-origin:left;transition:transform .45s ease}
+.dk-bars i.dk-done::after{transform:scaleX(1)}
+.dk-bars i.dk-now::after{transform:scaleX(1);transition:transform 1.4s cubic-bezier(.2,.7,.3,1)}
+
+/* ---------- the "Runs in your AI" pill ---------- */
+.dk-pill{display:inline-flex;align-items:center;gap:7px;justify-self:start;align-self:flex-start;margin-bottom:14px;padding:7px 12px 7px 10px;border-radius:999px;
+  font:700 12.5px/1 var(--sans);letter-spacing:.02em;color:#C2410C;background:#fff;box-shadow:0 0 0 1px rgba(194,65,12,.22),0 6px 16px -8px rgba(194,65,12,.45);position:relative;overflow:hidden}
+.dk-pill b{font-weight:700;color:#E8590C;font-size:13px;display:inline-block}
+.rl-night .dk-pill{color:#fff;background:rgba(255,195,77,.22);box-shadow:0 0 0 1px rgba(255,217,138,.45)}
+.rl-night .dk-pill b{color:#FFE7A8}
+.dk-pill::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-50%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-20deg)}
+.is-on .dk-pill::after{animation:dk-shine 1.1s ease .5s 1 both}
+.is-on .dk-pill b{animation:dk-spin 1.1s ease .4s 1 both}
+@keyframes dk-shine{to{left:130%}}
+@keyframes dk-spin{0%{transform:rotate(0) scale(1)}50%{transform:rotate(180deg) scale(1.35)}100%{transform:rotate(360deg) scale(1)}}
+
+/* ---------- shared motion: things that arrive when a slide comes on ---------- */
+.dk-pop,.dk-drop,.dk-rise,.dk-slide{opacity:0}
+.is-on .dk-pop{animation:dk-pop .55s cubic-bezier(.2,1.4,.4,1) var(--t,0s) both}
+.is-on .dk-drop{animation:dk-drop .6s cubic-bezier(.2,1.2,.4,1) var(--t,0s) both}
+.is-on .dk-rise{animation:dk-rise .7s cubic-bezier(.2,.8,.3,1) var(--t,0s) both}
+.is-on .dk-slide{animation:dk-slide .6s cubic-bezier(.2,.9,.3,1) var(--t,0s) both}
+@keyframes dk-pop{0%{opacity:0;transform:scale(.4)}100%{opacity:1;transform:scale(1)}}
+@keyframes dk-drop{0%{opacity:0;transform:translateY(-36px) scale(.96)}100%{opacity:1;transform:none}}
+@keyframes dk-rise{0%{opacity:0;transform:translateY(40px)}100%{opacity:1;transform:none}}
+@keyframes dk-slide{0%{opacity:0;transform:translateX(40px)}100%{opacity:1;transform:none}}
+@keyframes dk-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+
+/* the stage every picture sits on */
+.dk-stage{--sh:min(46vh,460px);position:relative;width:100%;height:var(--sh);margin-top:20px;display:flex;align-items:center;justify-content:center}
+
+/* a real app screen in a phone, to an iPhone's proportions (sized from its own width, cqw): one black bezel with a thin
+   edge, the status bar tall enough that the screen's round corners never cut into the app */
+.dk-phone{--pw:calc(var(--sh) * 390 / 830);position:relative;height:100%;aspect-ratio:390/830;container-type:size;border-radius:calc(var(--pw) * .15);padding:calc(var(--pw) * .026);box-sizing:border-box;background:#0B0A10;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 0 0 1px rgba(0,0,0,.25),0 36px 60px -28px rgba(10,8,20,.7),0 10px 22px -10px rgba(10,8,20,.35)}
+.dk-scr{position:relative;height:100%;display:flex;flex-direction:column;border-radius:12.6cqw;overflow:hidden;background:#fff}
+.dk-sb{position:relative;flex:none;height:12cqw;display:flex;align-items:center;justify-content:space-between;padding:1cqw 7cqw 0 10cqw;color:#1B1430;background:#fff}
+.dk-sb b{font:700 4.2cqw/1 var(--sans);letter-spacing:.01em}
+.dk-sb svg{width:12.5cqw;height:auto;fill:currentColor}
+.dk-isl{position:absolute;left:50%;top:2.6cqw;transform:translateX(-50%);width:29cqw;height:8.2cqw;border-radius:99px;background:#0B0A10}
+.dk-scr img,.dk-scr video{display:block;flex:1;min-height:0;width:100%;object-fit:cover;object-position:top center;background:#fff}
+.dk-dark .dk-scr,.dk-dark .dk-sb{background:#0d120f;color:#fff}
+
+/* 1. chips that pop out around the phone */
+.dk-chip{position:absolute;display:flex;align-items:center;gap:7px;padding:9px 12px 9px 10px;border-radius:999px;background:rgba(255,255,255,.96);color:#1B1430;font:700 13.5px/1 var(--sans);
+  box-shadow:0 0 0 1px rgba(28,25,48,.08),0 16px 30px -14px rgba(28,25,48,.55);white-space:nowrap;backdrop-filter:blur(8px)}
+.dk-chip span{font-size:15px}
+.dk-chip > em{font-style:normal;display:inline-block}
+.is-on .dk-chip > em{animation:dk-float 3.2s ease-in-out calc(var(--t,0s) + .6s) infinite}
+.dk-c1{left:max(0px,calc(50% - 150px));top:14%}.dk-c2{right:max(0px,calc(50% - 158px));top:34%}.dk-c3{left:max(0px,calc(50% - 152px));top:58%}.dk-c4{right:max(0px,calc(50% - 160px));top:80%}
+
+/* 0. the hero: the live page's own words, and its floating cards around the phone */
+.dk-hero{background:radial-gradient(120% 70% at 50% 0%,rgba(255,195,77,.4),transparent 60%),#1C1930}
+.dk-hero .dk-kicker{display:inline-flex;align-items:center;gap:8px;justify-self:start;align-self:flex-start;font:700 11.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;
+  color:#FFE7A8;border:1px solid rgba(255,217,138,.38);border-radius:999px;padding:7px 12px;margin-bottom:14px}
+.dk-hero .dk-kicker i{width:6px;height:6px;border-radius:50%;background:#FFD98A}
+.rl .dk-hero h1{font-size:clamp(25px,6.9vw,32px);line-height:1.1}
+.dk-hero h1 em{font-style:normal;background:linear-gradient(92deg,#FFE7A8 0%,#FFC34D 45%,#FF8A3D 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rl .dk-hero p{font-size:16.5px;margin-top:10px}
+.dk-hero .dk-stage{--sh:min(36vh,380px)}
+.dk-float{position:absolute;display:flex;gap:7px;align-items:center;max-width:200px;padding:7px 10px;border-radius:13px;background:rgba(255,255,255,.97);color:#1B1430;
+  box-shadow:0 18px 34px -14px rgba(0,0,0,.6)}
+.dk-float span{font-size:15px;flex:none}
+.dk-float b{display:block;font-size:12px;line-height:1.2}
+.dk-float small{display:block;font-size:10.5px;color:#554D70;line-height:1.25;margin-top:1px}
+.is-on .dk-float > div{animation:dk-float 3.4s ease-in-out calc(var(--t,0s) + .7s) infinite}
+.dk-f1{right:0;top:6%}.dk-f2{left:0;top:38%}.dk-f3{right:0;top:70%}
+.dk-float{max-width:min(160px,41%)}
+
+
+/* 2. the funnel library: a sideways row of funnel pages, sliding past on its own */
+.dk-reel{display:flex;gap:16px;align-items:flex-end;height:100%;width:calc(100% + 56px);margin:0 -28px;padding:0 120px;overflow-x:auto;scroll-snap-type:x mandatory;
+  scrollbar-width:none;touch-action:pan-x pan-y;box-sizing:border-box}
+.dk-reel::-webkit-scrollbar{display:none}
+.dk-reel figure{flex:0 0 auto;width:calc((var(--sh) - 34px) / 2);margin:0;height:100%;display:flex;flex-direction:column;align-items:center;gap:10px;scroll-snap-align:center;transition:transform .35s,opacity .35s;opacity:.55;transform:scale(.9)}
+.dk-reel figure.dk-here{opacity:1;transform:none}
+.dk-mini{flex:1;min-height:0;width:100%;border-radius:22px;padding:5px;background:#0B0A10;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 26px 44px -22px rgba(10,8,20,.6)}
+.dk-mini img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:17px}
+.dk-own{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:18px;background:#fff;box-shadow:0 0 0 2px #F1D9A6;border:2px dashed #FFC34D;text-align:center}
+.dk-own b{font-size:34px;color:#FFC34D}
+.dk-own span{font:700 15px/1.3 var(--sans);color:#1B1430}
+.dk-reel figcaption{font:700 13px/1.2 var(--sans);color:#FFE7A8;text-align:center;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* 3. a thumb swiping up the funnel */
+.dk-thumb{position:absolute;left:50%;bottom:12%;width:54px;height:54px;margin-left:-27px;opacity:0;pointer-events:none}
+.is-on .dk-thumb{animation:dk-thumb 2.2s ease-in-out 1s infinite}
+@keyframes dk-thumb{0%{opacity:0;transform:translateY(30px)}15%{opacity:1;transform:translateY(30px)}60%{opacity:1;transform:translateY(-110px)}80%,100%{opacity:0;transform:translateY(-120px)}}
+.dk-thumb circle{fill:rgba(255,255,255,.92);stroke:rgba(255,195,77,.9);stroke-width:3}
+
+/* 4. a drawn phone that buzzes as each alert lands */
+.dk-lock{--pw:calc(var(--sh) * 390 / 830);position:relative;height:100%;aspect-ratio:390/830;container-type:size;border-radius:calc(var(--pw) * .15);padding:calc(var(--pw) * .026);box-sizing:border-box;background:#0B0A10;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 36px 60px -28px rgba(10,8,20,.7)}
+.dk-lock-in{position:relative;height:100%;border-radius:12.6cqw;overflow:hidden;background:radial-gradient(120% 60% at 50% 0%,#5A3E1E 0%,#2A2140 55%,#14111F 100%);padding:22cqw 4cqw 0}
+.dk-lock-in::before{content:"";position:absolute;top:2.6cqw;left:50%;transform:translateX(-50%);width:29cqw;height:8.2cqw;border-radius:99px;background:#0B0A10}
+.dk-time{color:#fff;text-align:center;font:700 19cqw/1 var(--head);letter-spacing:-.02em}
+.dk-date{color:rgba(255,255,255,.8);text-align:center;font:600 4.6cqw var(--sans);margin:1.5cqw 0 7cqw}
+.dk-note{display:flex;gap:2.6cqw;align-items:center;padding:3cqw;border-radius:5cqw;background:rgba(255,255,255,.92);margin-bottom:7px;backdrop-filter:blur(6px)}
+.dk-note img{width:9cqw;height:9cqw;border-radius:2.4cqw;flex:none}
+.dk-note div{flex:1;min-width:0}
+.dk-note b{display:block;font-size:4.6cqw;line-height:1.2;color:#1B1430}
+.dk-note span{display:block;font-size:4.2cqw;line-height:1.25;color:#554D70}
+.dk-note small{font-size:3.6cqw;color:#8F8C9C;align-self:flex-start}
+.dk-lockbar{position:absolute;left:8cqw;right:8cqw;bottom:6cqw;display:flex;justify-content:space-between}
+.dk-lockbar i{width:13cqw;height:13cqw;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:5.4cqw;background:rgba(255,255,255,.16);backdrop-filter:blur(6px)}
+.dk-lockbar::after{content:"";position:absolute;left:50%;bottom:-2.6cqw;width:34cqw;height:1.4cqw;margin-left:-17cqw;border-radius:99px;background:rgba(255,255,255,.75)}
+.is-on .dk-lock{animation:dk-buzz .5s linear 3.4s 1,dk-buzz .5s linear .9s 1,dk-buzz .5s linear 2.2s 1}
+@keyframes dk-buzz{0%,100%{transform:translateX(0) rotate(0)}10%,50%,90%{transform:translateX(-4px) rotate(-1.5deg)}30%,70%{transform:translateX(4px) rotate(1.5deg)}}
+.dk-waves{position:absolute;top:30%;width:22px;height:70px;opacity:0;stroke:var(--vio);fill:none;stroke-width:2.5;stroke-linecap:round}
+.dk-waves.dk-l{left:calc(50% - 92px - 34px)}.dk-waves.dk-r{right:calc(50% - 92px - 34px);transform:scaleX(-1)}
+.is-on .dk-waves{animation:dk-wave .9s ease-out .9s 2}
+@keyframes dk-wave{0%{opacity:0}30%{opacity:1}100%{opacity:0}}
+
+/* 5. the follow-ups going out on their own, down a line */
+.dk-time-line{position:relative;width:100%;max-width:400px;padding-left:38px}
+.dk-time-line svg.dk-rail{position:absolute;left:12px;top:14px;width:4px;height:calc(100% - 40px);overflow:visible}
+.dk-rail line{stroke:rgba(255,217,138,.45);stroke-width:3;stroke-dasharray:400;stroke-dashoffset:400}
+.is-on .dk-rail line{animation:dk-draw 1.6s ease .3s forwards}
+@keyframes dk-draw{to{stroke-dashoffset:0}}
+.dk-mail{position:relative;display:flex;gap:12px;align-items:center;padding:14px 15px;border-radius:16px;background:#fff;box-shadow:0 0 0 1px rgba(28,25,48,.07),0 14px 30px -20px rgba(28,25,48,.45);margin-bottom:14px}
+.dk-mail::before{content:"";position:absolute;left:-33px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:var(--vio);box-shadow:0 0 0 4px #1C1930}
+.dk-mail svg{width:30px;height:30px;flex:none}
+.dk-mail em{display:block;font:700 11px/1 var(--sans);font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:var(--vio-d);margin-bottom:5px}
+.dk-mail b{display:block;font-size:15.5px;color:#1B1430;line-height:1.3}
+.dk-mail > div{flex:1;min-width:0}
+.dk-edit{flex:none;align-self:center;font:700 12px/1 var(--sans);color:#C2410C;background:#FFF4DE;border-radius:999px;padding:6px 9px}
+.dk-mine{background:rgba(255,255,255,.05);box-shadow:none;border:2px dashed #FFB13D}
+.dk-mine b{color:#fff}
+.dk-plus{width:30px;height:30px;flex:none;display:grid;place-items:center;border-radius:9px;background:#FFC34D;color:#1B1430;font:800 20px/1 var(--sans)}
+.dk-sent{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:#fff;color:#1B1430;font:700 14px/1 var(--sans);box-shadow:0 12px 26px -14px rgba(0,0,0,.6)}
+.dk-sent svg{width:18px;height:18px}
+.dk-sent path{stroke:var(--green);stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:30;stroke-dashoffset:30}
+.is-on .dk-sent path{animation:dk-draw .5s ease 2.8s forwards}
+.dk-plane{position:absolute;right:4px;top:-6px;width:40px;height:40px;opacity:0}
+.is-on .dk-plane{animation:dk-fly 1.8s ease-in 2.5s both}
+@keyframes dk-fly{0%{opacity:0;transform:translate(-30px,40px) rotate(-10deg)}20%{opacity:1}100%{opacity:0;transform:translate(60px,-80px) rotate(10deg)}}
+
+/* 6. the daily list ticking itself off, the bar turning gold */
+.dk-todo{width:100%;max-width:400px;padding:18px;border-radius:22px;background:#fff;box-shadow:0 0 0 1px rgba(28,25,48,.07),0 22px 44px -26px rgba(28,25,48,.5)}
+.dk-todo-h{display:flex;justify-content:space-between;align-items:baseline;font:700 15px var(--sans);color:#1B1430}
+.dk-todo-h span{font:700 13px var(--sans);color:var(--vio-d)}
+.dk-bar{height:9px;border-radius:5px;background:#EFE5D2;margin:12px 0 6px;overflow:hidden}
+.dk-bar i{display:block;height:100%;width:0;border-radius:5px;background:var(--vio)}
+.is-on .dk-bar i{animation:dk-fill 3s ease .5s forwards}
+@keyframes dk-fill{0%{width:0;background:#C9C2B3}85%{background:#C9C2B3}100%{width:100%;background:var(--gold)}}
+.dk-todo ul{list-style:none;margin:0;padding:0}
+.dk-todo li{display:flex;gap:11px;align-items:center;padding:10px 0;font-size:15px;color:#3F3858;border-top:1px solid #F6EEDF}
+.dk-todo li:first-child{border-top:0}
+.dk-todo svg{width:24px;height:24px;flex:none}
+.dk-todo rect{fill:#fff;stroke:#F1D9A6;stroke-width:2}
+.dk-todo path{stroke:#1B1430;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:20;stroke-dashoffset:20}
+.is-on .dk-todo rect{animation:dk-box .25s ease var(--t) forwards}
+.is-on .dk-todo path{animation:dk-draw .35s ease calc(var(--t) + .1s) forwards}
+@keyframes dk-box{to{fill:var(--vio);stroke:var(--vio)}}
+.dk-gold{text-align:center;font:700 13px var(--sans);color:#9A6200;margin-top:8px;opacity:0}
+.is-on .dk-gold{animation:dk-pop .5s cubic-bezier(.2,1.4,.4,1) 3.5s both}
+
+/* 7. a link going out, being opened and watched */
+.dk-track{position:relative;width:100%;max-width:400px;display:flex;flex-direction:column;align-items:stretch;gap:12px}
+.dk-linkpill{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:#fff;color:var(--vio-d);font:700 14.5px/1 var(--sans);
+  box-shadow:0 0 0 1px rgba(194,65,12,.25),0 10px 24px -14px rgba(28,25,48,.5)}
+.dk-linkpill svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round}
+.dk-path{height:46px;width:100%}
+.dk-path path{stroke:var(--vio);stroke-width:2.5;fill:none;stroke-dasharray:6 7;stroke-dashoffset:300}
+.is-on .dk-path path{animation:dk-dash 1s linear .5s forwards}
+@keyframes dk-dash{from{stroke-dashoffset:300}to{stroke-dashoffset:0}}
+.dk-alert{display:flex;gap:12px;align-items:center;padding:13px 15px;border-radius:18px;background:#fff;box-shadow:0 0 0 1px rgba(28,25,48,.07),0 14px 30px -18px rgba(28,25,48,.45)}
+.dk-alert img{width:34px;height:34px;border-radius:9px;flex:none}
+.dk-alert div{flex:1;min-width:0}
+.dk-alert b{display:block;font-size:15.5px;color:#1B1430;line-height:1.3}
+.dk-alert span{display:block;font-size:13.5px;color:#554D70}
+.dk-alert small{align-self:flex-start;font-size:12px;color:#8F8C9C}
+.dk-ring{width:34px;height:34px;flex:none;transform:rotate(-90deg)}
+.dk-ring circle{fill:none;stroke-width:4}
+.dk-ring .dk-r0{stroke:#EFE5D2}
+.dk-ring .dk-r1{stroke:var(--vio);stroke-dasharray:88;stroke-dashoffset:88;stroke-linecap:round}
+.is-on .dk-ring .dk-r1{animation:dk-ringfill 1.4s ease 2s forwards}
+@keyframes dk-ringfill{to{stroke-dashoffset:0}}
+
+/* 8. scanning the web for the right conversations */
+.dk-radar{position:relative;height:100%;aspect-ratio:1;max-width:100%}
+.dk-radar > svg{position:absolute;inset:0;width:100%;height:100%}
+.dk-radar .dk-rc{fill:none;stroke:rgba(255,217,138,.35);stroke-width:1.5}
+.dk-sweep{transform-origin:50% 50%}
+.is-on .dk-sweep{animation:dk-turn 3s linear infinite}
+@keyframes dk-turn{to{transform:rotate(360deg)}}
+.dk-q{position:absolute;padding:8px 11px;border-radius:12px 12px 12px 4px;background:#fff;font:600 12.5px/1.25 var(--sans);color:#3F3858;box-shadow:0 10px 24px -14px rgba(28,25,48,.5);max-width:46%}
+.dk-q i{display:block;font:800 10px/1 var(--sans);font-style:normal;letter-spacing:.08em;margin-bottom:4px}
+.dk-q.dk-rd i{color:#FF4500}.dk-q.dk-fb i{color:#1877F2}.dk-q.dk-qu i{color:#B92B27}
+.dk-pick{position:absolute;left:4%;right:4%;bottom:2%;padding:14px;border-radius:18px;background:#fff;box-shadow:0 0 0 2px #FF4500,0 22px 44px -18px rgba(28,25,48,.6)}
+.dk-pick i{display:inline-block;font:800 10.5px/1 var(--sans);font-style:normal;letter-spacing:.08em;color:#fff;background:#FF4500;border-radius:999px;padding:5px 9px;margin-bottom:8px}
+.dk-pick b{display:block;font-size:15px;color:#1B1430;line-height:1.3}
+.dk-pick span{display:block;font-size:13.5px;color:#3F3858;margin-top:6px}
+.dk-pick span em{font-style:normal;font-weight:700;color:#C2410C}
+
+/* 9. asking your AI: the question, the dots, the answer */
+.dk-chat{width:100%;max-width:420px;display:flex;flex-direction:column;gap:10px}
+.dk-me,.dk-ai{max-width:86%;padding:13px 15px;font-size:16px;line-height:1.35;font-weight:600}
+.dk-me{align-self:flex-end;border-radius:18px 18px 6px 18px;background:linear-gradient(92deg,#FFE7A8 0%,#FFC34D 55%,#FFB13D 100%);color:#1B1430;box-shadow:0 14px 30px -16px rgba(255,195,77,.75)}
+.dk-ai{align-self:flex-start;border-radius:18px 18px 18px 6px;background:#fff;color:#1B1430;font-weight:500}
+.dk-ai b{font-weight:700}
+.dk-dots{align-self:flex-start;display:flex;gap:5px;padding:14px 16px;border-radius:18px 18px 18px 6px;background:rgba(255,255,255,.14);opacity:0}
+.dk-dots i{width:7px;height:7px;border-radius:50%;background:#FFE7A8}
+.is-on .dk-dots{animation:dk-dotsin 1.2s ease var(--t) both}
+.is-on .dk-dots i{animation:dk-bob .6s ease-in-out infinite}
+.dk-dots i:nth-child(2){animation-delay:.15s!important}.dk-dots i:nth-child(3){animation-delay:.3s!important}
+@keyframes dk-dotsin{0%{opacity:0}15%,85%{opacity:1}100%{opacity:0;height:0;padding:0;margin:-5px 0}}
+@keyframes dk-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.dk-works{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+/* each app's own mark in its own colour (lib/ai-marks.mjs), only beside the app's name */
+.dk-works span{display:inline-flex;align-items:center;gap:7px;padding:8px 13px 8px 10px;border-radius:999px;background:#fff;box-shadow:0 10px 22px -12px rgba(0,0,0,.6)}
+.dk-works svg{width:17px;height:17px;flex:none}
+.dk-works b{font:700 13.5px/1 var(--sans);color:#1B1430}
+
+/* ---------- 10. pricing: a sideways row on a phone, PRO in the middle; three side by side on a computer ---------- */
+.dk-row{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:18px -28px 0;padding:8px 12% 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y}   /* pan-y: a swipe up that starts on a plan card still moves to the next slide */
+.dk-row::-webkit-scrollbar{display:none}
+.dk-row article{flex:0 0 76%;scroll-snap-align:center;display:flex;flex-direction:column;padding:20px;border-radius:22px;background:#fff;color:#1B1430;
+  box-shadow:0 0 0 1px rgba(28,25,48,.1),0 18px 40px -28px rgba(28,25,48,.5)}
+.dk-row article.dk-pro{background:#2A2545;color:#F3F1FB;box-shadow:0 0 0 2px var(--vio),0 24px 50px -24px rgba(194,65,12,.65)}
+.dk-row .dk-flag{align-self:flex-start;font:700 10.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#1B1430;background:var(--gold);border-radius:999px;padding:5px 9px;margin-bottom:10px}
+.dk-row h3{margin:0;font:760 24px/1.1 var(--head)}
+.dk-row .dk-price{font:760 32px/1.1 var(--head);margin-top:6px}
+.dk-row .dk-price small{font:600 13px var(--sans);opacity:.65;margin-left:4px}
+.dk-row ul{list-style:none;margin:14px 0 18px;padding:0;flex:1}
+.dk-row li{position:relative;padding:5px 0 5px 24px;font-size:15px;line-height:1.35;color:#3F3858}
+.dk-row .dk-pro li{color:#EDE7F5}
+.dk-row .dk-pro li::before{border-color:#FFC34D}
+.dk-row li::before{content:"";position:absolute;left:3px;top:9px;width:5px;height:10px;border:solid #E8590C;border-width:0 2.4px 2.4px 0;transform:rotate(45deg)}
+.dk-row .rl-btn{margin-top:auto;font-size:16px;font-weight:800;padding:14px 16px;text-align:center;justify-content:center;background:linear-gradient(92deg,#FFE7A8 0%,#FFC34D 45%,#FF8A3D 100%);color:#1B1430;border:0}
+.dk-row article:not(.dk-pro) h3,.dk-row article:not(.dk-pro) .dk-price{color:#1B1430}
+.dk-row article:not(.dk-pro) .rl-btn{background:#fff;color:#C2410C;box-shadow:inset 0 0 0 2px #FFB13D}
+.dk-row-dots{display:flex;justify-content:center;gap:8px;margin-top:6px}
+.dk-row-dots button{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.25);cursor:pointer;transition:width .2s,background .2s}
+.dk-row-dots button[aria-current="true"]{width:22px;border-radius:4px;background:var(--vio)}
+.dk-swipe-tip{text-align:center;font:600 13.5px var(--sans);color:#BCB9C6;margin-top:6px}
+.rl .dk-code{font-size:14px;margin-top:10px;text-align:center;font-weight:700;color:#FFD98A}
+#packages .rl-in{padding-top:40px}
+.dk-all-open{align-self:center;margin:-6px 0 12px;padding:6px 4px;border:0;background:none;font:700 14.5px/1.2 var(--sans);color:#C2410C;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.dk-row .dk-pro .dk-all-open{color:#FFD98A}
+.dk-all{--head:"Archivo",ui-sans-serif,system-ui,sans-serif;--sans:"Instrument Sans",ui-sans-serif,system-ui,-apple-system,sans-serif;font-family:var(--sans);width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 40px);padding:0;border:0;border-radius:24px;background:#fff;color:#1B1430;box-shadow:0 30px 80px -20px rgba(0,0,0,.7)}
+.dk-all::backdrop{background:rgba(12,10,24,.72);backdrop-filter:blur(4px)}
+.dk-all[open]{display:flex;flex-direction:column}
+.dk-all-body{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:26px 22px 22px;overscroll-behavior:contain}
+.dk-all-x:focus:not(:focus-visible){outline:none}
+.dk-all-x{position:absolute;top:10px;right:10px;z-index:1;width:40px;height:40px;border:0;border-radius:50%;background:#F4F1EA;color:#1B1430;font:500 26px/1 var(--sans);cursor:pointer}
+.dk-all h3{margin:0;font:760 26px/1.1 var(--head);color:#1B1430}
+.dk-all .dk-price{font:760 32px/1.1 var(--head);margin-top:6px;color:#1B1430}
+.dk-all .dk-price small{font:600 13px var(--sans);opacity:.65;margin-left:4px}
+.dk-all-sub{margin:8px 0 6px;font-size:15.5px;line-height:1.4;color:#554D70}
+.dk-all ul{list-style:none;margin:10px 0 20px;padding:0}
+.dk-all li{position:relative;padding:9px 0 9px 26px;font-size:15.5px;line-height:1.35;color:#3F3858;border-top:1px solid #F1ECE2}
+.dk-all li:first-child{border-top:0}
+.dk-all li::before{content:"";position:absolute;left:4px;top:13px;width:5px;height:10px;border:solid #E8590C;border-width:0 2.4px 2.4px 0;transform:rotate(45deg)}
+.dk-all li.dk-off{color:#A9A3B6;text-decoration:line-through}
+.dk-all li.dk-off::before{border:0;width:10px;height:2px;top:18px;left:2px;transform:none;background:#C9C3D3}
+.dk-all .rl-btn{display:flex;justify-content:center;width:100%;box-sizing:border-box;font-size:17px;font-weight:800;padding:15px 16px;border:0;border-radius:14px;text-decoration:none;background:linear-gradient(92deg,#FFE7A8 0%,#FFC34D 45%,#FF8A3D 100%);color:#1B1430}
+.dk-all-code{margin:12px 0 0;text-align:center;font:700 13.5px/1.4 var(--sans);color:#C2410C}
+
+/* ---------- the button at the bottom of every slide; gone on the pricing slide ---------- */
+.rl .rl-cta{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:6;
+  padding:13px 22px;border:0;border-radius:16px;background:linear-gradient(92deg,#FFE7A8 0%,#FFC34D 45%,#FF8A3D 100%);color:#1B1430;font:800 18px/1.2 var(--sans);cursor:pointer;text-decoration:none;
+  box-shadow:0 16px 36px -12px rgba(0,0,0,.55);transition:opacity .25s,transform .25s}
+.rl .rl-cta small{font-size:12.5px;font-weight:700;opacity:.78}
+.rl .rl-cta::after{display:none}
+.rl.dk-at-plans .rl-cta{opacity:0;transform:translateY(20px);pointer-events:none}
+.chat{right:16px;bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+/* the chat button stays quiet: see-through white, so the trial button is the only gold one (Jeff 12-24) */
+.rl ~ .chat .chat-open,.chat .chat-open{background:rgba(255,255,255,.12)!important;color:#fff!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+
+/* ---------- how to move on: a plain hint on the first slide, in the device's words ---------- */
+.dk-hint{display:flex;align-items:center;gap:10px;margin-top:16px;font:700 17px/1.2 var(--sans);color:#FFE7A8;transition:opacity .4s}
+.dk-hint span{display:inline-flex;align-items:center;gap:10px}
+.dk-hint i{font-style:normal;font-size:22px;display:inline-block;animation:dk-nudge 1.4s ease-in-out infinite}
+.dk-hint .dk-on-touch i{animation-name:dk-nudge-l}
+@keyframes dk-nudge-l{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes dk-nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+.dk-hint .dk-on-desk{display:none!important}
+@media (min-width:701px) and (hover:hover) and (pointer:fine){ .dk-hint .dk-on-touch{display:none} .dk-hint .dk-on-desk{display:inline-flex!important} }
+.rl.rl-moved .dk-hint{opacity:0}
+.rl-track{touch-action:pan-y}
+
+@media (prefers-reduced-motion:reduce){
+  .rl *{animation:none!important;transition:none!important}
+  .dk-pop,.dk-drop,.dk-rise,.dk-slide,.dk-gold,.dk-dots{opacity:1}
+  .dk-bar i{width:100%;background:var(--gold)}
+  .dk-todo rect{fill:var(--vio);stroke:var(--vio)}.dk-todo path,.dk-sent path,.dk-rail line,.dk-path path,.dk-ring .dk-r1{stroke-dashoffset:0}
+  .dk-dots,.dk-thumb,.dk-plane,.dk-waves{display:none}
+}
+@media (max-width:700px){
+  .rl-in{padding-top:44px}
+  .dk-cover .rl-in{padding-top:40px}
+}
+@media (max-width:700px) and (max-height:760px){
+  .dk-stage{--sh:min(40vh,330px)} .dk-hero .dk-stage{--sh:min(32vh,300px)} .rl p{font-size:17px} .rl h1,.rl h2{font-size:27px}
+  .dk-row li:nth-child(n+4){display:none} .dk-row ul{margin:10px 0 14px}
+  .dk-todo li{padding:7px 0;font-size:14px} .dk-mail{padding:11px 13px;margin-bottom:10px}
+}
+@media (max-width:700px) and (max-height:700px){ .dk-hint{display:none} #packages h2{font-size:23px} .dk-row li:nth-child(n+3){display:none} #packages .rl-in{padding-top:46px} }
+@media (max-width:700px) and (max-height:680px){ .dk-stage{--sh:34vh} .rl-in{padding-top:36px} }
+/* Short phones (2026-12-27, Joe's longer paragraphs): with Safari's or Facebook's bars an iPhone shows about 390x664. The
+   follow-up cards were taller than their space and sat on the paragraph, so they tighten; on 650px and under the "Follow-up
+   sent" note goes. On 600px and under, the radar widens so the picked post wraps less, and the small label goes. */
+@media (max-width:700px) and (max-height:760px){
+  .dk-time-line .dk-mail{padding:8px 12px;margin-bottom:8px;gap:10px} .dk-time-line .dk-mail svg{width:24px;height:24px}
+  .dk-time-line .dk-mail em{margin-bottom:3px} .dk-time-line .dk-mail b{font-size:14px;line-height:1.25}
+}
+@media (max-width:700px) and (max-height:650px){ .dk-time-line > div:last-child{display:none} }
+@media (max-width:700px) and (max-height:600px){
+  .dk-radar{aspect-ratio:auto;width:min(100%,340px)} .dk-pick{padding:10px 12px} .dk-pick i{margin-bottom:5px}
+  .dk-pick b{font-size:13.5px} .dk-pick span{font-size:12.5px;margin-top:4px} .rl-in > .dk-pill{display:none}
+}
+/* Short phones (2026-12-27): with Safari's or Facebook's bars an iPhone shows about 390x664, and a picture fixed at a share
+   of the screen sat on its own words. Here the words keep their size and the picture takes the room left between them and
+   the trial button (the slide is a column; the picture's sizes follow its own height, 100cqh). A card taller than that room
+   is trimmed at the bottom with a short fade, never shrunk. CSS only: nothing measures or moves once the slide shows. */
+@media (max-width:700px) and (max-height:760px){
+  .rl-p:not(#packages):not(#questions) > .rl-in{height:100%;display:flex;flex-direction:column}
+  .rl-p:not(#packages):not(#questions) > .rl-in > *{flex:none}
+  .rl-p:not(#packages):not(#questions) > .rl-in > .dk-stage{flex:1 1 0;min-height:140px;height:auto;container-type:size;--sh:100cqh;
+    align-items:flex-start;overflow-x:visible;overflow-y:clip;
+    -webkit-mask-image:linear-gradient(#000 calc(100% - 24px),transparent);mask-image:linear-gradient(#000 calc(100% - 24px),transparent)}
+}
+/* The swipe prompt as on /leader: centered, smaller, lighter. */
+@media (max-width:700px){ .rl .dk-hero .dk-hint{width:100%;max-width:none;justify-content:center;font-size:14px;font-weight:500} .dk-hint span{gap:7px} .dk-hint i{font-size:16px} }
+/* On the price slide, on phones, the chat button moves up beside the menu: at the bottom it sat on the words under the
+   cards or on the LEADER card's button, whichever the phone's height put there. */
+@media (max-width:700px){ .rl.dk-at-plans ~ .chat{top:calc(14px + env(safe-area-inset-top,0px));right:62px;bottom:auto} }
+/* The menu (2026-12-27, deckChrome in hub.mjs): one round 44px button at the top right. On short phones a headline starts
+   right under it, so its first line stops short of the button (a small block floated beside that line only). */
+@media (max-width:700px) and (max-height:760px){
+  .rl-p:not(#packages):not(#questions) > .rl-in > h2:first-of-type::before{content:"";float:right;width:44px;height:1em}
+}
+/* The packages slide on phones: room at the top for the menu, as on /leader; the trial button is hidden here, so no room kept
+   for it at the bottom. On a phone 600px tall or less the swipe tip goes (the dots stay) so the headline's first line is not cut off. */
+@media (max-width:700px){ #packages .rl-in{padding-top:calc(64px + env(safe-area-inset-top,0px));padding-bottom:12px} }
+@media (max-width:700px) and (max-height:600px){ #packages .dk-swipe-tip{display:none} #packages .rl-in{padding-top:calc(58px + env(safe-area-inset-top,0px))} #packages h2{font-size:21px} #packages .dk-row ul{margin:6px 0 8px} #packages .dk-code{margin-top:4px} #packages .dk-row{margin-top:8px;padding-top:4px;padding-bottom:6px} #packages .dk-row > *{padding-top:14px;padding-bottom:14px} #packages .dk-flag{margin-bottom:6px} }
+@media (min-width:701px){
+  .dk-bars{left:50%;right:auto;width:min(560px,60vw);transform:translateX(-50%);top:16px}
+  .chat{right:auto;left:28px;bottom:28px} .chat-panel{right:auto;left:28px;bottom:28px}
+  .rl-arrows{flex-direction:column}
+  /* the words sit in the middle of the screen, beside the picture: an empty row above and below them takes the spare height */
+  .rl-p:not(#packages) .rl-in{grid-template-rows:1fr repeat(6,auto) 1fr}
+  .rl-p:not(#packages) .rl-in > :nth-child(1){grid-row:2} .rl-p:not(#packages) .rl-in > :nth-child(2){grid-row:3}
+  .rl-p:not(#packages) .rl-in > :nth-child(3){grid-row:4} .rl-p:not(#packages) .rl-in > :nth-child(4){grid-row:5}
+  .rl-p:not(#packages) .rl-in > :nth-child(5){grid-row:6} .rl-p:not(#packages) .rl-in > :nth-child(6){grid-row:7}
+  .rl-p:not(#packages) .rl-in > .rl-art{grid-row:1 / -1}
+  .rl .rl-cta{left:50%;right:auto;bottom:24px;transform:translateX(-50%);min-width:360px;border-radius:999px}
+  .rl.dk-at-plans .rl-cta{transform:translateX(-50%) translateY(20px)}
+  .rl h1,.rl h2{font-size:clamp(48px,4vw,58px)} .rl p{font-size:21px} .rl .dk-hero h1{font-size:clamp(48px,4.2vw,60px)} .rl .dk-hero p{font-size:20px}
+  .dk-logo,.dk-pill{justify-self:start}
+  .dk-stage{--sh:min(64vh,580px);margin:0} .dk-hero .dk-stage{--sh:min(60vh,540px)}
+  #packages .rl-in{grid-template-columns:minmax(0,1fr);max-width:1080px;text-align:center}
+  #packages h2{justify-self:center;max-width:760px}
+  .dk-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:760px;margin-left:auto!important;margin-right:auto!important;overflow:visible;margin:24px 0 0;padding:0;text-align:left}
+  .dk-row article{flex:none}
+  .dk-row .rl-btn{flex:none;height:auto;align-items:center}
+  #packages .dk-code{justify-self:center}
+  .dk-row article.dk-pro{transform:translateY(-8px)}
+  .dk-row-dots,.dk-swipe-tip{display:none}
+}
+
+/* SHORT, WIDE SCREENS (a laptop, 1280x640 to 1440x820; the manager 2026-12-27: the first card's logo was cut off and
+   "Use the arrows" sat under the trial button at 1280x700): the words scale with the screen's height. Phones and taller
+   screens are untouched. */
+@media (min-width:701px) and (max-height:820px){
+  .rl h1,.rl h2{font-size:clamp(32px,5.6vh,48px)} .rl .dk-hero h1{font-size:clamp(32px,5.6vh,48px);line-height:1.08}
+  .rl p{font-size:clamp(16px,2.5vh,20px)} .rl .dk-hero p{font-size:clamp(16px,2.5vh,19px)}
+  .dk-logo{height:22px;margin-bottom:12px} .dk-hero .dk-kicker{margin-bottom:2px}
+  .dk-hint{margin-top:10px;font-size:16px}
+  .dk-stage{--sh:min(58vh,520px)} .dk-hero .dk-stage{--sh:min(56vh,500px)}
+  #packages .rl-in{padding-top:28px} #packages h2{font-size:clamp(28px,4.8vh,44px)}
+  .dk-row{margin-top:16px!important} .dk-row article{padding:16px 18px} .dk-row li{padding:3px 0 3px 24px;font-size:14px}
+  .rl .dk-code{margin-top:6px}
+}
+</style>
+</head>
+<body class="theme-dark">
+
+<div class="rl">
+  <div class="dk-bars" aria-hidden="true"></div>
+  <div class="rl-frame">
+    <div class="rl-track">
+
+      <!-- 0. the live page's hero (Jeff, 2026-12-24: "i need the hero of the current page back on here too"): its pill, headline and
+           lede word for word, and the cards that float around its phone -->
+      <section class="rl-p rl-night dk-hero" aria-label="The only system a network marketer needs">
+        <div class="rl-in">
+          <img class="dk-logo" src="/_pf/sales/mlm/logo-white.svg" alt="Marketing Shark" data-in>
+          <span class="dk-kicker" data-in style="--d:.05s"><i></i>For network marketing reps</span>
+          <h1 data-in style="--d:.1s"><em>The only system</em> a network marketer needs to <em>grow their business.</em></h1>
+          <p data-in style="--d:.25s"><b>Get prebuilt funnels, follow-up and social content, all in one system,</b> with full AI integration and automation.</p>
+          <div class="dk-stage rl-art">
+            <div class="dk-phone dk-rise" style="--t:.3s"><div class="dk-scr"><div class="dk-sb"><b>9:41</b><i class="dk-isl"></i><svg viewBox="0 0 44 12" aria-hidden="true"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="1" width="3" height="11" rx="1"/><rect x="24" y="1.5" width="17" height="9" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.2"/><rect x="26" y="3.5" width="12" height="5" rx="1.2"/><rect x="42" y="4.5" width="1.6" height="3" rx=".8"/></svg></div><img src="/_pf/sales/mlm/app-8.webp" alt="My Leads in the Marketing Shark app"></div></div>
+            <div class="dk-float dk-f1 dk-drop" style="--t:.9s"><div style="display:flex;gap:7px;align-items:center"><span>🌤️</span><div><b>New lead</b><small>Dana R. · 30g Protein Breakfasts</small></div></div></div>
+            <div class="dk-float dk-f2 dk-drop" style="--t:1.4s"><div style="display:flex;gap:7px;align-items:center"><span>✉️</span><div><b>Follow-up sent</b><small>Next email went to Dana R.</small></div></div></div>
+            <div class="dk-float dk-f3 dk-drop" style="--t:1.9s"><div style="display:flex;gap:7px;align-items:center"><span>📸</span><div><b>Today's post is ready</b></div></div></div>
+          </div>
+          <p class="dk-hint" data-in style="--d:2.6s"><span class="dk-on-touch"><i aria-hidden="true">↑</i> Swipe up to see more</span><span class="dk-on-desk">Use the arrows to see more <i aria-hidden="true">↓</i></span></p>
+        </div>
+      </section>
+
+      <!-- 1. everything in one system (the page's "Why Shark" headline): the four things pop out around the phone -->
+      <section class="rl-p rl-night dk-glow" aria-label="All in one system">
+        <div class="rl-in">
+          <h2 data-in style="--d:.1s">Your funnels, follow-ups, posts and lead alerts are <em>all in one system</em></h2>
+          <p data-in style="--d:.25s">Everything you need to run your network marketing business from your phone.</p>
+          <div class="dk-stage rl-art">
+            <div class="dk-phone dk-rise" style="--t:.3s"><div class="dk-scr"><div class="dk-sb"><b>9:41</b><i class="dk-isl"></i><svg viewBox="0 0 44 12" aria-hidden="true"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="1" width="3" height="11" rx="1"/><rect x="24" y="1.5" width="17" height="9" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.2"/><rect x="26" y="3.5" width="12" height="5" rx="1.2"/><rect x="42" y="4.5" width="1.6" height="3" rx=".8"/></svg></div><img src="/_pf/sales/mlm/app-1.webp" alt="The Marketing Shark app's home screen"></div></div>
+            <div class="dk-chip dk-c1 dk-pop" style="--t:.9s"><em><span>🧲</span> Funnels</em></div>
+            <div class="dk-chip dk-c2 dk-pop" style="--t:1.15s"><em><span>✉️</span> Follow-ups</em></div>
+            <div class="dk-chip dk-c3 dk-pop" style="--t:1.4s"><em><span>📸</span> Posts</em></div>
+            <div class="dk-chip dk-c4 dk-pop" style="--t:1.65s"><em><span>🔔</span> Lead alerts</em></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. the funnel library: 7 of the 30 (the live page's "Funnels for every kind of company ... All 30") slide past on their
+           own, swipeable; the last card is making your own (PRO and LEADER, "Make your own funnels and pages with your AI") -->
+      <section class="rl-p rl-night dk-glow dk-glow2" aria-label="Ready-made funnels">
+        <div class="rl-in">
+          <span class="dk-pill" data-in><b>✦</b> Ready-made funnels</span>
+          <h2 data-in style="--d:.1s">Pick a ready-made funnel, and <em>make it yours</em></h2>
+          <p data-in style="--d:.2s">Choose from multiple lead magnet funnels that sell products and various opportunity quiz funnels. Change any words you want, or load your own in through your AI.</p>
+          <div class="dk-stage rl-art">
+            <div class="dk-reel dk-rise" style="--t:.3s" data-dk-reel>
+              <figure><div class="dk-mini"><img src="/_pf/campaigns/mlm-protein-breakfasts/1-landing.jpg" alt="The 30g Protein Breakfasts funnel" loading="lazy"></div><figcaption>30g Protein Breakfasts</figcaption></figure>
+              <figure><div class="dk-mini"><img src="/_pf/campaigns/mlm-side-hustle-match/1-landing.jpg" alt="The Side Hustle Match funnel" loading="lazy"></div><figcaption>Side Hustle Match</figcaption></figure>
+              <figure><div class="dk-mini"><img src="/_pf/campaigns/mlm-skin-quiz/1-quiz.jpg" alt="The What's Making Your Skin Look Tired? funnel" loading="lazy"></div><figcaption>What's Making Your Skin Look Tired?</figcaption></figure>
+              <figure><div class="dk-mini"><img src="/_pf/campaigns/mlm-clean-iced-coffee/1-landing.jpg" alt="The Clean Iced Coffee funnel" loading="lazy"></div><figcaption>Clean Iced Coffee</figcaption></figure>
+              <figure><div class="dk-mini"><img src="/_pf/campaigns/mlm-funeral-cost/1-quiz.jpg" alt="The Funeral Cost Check funnel" loading="lazy"></div><figcaption>Funeral Cost Check</figcaption></figure>
+              <figure><div class="dk-mini"><img src="/_pf/campaigns/mlm-kids-meals/1-landing.jpg" alt="The 12 Meals Kids Love funnel" loading="lazy"></div><figcaption>12 Meals Kids Love</figcaption></figure>
+              <figure><div class="dk-mini"><img src="/_pf/campaigns/mlm-home-scent/1-landing.jpg" alt="The Home Scent funnel" loading="lazy"></div><figcaption>Home Scent</figcaption></figure>
+              <figure><div class="dk-mini dk-own"><b>✦</b><span>Make your own with your AI</span></div><figcaption>Your own funnel</figcaption></figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. swipe funnels: the funnel plays, a thumb swipes up it -->
+      <section class="rl-p rl-night dk-glow" aria-label="Swipe funnels">
+        <div class="rl-in">
+          <span class="dk-pill" data-in><b>✦</b> Swipe funnels</span>
+          <h2 data-in style="--d:.1s">Your leads swipe through your funnel <em>like an Instagram story</em></h2>
+          <p data-in style="--d:.2s">Your leads already know how to swipe a story, so our funnels are easy for them to use.</p>
+          <div class="dk-stage rl-art">
+            <div class="dk-phone dk-rise dk-dark" style="--t:.3s"><div class="dk-scr"><div class="dk-sb"><b>9:41</b><i class="dk-isl"></i><svg viewBox="0 0 44 12" aria-hidden="true"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="1" width="3" height="11" rx="1"/><rect x="24" y="1.5" width="17" height="9" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.2"/><rect x="26" y="3.5" width="12" height="5" rx="1.2"/><rect x="42" y="4.5" width="1.6" height="3" rx=".8"/></svg></div><video data-dk-video src="/_pf/sales/mlm/funnel.mp4" poster="/_pf/sales/mlm/funnel-poster.webp" muted loop playsinline preload="metadata"></video></div></div>
+            <svg class="dk-thumb" viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="22"/></svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. conversations picked for you: the web is scanned, questions pop up, one is picked with what to say
+           (the thread and the angle are app-6.webp's, the app's own example) -->
+      <section class="rl-p rl-night dk-glow dk-glow2" aria-label="Conversations picked for you">
+        <div class="rl-in">
+          <span class="dk-pill" data-in><b>✦</b> Conversations to join</span>
+          <h2 data-in style="--d:.1s">We find people online asking about <em>things your products help with</em></h2>
+          <p data-in style="--d:.2s">Each day we find conversations your ideal customers are having in Facebook groups, Reddit and Quora, with a suggestion on how to join the conversation.</p>
+          <div class="dk-stage rl-art">
+            <div class="dk-radar">
+              <svg viewBox="0 0 200 200" aria-hidden="true">
+                <circle class="dk-rc" cx="100" cy="100" r="30"/><circle class="dk-rc" cx="100" cy="100" r="60"/><circle class="dk-rc" cx="100" cy="100" r="92"/>
+                <defs><linearGradient id="dkSweep" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFC34D" stop-opacity="0"/><stop offset="1" stop-color="#FFC34D" stop-opacity=".45"/></linearGradient></defs>
+                <g class="dk-sweep"><path d="M100 100 L100 8 A92 92 0 0 1 180 54 Z" fill="url(#dkSweep)"/></g>
+                <circle cx="100" cy="100" r="5" fill="#FFC34D"/>
+              </svg>
+              <div class="dk-q dk-rd dk-pop" style="--t:.7s;left:2%;top:6%"><i>REDDIT</i>High protein breakfast meal prep?</div>
+              <div class="dk-q dk-qu dk-pop" style="--t:1.2s;right:0;top:20%"><i>QUORA</i>How do I stay full till lunch?</div>
+              <div class="dk-q dk-fb dk-pop" style="--t:1.7s;left:0;top:40%"><i>FACEBOOK GROUP</i>Starting a side business?</div>
+              <div class="dk-pick dk-rise" style="--t:2.4s"><i>REDDIT · PICKED FOR YOU</i><b>Any good meal prep for breakfast for a busy person who wants to eat high protein?</b><span><em>What to say:</em> Share a breakfast you prep that keeps you full.</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. trackable links: the link goes out, the lead opens it, the ring fills as they watch, the tap comes in -->
+      <section class="rl-p rl-night dk-glow" aria-label="Trackable links">
+        <div class="rl-in">
+          <span class="dk-pill" data-in><b>✦</b> Trackable links</span>
+          <h2 data-in style="--d:.1s">Send a lead your link, and <em>see exactly what they do with it</em></h2>
+          <p data-in style="--d:.2s">You see when the lead opens your link, how long the lead stays, and every tap.</p>
+          <div class="dk-stage rl-art">
+            <div class="dk-track">
+              <span class="dk-linkpill dk-pop" style="--t:.3s"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Your quiz link, sent to Jenna</span>
+              <svg class="dk-path" viewBox="0 0 400 46" preserveAspectRatio="none" aria-hidden="true"><path d="M30 0 C 30 30, 200 10, 200 46"/></svg>
+              <div class="dk-alert dk-drop" style="--t:1.3s"><img src="/_pf/shark-icon.png" alt=""><div><b>Jenna M. opened your link</b><span>Marketing Shark</span></div><small>now</small></div>
+              <div class="dk-alert dk-drop" style="--t:1.9s"><svg class="dk-ring" viewBox="0 0 34 34" aria-hidden="true"><circle class="dk-r0" cx="17" cy="17" r="14"/><circle class="dk-r1" cx="17" cy="17" r="14"/></svg><div><b>Jenna is taking your quiz</b><span>Marketing Shark</span></div><small>now</small></div>
+              <div class="dk-alert dk-drop" style="--t:3.4s"><img src="/_pf/shark-icon.png" alt=""><div><b>Jenna finished the quiz and tapped “Tell me more”</b><span>Marketing Shark</span></div><small>now</small></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. lead alerts: a drawn phone buzzes as each alert drops in -->
+      <section class="rl-p rl-night dk-glow dk-glow2" aria-label="Lead alerts">
+        <div class="rl-in">
+          <span class="dk-pill" data-in><b>✦</b> Lead alerts</span>
+          <h2 data-in style="--d:.1s">Your phone tells you <em>the moment you get a new lead</em></h2>
+          <p data-in style="--d:.2s">The alert has the lead's name on it. You also see what they watched and when, so you know when to follow up.</p>
+          <div class="dk-stage rl-art">
+            <svg class="dk-waves dk-l" viewBox="0 0 22 70" aria-hidden="true"><path d="M16 14c-6 6-6 36 0 42M8 6c-9 10-9 48 0 58"/></svg>
+            <div class="dk-rise" style="--t:.2s;height:100%"><div class="dk-lock">
+              <div class="dk-lock-in">
+                <div class="dk-time">9:41</div>
+                <div class="dk-date">Today</div>
+                <div class="dk-note dk-drop" style="--t:.9s"><img src="/_pf/shark-icon.png" alt=""><div><b>🌤️ New lead</b><span>Dana R. · 30g Protein Breakfasts</span></div><small>now</small></div>
+                <div class="dk-note dk-drop" style="--t:2.2s"><img src="/_pf/shark-icon.png" alt=""><div><b>🔥 Lead went to your shop</b><span>Mike T.</span></div><small>now</small></div>
+                <div class="dk-note dk-drop" style="--t:3.4s"><img src="/_pf/shark-icon.png" alt=""><div><b>👀 Jenna M. opened your link</b><span>Your skin quiz</span></div><small>now</small></div>
+                <div class="dk-lockbar" aria-hidden="true"><i>🔦</i><i>📷</i></div>
+              </div>
+            </div></div>
+            <svg class="dk-waves dk-r" viewBox="0 0 22 70" aria-hidden="true"><path d="M16 14c-6 6-6 36 0 42M8 6c-9 10-9 48 0 58"/></svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. automatic follow-ups: the line draws down, each email lands, "Follow-up sent" ticks -->
+      <section class="rl-p rl-night dk-glow" aria-label="Automatic follow-ups">
+        <div class="rl-in">
+          <span class="dk-pill" data-in><b>✦</b> Automatic follow-ups</span>
+          <h2 data-in style="--d:.1s">Every new lead gets your follow-up emails <em>automatically</em></h2>
+          <p data-in style="--d:.2s">The first email goes out the moment a lead signs up. Texts go out too, if you set up texting. You can change any message or write your own.</p>
+          <div class="dk-stage rl-art">
+            <div class="dk-time-line">
+              <svg class="dk-rail" viewBox="0 0 4 400" preserveAspectRatio="none" aria-hidden="true"><line x1="2" y1="0" x2="2" y2="400"/></svg>
+              <div class="dk-mail dk-slide" style="--t:.5s"><svg viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="6" width="26" height="18" rx="4" fill="#FFF4DE" stroke="#FFC34D" stroke-width="2"/><path d="M4 9l11 8 11-8" fill="none" stroke="#FFC34D" stroke-width="2"/></svg><div><em>Right away</em><b>Your 30g Protein Breakfasts guide is here</b></div><span class="dk-edit">✎ Edit</span></div>
+              <div class="dk-mail dk-slide" style="--t:1.2s"><svg viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="6" width="26" height="18" rx="4" fill="#FFF4DE" stroke="#FFC34D" stroke-width="2"/><path d="M4 9l11 8 11-8" fill="none" stroke="#FFC34D" stroke-width="2"/></svg><div><em>Next</em><b>Hungry again by 10?</b></div><span class="dk-edit">✎ Edit</span></div>
+              <div class="dk-mail dk-mine dk-slide" style="--t:1.8s"><span class="dk-plus">+</span><div><em>Yours</em><b>Write your own email</b></div></div>
+              <div style="position:relative">
+                <span class="dk-sent dk-pop" style="--t:2.6s"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5l4 4 8-9"/></svg>Follow-up sent to Dana R.</span>
+                <svg class="dk-plane" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20L36 6 28 36 19 24z" fill="#FFC34D"/><path d="M19 24L36 6" stroke="#fff" stroke-width="1.5"/></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. the daily to-do list: each box ticks, the bar fills and turns gold -->
+      <section class="rl-p rl-night dk-glow dk-glow2" aria-label="A daily to-do list">
+        <div class="rl-in">
+          <span class="dk-pill" data-in><b>✦</b> Daily to-do list</span>
+          <h2 data-in style="--d:.1s">Your daily <span style="white-space:nowrap">to-do</span> list shows you <em>what to do to get leads</em></h2>
+          <p data-in style="--d:.2s">Customize your daily to-do list or use the Shark way!</p>
+          <div class="dk-stage rl-art">
+            <div class="dk-todo dk-rise" style="--t:.2s">
+              <div class="dk-todo-h">Daily actions to generate leads<span>Today</span></div>
+              <div class="dk-bar"><i></i></div>
+              <ul>
+                <li><svg viewBox="0 0 24 24" style="--t:.8s"><rect x="2" y="2" width="20" height="20" rx="6"/><path d="M7 12.5l3.2 3.2L17 8.8"/></svg>Reach out to at least 2 new people today</li>
+                <li><svg viewBox="0 0 24 24" style="--t:1.4s"><rect x="2" y="2" width="20" height="20" rx="6"/><path d="M7 12.5l3.2 3.2L17 8.8"/></svg>Follow up with folks from previous days</li>
+                <li><svg viewBox="0 0 24 24" style="--t:2s"><rect x="2" y="2" width="20" height="20" rx="6"/><path d="M7 12.5l3.2 3.2L17 8.8"/></svg>Post twice to your Facebook / Instagram stories</li>
+                <li><svg viewBox="0 0 24 24" style="--t:2.6s"><rect x="2" y="2" width="20" height="20" rx="6"/><path d="M7 12.5l3.2 3.2L17 8.8"/></svg>Post once to your Facebook / Instagram feed</li>
+                <li><svg viewBox="0 0 24 24" style="--t:3.1s"><rect x="2" y="2" width="20" height="20" rx="6"/><path d="M7 12.5l3.2 3.2L17 8.8"/></svg>Find a conversation to join online</li>
+              </ul>
+              <div class="dk-gold">Finish all five and your bar turns gold</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. and it all runs in your AI (the page's "Ask ChatGPT, Claude or Grok about your Shark account", PRO). The answer is
+           the live LEADER page's own example of what the AI says back. -->
+      <section class="rl-p rl-night dk-ai-slide" aria-label="It all runs in your AI">
+        <div class="rl-in">
+          <span class="dk-pill" data-in><b>✦</b> Your AI</span>
+          <h2 data-in style="--d:.1s">Run it all from <em>ChatGPT, Claude, Grok or Muse</em></h2>
+          <p data-in style="--d:.2s">Connect your Shark account to the AI you already use and run your business from the chat!</p>
+          <div class="dk-stage rl-art">
+            <div class="dk-chat">
+              <div class="dk-me dk-pop" style="--t:.5s">Make a waitlist page for my next sale</div>
+              <div class="dk-dots" style="--t:1s"><i></i><i></i><i></i></div>
+              <div class="dk-ai dk-pop" style="--t:2.2s"><b>Done.</b> It's in Your own funnels, with a sign-up form for early access.</div>
+              <div class="dk-me dk-pop" style="--t:3s">Who should I follow up with?</div>
+              <div class="dk-me dk-pop" style="--t:3.6s">Give me a post for my quiz</div>
+              <div class="dk-works dk-rise" style="--t:4.1s"><span style="color:#000"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg><b>ChatGPT</b></span><span style="color:#D97757"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg><b>Claude</b></span><span style="color:#000"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M17.6 8.2A7.2 7.2 0 1 0 19.2 12"/><path d="M8.6 15.4 20.4 3.6"/></svg><b>Grok</b></span><span style="color:#0A6CEB"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.8 11 7.1 5.9 5.6 16.5 12 6.6 11.5 17.2 17 9.3 17 17.4 21.1 12.6"/></svg><b>Muse</b></span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. pricing: PRO, then LEADER to the right (LITE off, Jeff 2026-12-24) -->
+      <section class="rl-p rl-night dk-glow" id="packages" aria-label="Packages">
+        <div class="rl-in">
+          <h2 data-in>Pick your package and <em>start your free trial</em></h2>
+          <div class="dk-row" data-dk-row data-in style="--d:.15s">
+            <article class="dk-pro" data-dk-start>
+              <span class="dk-flag">Best value</span>
+              <h3>PRO</h3>
+              <div class="dk-price">{{price.pro}}</div>
+              <ul>
+                <li>Ready-made funnels, follow-ups and lead alerts</li>
+                <li>A ready-made post every day</li>
+                <li>Facebook group, Reddit and Quora picks each day</li>
+                <li>Runs in your AI: ChatGPT, Claude, Grok or Muse</li>
+              </ul>
+              <button type="button" class="dk-all-open" data-dk-all="pro">See everything included</button>
+              <a href="/buy/mlm/order?tier=pro" class="rl-btn">Activate free trial</a>
+            </article>
+            <article>
+              <h3>LEADER</h3>
+              <div class="dk-price">{{price.leader}}</div>
+              <ul>
+                <li>Everything in PRO</li>
+                <li>Your own team: people join with your link</li>
+                <li>Announcements and team call reminders</li>
+                <li>Share your funnels with your team</li>
+              </ul>
+              <button type="button" class="dk-all-open" data-dk-all="leader">See everything included</button>
+              <a href="/leader/swipe" class="rl-btn">Learn more about LEADER</a>
+            </article>
+          </div>
+          <div class="dk-row-dots" data-dk-row-dots aria-hidden="true"><button type="button" tabindex="-1"></button><button type="button" tabindex="-1"></button></div>
+          <p class="dk-swipe-tip">Swipe left to see the LEADER package</p>
+          <p class="dk-code" data-in style="--d:.3s">🎄 7 days free: type the code SHARK7 at checkout. Monthly, cancel any time.</p>
+        </div>
+      </section>
+
+    </div>
+    <div class="rl-dots" aria-hidden="true"></div>
+  </div>
+  <div class="rl-arrows"><button type="button" data-go="-1" aria-label="Back"><svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg></button><button type="button" data-go="1" aria-label="Next"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button></div>
+  <a href="#packages" class="rl-cta" data-dk-plans>Activate free trial<small>7 days free with code SHARK7</small></a>
+</div>
+
+<!-- Everything included: each package's full list, word for word from the live page's packages, opened from a card's
+     "See everything included" (Jeff 2026-12-24). Muse and Facebook groups added as on the deck's own slides. -->
+<dialog class="dk-all" id="dk-all" aria-label="Everything included">
+  <button type="button" class="dk-all-x" data-dk-all-close aria-label="Close">×</button>
+  <div class="dk-all-body">
+    <section class="dk-all-p" data-dk-all-p="pro" hidden>
+      <h3 id="dk-all-h-pro">PRO</h3>
+      <div class="dk-price">{{price.pro}}</div>
+      <p class="dk-all-sub">Your funnels, your AI and your social posts in one place.</p>
+      <ul>
+        <li>Ready-made funnels from the library</li>
+        <li>Follow-up emails, written for you</li>
+        <li>Lead alerts on your phone</li>
+        <li>Trackable links: see who watched</li>
+        <li>A daily to-do list</li>
+        <li>Your phone contacts, sorted into who to reach out to</li>
+        <li>Messages ready to send to people you know</li>
+        <li>Posts and video ideas for each funnel</li>
+        <li>Check a post before you share it</li>
+        <li>Email up to 500 leads at once, three times a day</li>
+        <li>Join your leader's team</li>
+        <li>A ready-made post every day</li>
+        <li>Facebook group, Reddit and Quora picks each day</li>
+        <li>✦ Personalize: any post or script, in your voice</li>
+        <li>✦ Connect your Shark account to ChatGPT, Claude, Grok or Muse</li>
+        <li>Make your own funnels and pages with your AI</li>
+        <li>Custom funnels: 5</li>
+        <li>Chat support in the app</li>
+      </ul>
+      <a href="/buy/mlm/order?tier=pro" class="rl-btn">Activate free trial</a>
+    </section>
+    <section class="dk-all-p" data-dk-all-p="leader" hidden>
+      <h3 id="dk-all-h-leader">LEADER</h3>
+      <div class="dk-price">{{price.leader}}</div>
+      <p class="dk-all-sub">Everything in PRO, plus your own team.</p>
+      <ul>
+        <li><b>Everything in PRO</b></li>
+        <li>Custom funnels: up to 100 pages</li>
+        <li>Your own team, invite only: people join with your link</li>
+        <li>Your own sign-up page: your people join free</li>
+        <li>20 free team accounts included, then $2 a month each</li>
+        <li>My team: who's working this week and who needs a nudge</li>
+        <li>Team announcements that land on everyone's phone</li>
+        <li>Team call reminders, with your Zoom link</li>
+        <li>Your own team training page</li>
+        <li>Share your funnels with your team</li>
+      </ul>
+      <a href="/leader/swipe" class="rl-btn">Learn more about LEADER</a>
+    </section>
+    <p class="dk-all-code">🎄 7 days free: type the code SHARK7 at checkout. Monthly, cancel any time.</p>
+  </div>
+</dialog>
+
+<!-- A plan button asks for a name and email first, so a checkout that isn't finished is still a lead (0264). tour.js opens it. -->
+<dialog class="optin" id="optin" data-sales-key="mlm" aria-labelledby="optin-h">
+  <form class="optin-in" method="dialog" novalidate>
+    <button type="button" class="optin-x" data-optin-close aria-label="Close">&times;</button>
+    <h3 id="optin-h">Let's get your <span data-optin-tier>account</span> started</h3>
+    <p>Your name and email carry over to the order form, and that email is the one you'll sign in with.</p>
+    <label><span>Full name</span><input name="name" autocomplete="name" required></label>
+    <label><span>Email</span><input name="email" type="email" autocomplete="email" inputmode="email" required></label>
+    <label><span>Mobile number (optional)</span><input name="mobile" type="tel" autocomplete="tel" inputmode="tel"></label>
+    <label class="optin-texts"><input name="texts" type="checkbox" value="1"><span>Text me from Marketing Shark about my account and my order. How often varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. <a href="https://marketingshark.app/terms" target="_blank" rel="noopener">Terms and Conditions</a> &middot; <a href="https://marketingshark.app/privacy" target="_blank" rel="noopener">Privacy Policy</a></span></label>
+    <input name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+    <p class="optin-err" role="alert" hidden></p>
+    <button type="submit" class="btn btn-block">Continue to checkout</button>
+  </form>
+</dialog>
+
+<!-- Questions? Ask us: answered by Jeff and Joe from Telegram (0264). Hidden until the server says someone is there (tour.js). -->
+<div class="chat" id="chat" data-sales-key="mlm" hidden>
+  <button type="button" class="chat-open" data-chat-toggle aria-expanded="false" aria-controls="chat-panel">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Questions?</span><i class="chat-dot" hidden></i>
+  </button>
+  <section class="chat-panel" id="chat-panel" hidden aria-label="Chat with us">
+    <header><div><b>Questions? Ask us</b><small data-chat-sub></small></div><button type="button" class="chat-x" data-chat-toggle aria-label="Close">&times;</button></header>
+    <div class="chat-log" data-chat-log aria-live="polite"></div>
+    <form class="chat-form" data-chat-form novalidate>
+      <div class="chat-who" data-chat-who>
+        <input name="name" placeholder="Your name" autocomplete="name">
+        <input name="email" type="email" placeholder="Your email" autocomplete="email" inputmode="email">
+      </div>
+      <input name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+      <div class="chat-say"><textarea name="message" rows="2" placeholder="Type your question"></textarea><button type="submit" class="btn">Send</button></div>
+      <p class="chat-err" role="alert" hidden></p>
+    </form>
+  </section>
+</div>
+
+<script src="/_p/_shared/reel/v1/reel.js" defer></script>
+<script>
+/* This page's own moves, on top of reel.js (which does the up/down swipe, the computer's arrows and up/down keys, and sets
+   .is-on on the slide in view, which starts its animation):
+   - the story bars along the top fill to the slide in view;
+   - the bottom button takes you to the pricing slide, and steps aside while it's on screen;
+   - the funnel recording plays only while its slide is on;
+   - a swipe left or right, a tap on a slide's right side (forward) or left edge (back) on a touch screen, and the left and
+     right keys move between slides, through reel.js's own back and next buttons so everything stays in step;
+   - on the pricing slide the sideways row opens on PRO, and a sideways swipe or the left/right keys move the row instead. */
+document.addEventListener("DOMContentLoaded", function () {
+  var root = document.querySelector(".rl"), track = root.querySelector(".rl-track"), plans = document.getElementById("packages");
+  var slides = [].slice.call(root.querySelectorAll(".rl-p"));
+  var row = root.querySelector("[data-dk-row]"), cards = [].slice.call(row.children), dots = [].slice.call(root.querySelectorAll("[data-dk-row-dots] button"));
+  var atPlans = false, calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var step = function (d) { var b = root.querySelector('.rl-arrows [data-go="' + d + '"]'); if (b) b.click(); };
+
+  // the story bars
+  var bars = root.querySelector(".dk-bars");
+  slides.forEach(function () { bars.appendChild(document.createElement("i")); });
+  var barEls = [].slice.call(bars.children);
+  var paintBars = function (n) { barEls.forEach(function (b, k) { b.className = k < n ? "dk-done" : k === n ? "dk-now" : ""; }); };
+  paintBars(0);
+
+  // the pricing row
+  var sideways = function () { return getComputedStyle(row).display === "flex"; };
+  var showCard = function (i, smooth) {
+    var c = cards[Math.max(0, Math.min(cards.length - 1, i))];
+    row.scrollTo({ left: c.offsetLeft - (row.clientWidth - c.offsetWidth) / 2, behavior: smooth && !calm ? "smooth" : "auto" });
+  };
+  var cardOn = function () {
+    var mid = row.scrollLeft + row.clientWidth / 2, best = 0;
+    cards.forEach(function (c, i) { if (Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid) < Math.abs(cards[best].offsetLeft + cards[best].offsetWidth / 2 - mid)) best = i; });
+    return best;
+  };
+  var paintDots = function () { var i = cardOn(); dots.forEach(function (d, k) { d.setAttribute("aria-current", k === i ? "true" : "false"); }); };
+  dots.forEach(function (d, k) { d.addEventListener("click", function () { showCard(k, true); }); });
+  row.addEventListener("scroll", paintDots, { passive: true });
+  var start = cards.indexOf(row.querySelector("[data-dk-start]"));
+  var land = function () { if (sideways()) { showCard(start, false); paintDots(); } };
+  land(); window.addEventListener("load", land); window.addEventListener("resize", land);
+
+  root.querySelector("[data-dk-plans]").addEventListener("click", function (e) { e.preventDefault(); land(); track.scrollTo({ top: plans.offsetTop, behavior: calm ? "auto" : "smooth" }); });
+  // reel.js reads a flick up past the last slide as a tap on this button (it calls pfnSwipe when the button has one). Pricing
+  // IS the last slide here, so that tap scrolled to the slide already on screen and reset the row mid-bounce: on an iPhone
+  // the swipe sprang back and looked broken (Joe 2026-12-29). On pricing the flick now does nothing.
+  root.querySelector("[data-dk-plans]").pfnSwipe = function () { if (!atPlans) this.click(); };
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      var v = e.target.querySelector("[data-dk-video]");
+      if (!e.isIntersecting) { if (v) v.pause(); if (e.target === plans) { atPlans = false; root.classList.remove("dk-at-plans"); } return; }
+      paintBars(slides.indexOf(e.target));
+      atPlans = e.target === plans; root.classList.toggle("dk-at-plans", atPlans);
+      if (v && !calm) { v.currentTime = 0; v.play().catch(function () {}); }
+    });
+  }, { root: track, threshold: 0.6 });
+  slides.forEach(function (s) { io.observe(s); });
+
+  // the funnel row: the card in the middle stands out; it moves on by itself every 2.2 seconds while its slide is on,
+  // and stops for good once someone swipes it
+  var reel = root.querySelector("[data-dk-reel]"), figs = [].slice.call(reel.children), reelSlide = reel.closest(".rl-p"), reelTimer = null, reelTouched = false;
+  var reelOn = function () { var mid = reel.scrollLeft + reel.clientWidth / 2, best = 0;
+    figs.forEach(function (fg, i) { if (Math.abs(fg.offsetLeft + fg.offsetWidth / 2 - mid) < Math.abs(figs[best].offsetLeft + figs[best].offsetWidth / 2 - mid)) best = i; }); return best; };
+  var reelGo = function (i) { var fg = figs[(i + figs.length) % figs.length]; reel.scrollTo({ left: fg.offsetLeft - (reel.clientWidth - fg.offsetWidth) / 2, behavior: calm ? "auto" : "smooth" }); };
+  var reelPaint = function () { var i = reelOn(); figs.forEach(function (fg, k) { fg.classList.toggle("dk-here", k === i); }); };
+  var reelPad = function () { var p = Math.max(0, (reel.clientWidth - figs[0].offsetWidth) / 2); reel.style.paddingLeft = reel.style.paddingRight = p + "px"; reelGo(reelOn()); };
+  reel.addEventListener("scroll", reelPaint, { passive: true }); reelPad(); reelPaint();
+  window.addEventListener("load", reelPad); window.addEventListener("resize", reelPad);
+  reel.addEventListener("touchstart", function () { reelTouched = true; clearInterval(reelTimer); }, { passive: true });
+  new IntersectionObserver(function (es) { es.forEach(function (e) {
+    clearInterval(reelTimer);
+    if (e.isIntersecting && !calm && !reelTouched) reelTimer = setInterval(function () { reelGo(reelOn() + 1); }, 2200);
+  }); }, { root: track, threshold: 0.6 }).observe(reelSlide);
+
+  var live = "a,button,input,textarea,select,label,video,summary,dialog,.chat,[data-dk-row],[data-dk-reel]";
+  var x0 = null, y0 = 0, t0 = 0, inRow = false;
+  track.addEventListener("touchstart", function (e) { var t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; t0 = Date.now(); inRow = !!(e.target.closest && e.target.closest("[data-dk-row],[data-dk-reel]")); }, { passive: true });
+  track.addEventListener("touchend", function (e) {
+    if (x0 == null) return;
+    var t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0, from = x0, w = window.innerWidth; x0 = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      if (inRow || atPlans) return;          // the pricing row scrolls itself
+      root.classList.add("rl-moved"); return step(dx < 0 ? 1 : -1);
+    }
+    if (document.querySelector(".dk-menu[open]")) return;   // the tap only shuts the menu
+    if (Date.now() - t0 > 350 || Math.abs(dx) > 10 || Math.abs(dy) > 10 || (e.target.closest && e.target.closest(live)) || atPlans) return;
+    if (from > w * 0.6) { root.classList.add("rl-moved"); step(1); } else if (from < w * 0.2) step(-1);
+  });
+  var all = document.getElementById("dk-all");
+  [].forEach.call(document.querySelectorAll("[data-dk-all]"), function (b) {
+    b.addEventListener("click", function () {
+      var t = b.getAttribute("data-dk-all");
+      [].forEach.call(all.querySelectorAll("[data-dk-all-p]"), function (p) { p.hidden = p.getAttribute("data-dk-all-p") !== t; });
+      all.setAttribute("aria-labelledby", "dk-all-h-" + t);
+      all.showModal(); all.querySelector(".dk-all-body").scrollTop = 0;
+    });
+  });
+  all.querySelector("[data-dk-all-close]").addEventListener("click", function () { all.close(); });
+  all.addEventListener("click", function (e) { if (e.target === all) all.close(); });
+  [].forEach.call(all.querySelectorAll(".rl-btn"), function (a) { a.addEventListener("click", function () { all.close(); }); });
+  document.addEventListener("keydown", function (e) {
+    if (document.querySelector("dialog[open]") || /^(INPUT|SELECT|TEXTAREA)$/.test((e.target || {}).tagName)) return;
+    // Up and Down move one card (the cards go up and down; Jeff 2026-12-27: "they need to be up and down"); Left and Right as before.
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); root.classList.add("rl-moved"); step(e.key === "ArrowDown" ? 1 : -1); return; }
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    e.preventDefault();
+    var d = e.key === "ArrowRight" ? 1 : -1;
+    if (atPlans && sideways()) showCard(cardOn() + d, true); else { root.classList.add("rl-moved"); step(d); }
+  });
+});
+</script>
+<script src="/_pf/sales/tour.js" defer></script>
+</body>
+</html>
