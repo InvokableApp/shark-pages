@@ -1,0 +1,58 @@
+<!--
+  mlm/mlm-side-hustle-match/mlm-side-hustle-match-matched-reel (Joe 2026-12-29, via the manager): where a lead from the shared
+  side hustle ad quiz lands when they picked "I'm open to anything" and an MLM rep got them (route_by.land.mlm). A copy of
+  mlm-side-hustle-match-results-reel (which MLM reps' own quiz keeps, unchanged), with Joe's words: the match first, then that
+  the rep will reach out by email and maybe text, so watch the phone and the spam folder. No industry and no company named.
+  Reached only at /mlm-side-hustle-match-matched, a step with no menu card. Staging only until Joe's review and Jeff's yes.
+-->
+<div class="rl rl-match rl-mlmq rlr" data-pf-native data-pf-message="to get the details" data-pf-say="MORE INFO" data-pf-arrive="#faf9fc">
+  <div class="rl-frame">
+    <div class="rl-track">
+
+      <!-- 1. PAPER: your result -->
+      <section class="rl-p rl-paper rl-wide rlr-top">
+        <div class="rl-in">
+          <span class="rl-eyebrow" data-in>Your result</span>
+          <h1 class="rl-type">Hey<span data-if-name> {{contact.first_name}}</span>! We matched you with a <em>business you can run from home</em>.</h1>
+          <p data-in style="--d:.3s">{{custom_values.mlm_rep_first_name}} will send you the details by email, and may text you too if you said yes to texts.</p>
+          <p data-in style="--d:.4s"><strong>Keep an eye on your phone and your spam folder so you don't miss it.</strong></p>
+          <div class="rl-hint rl-gift"><span class="rl-gift-word">Swipe to see how</span><span class="rl-gift-ar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg><svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg></span></div>
+        </div>
+      </section>
+
+      <!-- 2. DARK: the rep sends the details -->
+      <section class="rl-p rl-night rl-wide rlr-note">
+        <div class="rl-in">
+          <span class="rl-eyebrow" data-in>How it works</span>
+          <h2 data-in style="--d:.1s">I'll send you the details myself.</h2>
+          <p data-in style="--d:.25s">What the company is, what the work looks like day to day, and what it takes to start. Ask me anything along the
+            way. No obligation.</p>
+          <a class="rl-btn rlr-go" data-in style="--d:.4s" href="/mlm-side-hustle-match-message">Send {{custom_values.mlm_rep_first_name}} a message</a>
+        </div>
+      </section>
+
+      <!-- 3. TINT: the rep, and the ask with its words -->
+      <section class="rl-p rl-tint rlr-ask">
+        <div class="rl-in">
+          <span class="rl-eyebrow" data-in>Want the details?</span>
+          <div class="rl-who" data-in style="--d:.1s" hidden><span class="rl-who-pic"></span><span class="rl-who-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></div>
+          <h2 data-in style="--d:.2s">Message "MORE INFO" to {{custom_values.mlm_rep_first_name}} on Messenger.</h2>
+          <div class="rl-btns" data-in style="--d:.35s">
+            <a class="rl-btn" data-pf-message-link data-pf-ask data-needs="{{custom_values.mlm_rep_messenger}}"
+               href="/mlm-side-hustle-match-message">💬 Send {{custom_values.mlm_rep_first_name}} a message</a>
+            <a class="rl-btn rl-btn-2" data-pf-text-link data-needs="{{custom_values.mlm_rep_sms}}"
+               href="sms:{{custom_values.mlm_rep_sms}}?&body=MORE%20INFO">📲 Rather text? Text <span data-rep-phone>{{custom_values.mlm_rep_sms}}</span></a>
+          </div>
+          <p class="rl-fine" data-in style="--d:.45s">{{custom_values.mlm_independence_line}} {{custom_values.mlm_income_disclaimer}} <a href="https://{{custom_values.mlm_income_disclosure_url}}" style="color:inherit;text-decoration:underline">Income disclosure</a></p>
+        </div>
+      </section>
+
+    </div>
+
+    <nav class="rl-dots" aria-label="Screens"></nav>
+    <a class="rl-cta" data-pf-ask data-rep-cta="Message {first} for the details" data-needs="{{custom_values.mlm_rep_messenger}}"
+       data-alt-href="sms:{{custom_values.mlm_rep_sms}}?&body=MORE%20INFO" href="/mlm-side-hustle-match-message">Message {{custom_values.mlm_rep_first_name}} for the details</a>
+    <div class="rl-arrows"><button type="button" data-go="-1" aria-label="Previous screen"><svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg></button><button type="button" data-go="1" aria-label="Next screen"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button></div>
+  </div>
+</div>
+<script src="/_p/_shared/reel/v1/reel.js?v=5" defer></script>
