@@ -1,0 +1,62 @@
+<div style="position:relative;min-height:100vh;overflow:clip">
+<div class="bgfx"></div><div class="grid"></div>
+<div class="wrap">
+
+<header class="top"><span class="pill reg-pill"><i></i>You're registered</span></header>
+<section class="hero">
+<div class="check" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+<h1><span class="h1a">{{seat_1}}</span><span class="h1b em">{{seat_2}}</span></h1>
+<div class="when"><span><b>{{when_long}}</b></span><span style="color:var(--mute)">{{when_zones}}</span><span style="color:var(--cy)">Live on Zoom</span></div>
+<p class="sub">Your Zoom link is on its way to your email. <b style="color:#fff">Check your spam or promotions folder if you don't see it in a few minutes.</b></p>
+</section>
+
+{{#bonus}}<p class="thing">FIRST THING...</p>{{/bonus}}
+<section class="card invite" aria-labelledby="inv-h">
+<div>
+<p class="tag" style="margin:0">Step 1 · Invite your team</p>
+<h2 id="inv-h">{{invite_h}} <span class="em">{{invite_em}}</span></h2>
+<p><b style="color:#fff">{{invite_lead}}</b> {{invite_body}}</p>
+</div>
+<div class="share">
+<div class="msg" id="invite-msg">{{invite_text}}
+<br><button class="cp" type="button" data-copy="msg">Copy invite message</button></div>
+</div>
+</section>
+
+{{#bonus}}<p class="thing">SECOND THING...</p>
+<section class="card bonus" aria-labelledby="bonus-h">
+<div class="bh">
+<span class="free">{{badge}}</span>
+<h2 id="bonus-h"><span class="dl"><span class="w">{{h_1}}</span> <span class="w">{{h_2}}</span></span> <span class="dl em">{{h_3}}</span> <span class="dl nw em">{{h_4}}</span></h2>
+</div>
+<div class="br">
+<p class="lead">{{lead_1}} <span class="em">{{lead_em}}</span> {{lead_2}}</p>
+<p class="body"><b style="color:#fff">{{body}}</b></p>
+<p class="howto">{{howto}}</p>
+<ol class="steps">
+{{#steps}}<li><i class="n" style="font-style:normal">{{n}}</i><div><b>{{title}}</b><span>{{line}}</span></div></li>{{/steps}}
+</ol>
+<div class="cta-row">
+<button class="btn" id="get-app" type="button" aria-haspopup="dialog">{{button}}<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></button>
+</div>
+<p class="sub-cta">{{sub_cta}}</p>
+</div>
+<div class="bp">
+<div class="phone" aria-label="{{reel_label}}"><div class="screen"><div class="reel" id="reel">{{#reel}}<img src="{{.}}" alt="" loading="lazy">{{/reel}}</div></div></div>
+<div class="dots" id="dots" aria-hidden="true">{{#reel}}<i></i>{{/reel}}</div>
+</div>
+</section>{{/bonus}}
+
+<p style="margin:34px 0 0;text-align:center;font-size:12px;color:rgb(var(--w2-ink-rgb) / .45)">{{disclaimer}}</p>
+</div>
+</div>
+
+{{#bonus}}<div class="rd" id="rd" data-t1="{{popup_1}}" data-t2="{{popup_2}}" hidden role="dialog" aria-modal="true" aria-labelledby="rd-h">
+<div class="rd-box">
+<button class="rd-x" type="button" aria-label="Close" data-rd-close>×</button>
+<h3 id="rd-h" aria-label="{{popup_1}}"><span class="ty" id="rd-t1"></span></h3>
+<p aria-label="{{popup_2_plain}}"><span class="ty" id="rd-t2"></span></p>
+<a class="btn rd-btn" id="rd-go" href="{{href}}">{{go}}</a>
+</div>
+</div>{{/bonus}}
+
