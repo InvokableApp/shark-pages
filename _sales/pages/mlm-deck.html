@@ -376,15 +376,25 @@ body{font-family:var(--body);color:var(--text);-webkit-font-smoothing:antialiase
 }
 /* Short phones (2026-12-27): with Safari's or Facebook's bars an iPhone shows about 390x664, and a picture fixed at a share
    of the screen sat on its own words. Here the words keep their size and the picture takes the room left between them and
-   the trial button (the slide is a column; the picture's sizes follow its own height, 100cqh). A card taller than that room
-   is trimmed at the bottom with a short fade, never shrunk. CSS only: nothing measures or moves once the slide shows. */
+   the trial button (the slide is a column; the picture's sizes follow its own height, 100cqh). No fade at the bottom
+   (Jeff 2026-12-29: "take gradient off"): every card fits its room. CSS only: nothing measures or moves once the slide shows. */
 @media (max-width:700px) and (max-height:760px){
   .rl-p:not(#packages):not(#questions) > .rl-in{height:100%;display:flex;flex-direction:column}
   .rl-p:not(#packages):not(#questions) > .rl-in > *{flex:none}
   .rl-p:not(#packages):not(#questions) > .rl-in > .dk-stage{flex:1 1 0;min-height:140px;height:auto;container-type:size;--sh:100cqh;
-    align-items:flex-start;overflow-x:visible;overflow-y:clip;
-    -webkit-mask-image:linear-gradient(#000 calc(100% - 24px),transparent);mask-image:linear-gradient(#000 calc(100% - 24px),transparent)}
+    align-items:flex-start;overflow-x:visible;overflow-y:clip}
 }
+/* No fade (2026-12-29), so the three tallest pictures fit their room on short phones: tighter first, then the least needed
+   row goes on the shortest screens (Jenna's middle card, the to-do's gold note and fifth line, the extra chat questions). */
+@media (max-width:700px) and (max-height:760px){
+  .dk-ai-slide .dk-chat > .dk-me:nth-child(5){display:none} .dk-ai-slide .dk-chat{gap:8px}
+  .dk-track{gap:8px} .dk-track .dk-path{height:26px} .dk-track .dk-alert{padding:10px 13px}
+}
+@media (max-width:700px) and (max-height:700px){
+  .dk-ai-slide .dk-chat > .dk-me:nth-child(4){display:none} .dk-todo .dk-gold{display:none} .dk-todo{padding:14px 16px}
+}
+@media (max-width:700px) and (max-height:640px){ .dk-track .dk-alert:nth-of-type(2){display:none} .dk-todo li{padding:5px 0} }
+@media (max-width:700px) and (max-height:580px){ .dk-todo li:nth-child(5){display:none} .dk-ai-slide .dk-me,.dk-ai-slide .dk-ai{padding:11px 14px} }
 /* The swipe prompt as on /leader: centered, smaller, lighter. */
 @media (max-width:700px){ .rl .dk-hero .dk-hint{width:100%;max-width:none;justify-content:center;font-size:14px;font-weight:500} .dk-hint span{gap:7px} .dk-hint i{font-size:16px} }
 /* On the price slide, on phones, the chat button moves up beside the menu: at the bottom it sat on the words under the
