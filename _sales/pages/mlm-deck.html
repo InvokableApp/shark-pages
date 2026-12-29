@@ -60,13 +60,14 @@ body{font-family:var(--body);color:var(--text);-webkit-font-smoothing:antialiase
 .dk-logo{display:block;height:24px;width:auto;margin-bottom:20px}
 
 /* ---------- the story bars along the top ---------- */
-.dk-bars{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:12px;right:12px;z-index:7;display:flex;gap:4px;pointer-events:none}
+/* Where you are (Jeff 2026-12-29): a column of dots halfway down the right edge, not bars across the top. The slide you're on is a
+   longer gold pill, the ones you've seen dim gold. */
+.dk-bars{position:fixed;top:50%;right:calc(7px + env(safe-area-inset-right,0px));transform:translateY(-50%);z-index:7;display:flex;flex-direction:column;align-items:center;gap:7px;pointer-events:none}
 .dk-bars{transition:opacity .3s}
 .rl.dk-at-plans .dk-bars{opacity:0}
-.dk-bars i{flex:1;height:3px;border-radius:2px;background:rgba(127,127,140,.32);overflow:hidden;position:relative}
-.dk-bars i::after{content:"";position:absolute;inset:0;background:var(--vio);transform:scaleX(0);transform-origin:left;transition:transform .45s ease}
-.dk-bars i.dk-done::after{transform:scaleX(1)}
-.dk-bars i.dk-now::after{transform:scaleX(1);transition:transform 1.4s cubic-bezier(.2,.7,.3,1)}
+.dk-bars i{width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,.28);transition:height .35s ease,background .35s ease}
+.dk-bars i.dk-done{background:rgba(255,195,77,.55)}
+.dk-bars i.dk-now{height:22px;background:linear-gradient(#FFE7A8,#FFB13D)}
 
 /* ---------- the "Runs in your AI" pill ---------- */
 .dk-pill{display:inline-flex;align-items:center;gap:7px;justify-self:start;align-self:flex-start;margin-bottom:14px;padding:7px 12px 7px 10px;border-radius:999px;
@@ -410,7 +411,7 @@ body{font-family:var(--body);color:var(--text);-webkit-font-smoothing:antialiase
 @media (max-width:700px){ #packages .rl-in{padding-top:calc(64px + env(safe-area-inset-top,0px));padding-bottom:12px} }
 @media (max-width:700px) and (max-height:600px){ #packages .dk-swipe-tip{display:none} #packages .rl-in{padding-top:calc(58px + env(safe-area-inset-top,0px))} #packages h2{font-size:21px} #packages .dk-row ul{margin:6px 0 8px} #packages .dk-code{margin-top:4px} #packages .dk-row{margin-top:8px;padding-top:4px;padding-bottom:6px} #packages .dk-row > *{padding-top:14px;padding-bottom:14px} #packages .dk-flag{margin-bottom:6px} }
 @media (min-width:701px){
-  .dk-bars{left:50%;right:auto;width:min(560px,60vw);transform:translateX(-50%);top:16px}
+  .dk-bars{right:24px}
   .chat{right:auto;left:28px;bottom:28px} .chat-panel{right:auto;left:28px;bottom:28px}
   .rl-arrows{flex-direction:column}
   /* the words sit in the middle of the screen, beside the picture: an empty row above and below them takes the spare height */
