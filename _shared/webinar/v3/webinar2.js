@@ -145,3 +145,24 @@
     });
   });
 })();
+
+/* v3: each title line shrinks until it fits the heading's width (Joe's Conectiv kit, 2026-12-30: "GENERATION LIVE TRAINING"
+   at 46px is wider than the hero column on desktop). Runs again on resize and once the fonts have loaded. */
+(function () {
+  function fit() {
+    var h = document.querySelector("h1");
+    if (!h) return;
+    [].forEach.call(h.children, function (e) {
+      if (e.dataset.fs) { e.style.fontSize = e.dataset.fs; delete e.dataset.fs; }
+      var fs = parseFloat(getComputedStyle(e).fontSize);
+      while (e.scrollWidth > h.clientWidth && fs > 16) {
+        if (!e.dataset.fs) e.dataset.fs = e.style.fontSize;
+        fs -= 1;
+        e.style.setProperty("font-size", fs + "px", "important");
+      }
+    });
+  }
+  fit();
+  addEventListener("resize", fit);
+  if (document.fonts) document.fonts.ready.then(fit);
+})();
